@@ -1,0 +1,39 @@
+# VisCommerce - Interactive 3D Commerce & Lighting Digital Twins
+
+> VisCommerce is an enterprise 3D Commerce and spatial digital twin platform designed specifically for lighting manufacturers, specifiers, reps, and lighting designers. Powered by Spaces365, VisCommerce enables lighting companies to win bids before RFP close, cut mock-up waste, simulate photoreal IES photometry, generate interactive photorealistic walkthroughs (3D Gaussian Splats), and accelerate B2B specification approvals.
+
+## Core Value Proposition
+
+- **Win More Specs & Fast Approvals:** Win bids before RFP close by showing clients and owners their exact lit space in interactive 3D, rather than relying on flat 2D cut sheets and static PDFs.
+- **Approvals in Days, Not Weeks:** Compress bid approvals and stakeholder sign-offs from weeks down to days, eliminating revision rounds before the RFP closes.
+- **Zero Mock-Up Waste:** Eliminate physical prototype manufacturing, crate shipping, and on-site mock-up costs with physically accurate digital twins.
+- **Protect Gross Margins:** Prevent value-engineering substitutions by demonstrating certified photometric performance (AGi32, Radiance, Revit) directly inside the design model.
+
+## Key Platform Pages & Visible Documentation
+
+- [Spaces365 Platform](https://viscommerce.com/spaces365-platform): Core enterprise B2B interactive 3D lighting digital twin platform. Features AI-powered photo-to-space reconstruction (No-CAD requirement), CAD & BIM (Revit/IFC) model ingestion, real-time IES/CCT simulation, and multi-user collaboration.
+- [Solutions & Use Cases](https://viscommerce.com/solutions-use-cases): Applied B2B workflows across commercial (office new build, office renovation, retail), residential (new build, renovation), retrofit surveys/upgrades, architectural lighting design types, and luminaire digital twins.
+- [C-Suite ROI Blueprint](https://viscommerce.com/c-suite): Strategic framework for CRO, CEO, CMO, CFO, and CIO detailing sales cycle compression (decisions reached in shared sessions, not serial handoffs), margin defense against value engineering, and physical mock-up scrap elimination.
+- [HD Renders & Multi-Scene Photometry](https://viscommerce.com/hd-render): Six active sections: interactive photorealistic walkthroughs (3D Gaussian Splats), multi-scene lighting simulations (day, dusk, night), product-in-context videos, and high-resolution ray-traced image & video galleries.
+- [Enterprise Pricing & SKU Sizing Scoping](https://viscommerce.com/pricing): Transparent scoping calibrated to catalog SKU footprint, modular parameter multipliers, and geometry complexity, with optional Strategic Pilot collections (25 to 100 SKUs) and 100% customer IP ownership.
+- [Executive Brief](https://viscommerce.com/executive-brief): Executive brief outlining the paradigm shift: "Sell the Lit Room, Not the Spec Sheet" through Revit and AGi32-compliant digital twin workflows.
+- [Interactive 3D Demos](https://viscommerce.com/demos): Hands-on demonstrations across in-browser WebGL/WebGPU (Launch Web Demo), Native desktop apps (Windows and macOS), and Mobile AR (Android APK and iOS AR).
+- [About VisCommerce Team](https://viscommerce.com/team): Information on company leadership (Founder & CEO Ramakrishna Tumuluri, 3D Commerce pioneer), developers, designers, quality assurance, sales, and enterprise technology.
+- [Book a 45-min briefing](https://viscommerce.com/book-demo): Schedule a 45-min briefing and pilot demonstration with solutions engineers.
+
+## Technical Specifications & Standards
+
+- **Photometric Formats:** IES LM-63-19 and EULUMDAT (.ldt) support with true candela distribution curves.
+- **Engineering Calculation Parity:** AGi32, Radiance, and Autodesk Revit compliance.
+- **Rendering Technologies:** Real-time WebGL/WebGPU, 3D Gaussian Splatting for interactive photorealistic walkthroughs, and Blender/Cycles GPU cloud ray-tracing.
+- **3D Asset Formats & Standards:** Open-standard glTF 2.0 / GLB with WebGPU in-browser rendering.
+- **CAD & BIM Interoperability:** Autodesk Revit (.rvt), IFC, OBJ, FBX, and 2D photo-to-3D AI reconstruction.
+- **Deployment Platforms:** Browser (zero install WebGL/WebGPU), Native desktop (Windows, macOS), and Mobile AR.
+- **Standards Affiliations:** Khronos Group 3D Commerce, American Lighting Association (ALA), Commission Internationale de l'Éclairage (CIE), Illuminating Engineering Society (IES).
+
+## Company Information
+
+- **Company Name:** VisCommerce
+- **Founder & CEO:** Ramakrishna Tumuluri
+- **Headquarters Website:** https://viscommerce.com
+- **LinkedIn:** https://www.linkedin.com/in/ramakrishna-tumuluri

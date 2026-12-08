@@ -1,0 +1,337 @@
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0px 10px 0px;
+  font-size: 16px !important;
+  font-family: 'poppins' sans-serif;
+  z-index: 999 !important;
+}
+@media screen and (min-width: 900px) {
+  nav {
+    z-index: 1 !important;
+    position: relative !important;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .Logo-container {
+    border-bottom: 1px solid gray;
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 899px) {
+  nav {
+    margin-left: -180px !important;
+  }
+}
+
+.desktop-nav {
+  width: 100%;
+  gap: clamp(20px, 2vw, 40px);
+}
+
+.nav-content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(16px, 2vw, 32px);
+  position: relative;
+}
+
+.nav-list {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: clamp(16px, 1.8vw, 28px);
+  row-gap: 8px;
+  list-style-type: none;
+  font-size: 16px !important;
+  margin: 0;
+  padding: 0;
+}
+.nav-li {
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-li-color-dark {
+  color: #000000;
+}
+
+.nav-li-color-light {
+  color: #ffffff;
+}
+.VC_logo {
+  cursor: pointer;
+}
+#contact,
+#demo {
+  cursor: pointer;
+  padding: 5px 20px 5px 20px;
+  border-radius: 18px;
+  font-weight: 500;
+}
+#demo:hover {
+  color: #ff3d2e;
+  border-color: #ff3d2e;
+}
+
+.contact-btn-white,
+.contact-btn-dark {
+  /* margin-left: 20px; */
+  background: linear-gradient(90deg, #ff3f32 0%, #ee3028 52%, #b82b25 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 18px;
+  font-weight: 700;
+  box-shadow: 0 8px 16px rgba(87, 20, 17, 0.22);
+  transition: box-shadow 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+}
+.contact-btn-white:hover,
+.contact-btn-dark:hover {
+  color: #ffffff;
+  filter: brightness(1.05);
+  box-shadow: 0 12px 22px rgba(87, 20, 17, 0.3);
+  transform: translateY(-1px);
+}
+#contact {
+  padding: 9px 26px;
+  border-radius: 18px;
+}
+.demo-btn-white {
+  background-color: white;
+  border: 2px solid black;
+  color: black;
+}
+
+.demo-btn-dark {
+  background-color: rgb(0, 0, 0);
+  border: 2px solid rgb(255, 255, 255);
+  color: white;
+}
+
+.nav-list > li:hover {
+  cursor: pointer;
+  border-bottom: 1px solid #ff3d2e;
+}
+
+/* Dropdown */
+.nav-li-dropdown {
+  position: relative;
+}
+
+.nav-li-dropdown__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-li-dropdown__caret {
+  font-size: 10px;
+  transition: transform 0.2s ease;
+}
+
+.nav-li-dropdown:hover .nav-li-dropdown__caret,
+.nav-li-dropdown:focus-within .nav-li-dropdown__caret {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  min-width: 160px;
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  border-radius: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 1000;
+}
+
+.nav-li-dropdown:hover .nav-dropdown,
+.nav-li-dropdown:focus-within .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(4px);
+}
+
+.nav-dropdown--light {
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.nav-dropdown--dark {
+  background: #141414;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.nav-dropdown__item {
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: none !important;
+}
+
+.nav-dropdown__item:hover {
+  background: #ffeaea;
+  color: #ff3d2e;
+  border-bottom: none !important;
+}
+
+.extra-btns {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transform: translateY(-5px);
+  flex-shrink: 0;
+}
+
+/* theme-toggle-btn */
+
+.theme-btn-container {
+  width: 40px;
+  height: 24px;
+  border-radius: 15px;
+  background-color: #efefef;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s linear;
+}
+
+.theme-btn-thumb {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  border-radius: 100%;
+  transform: translateX(40%);
+  background-color: white;
+  transition: all 0.2s linear;
+}
+
+/* RESPONSIVE CLASS */
+
+@media only screen and ((max-width: 1000px)) {
+  #contact,
+  #demo {
+    padding: 5px 5px 5px 5px;
+  }
+  .nav-list {
+    font-size: 12px !important;
+    column-gap: 12px;
+  }
+  .extra-btns {
+    gap: 5px;
+  }
+}
+@media only screen and ((min-width: 1000px) and (max-width:1300px)) {
+  #contact,
+  #demo {
+    padding: 5px 5px 5px 5px;
+  }
+  .nav-list {
+    font-size: 14px !important;
+    column-gap: 14px;
+  }
+  .extra-btns {
+    gap: 5px;
+  }
+}
+
+.topnav {
+  overflow: hidden;
+  background-color: white;
+  position: relative;
+  z-index: 1300;
+  isolation: isolate;
+}
+
+.topnav #myLinks {
+  display: none;
+}
+.mobilenavLight {
+  background-color: white;
+  color: #000000;
+  border-radius: 6px;
+  p:hover {
+    background-color: #ffeaea;
+    color: #ff595d;
+  }
+  li:hover {
+    background-color: #ffeaea;
+    color: #ff595d;
+  }
+}
+.mobilenavDark {
+  background-color: black;
+  color: #ffffff;
+  p:hover {
+    background-color: #18181b;
+    color: #ff595d;
+  }
+  li:hover {
+    background-color: #18181b;
+    color: #ff595d;
+  }
+}
+.topnav p {
+  /* color: black; */
+  padding: 10px;
+  /* text-align: center; */
+  text-decoration: none;
+  font-size: 16px;
+  display: block;
+  font-weight: 600;
+  padding-left: 20px;
+}
+.topnav li {
+  padding: 5px;
+}
+.mobileNavBtns {
+  margin-top: 10px !important;
+  text-align: center;
+  width: 90%;
+  font-weight: 600;
+}
+
+.topnav p.mobile-nav-group {
+  opacity: 0.6;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  margin-bottom: -4px;
+}
+
+.topnav p.mobile-nav-subitem {
+  padding-left: 36px;
+}
+
+.topnav p.icon {
+  background: white;
+  display: block;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.topnav .myLinks {
+  position: relative;
+  z-index: 1;
+}
+.active {
+  padding: 10px;
+  padding-left: 20px;
+}

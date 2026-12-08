@@ -1,0 +1,11 @@
+.whatsapp-btn {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  z-index: 9999;
+}
+
+.whatsapp-btn img {
+  border-radius: 0.25rem;
+ 
+}

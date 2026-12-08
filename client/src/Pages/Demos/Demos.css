@@ -1,0 +1,449 @@
+.demos-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* min-height: 100vh; */
+  box-sizing: border-box;
+  transition: background-color 0.3s ease;
+}
+
+.demos-page--light {
+  background-color: #ffffff;
+}
+
+.demos-page--dark {
+  background-color: #090b0d;
+}
+
+/* Header Section */
+.demos-header {
+  padding: 1rem 2rem 1rem 2rem;
+  text-align: center;
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.demos-header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  margin: 0;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.demos-page--light .demos-header h1 {
+  color: #111111;
+}
+
+.demos-page--dark .demos-header h1 {
+  color: #ffffff;
+}
+
+/* Background Image / Hero Container */
+.demos-hero-section {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 2rem;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Dark overlay for dark theme background image to keep contrast elegant */
+.demos-page--dark .demos-hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(9, 11, 13, 0.45);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.demos-cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1200px;
+  width: 100%;
+  gap: 2.5rem;
+  align-items: stretch;
+  position: relative;
+  z-index: 2;
+}
+
+/* Card Elements */
+.demo-card {
+  border-radius: 28px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.demos-page--light .demo-card {
+  background-color: var(--global-bg-card);
+  box-shadow: var(--global-shadow-card);
+}
+
+.demos-page--dark .demo-card {
+  background-color: var(--global-bg-card);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: var(--global-shadow-card);
+}
+
+.demo-card:hover {
+  transform: translateY(-8px);
+}
+
+.demos-page--light .demo-card:hover {
+  box-shadow: var(--global-shadow-hover);
+}
+
+.demos-page--dark .demo-card:hover {
+  box-shadow: var(--global-shadow-hover);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Image Wrapper */
+.demo-card-image-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.demo-card-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.demo-card:hover .demo-card-image-wrapper img {
+  transform: scale(1.03);
+}
+
+/* Card Body */
+.demo-card-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 1.5rem 0.25rem 0.25rem 0.25rem;
+  box-sizing: border-box;
+}
+
+.demo-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.demos-page--light .demo-card-title {
+  color: #1c1c1e;
+}
+
+.demos-page--dark .demo-card-title {
+  color: #ffffff;
+}
+
+.demo-card-subtitle {
+  font-size: 0.95rem;
+  margin: 0.5rem 0 0 0;
+  line-height: 1.45;
+}
+
+.demos-page--light .demo-card-subtitle {
+  color: #636366;
+}
+
+.demos-page--dark .demo-card-subtitle {
+  color: #a1a1aa;
+}
+
+.demo-card-spacer {
+  /* flex-grow: 1; */
+  min-height: 2rem;
+}
+
+/* Buttons */
+.demo-btn-web {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 1.5px solid #ff3b30;
+  color: #ff3b30;
+  background-color: transparent;
+  padding: 0.85rem 1.25rem;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.demo-btn-web:hover {
+  background-color: rgba(255, 59, 48, 0.08);
+}
+
+.demo-btn-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.demo-icon-arrow {
+  transition: transform 0.2s ease;
+}
+
+.demo-btn-web:hover .demo-icon-arrow,
+.demo-btn-ar:hover .demo-icon-arrow {
+  transform: translateX(3px);
+}
+
+/* Devices Pill Row */
+.demo-web-devices {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  justify-content: flex-start;
+}
+
+.demo-device-pill {
+  border-radius: 9999px;
+  width: 4.75rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+.demos-page--light .demo-device-pill {
+  background-color: #f2f2f7;
+  color: #8e8e93;
+}
+
+.demos-page--dark .demo-device-pill {
+  background-color: #1c1c1e;
+  color: #8e8e93;
+}
+
+
+.demo-btn-icon {
+  height: 18px;
+  width: auto;
+  object-fit: contain;
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.demo-device-icon {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.demos-page--dark .demo-device-icon {
+  filter: invert(1);
+}
+.demo-native-buttons {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.demo-btn-native {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.demos-page--light .demo-btn-native {
+  border: 1.5px solid #e5e5ea;
+  background-color: #ffffff;
+  color: #1c1c1e;
+}
+
+.demos-page--dark .demo-btn-native {
+  border: 1.5px solid #2c2c2e;
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.demos-page--light .demo-btn-native:hover {
+  background-color: #f2f2f7;
+  border-color: #d1d1d6;
+}
+
+.demos-page--dark .demo-btn-native:hover {
+  background-color: #1c1c1e;
+  border-color: #3a3a3c;
+}
+
+/* Tested panel */
+.demo-tested-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 0.25rem 0;
+  text-align: left;
+}
+
+.demo-tested-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.demo-tested-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-tested-text h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.demos-page--light .demo-tested-text h3 {
+  color: #1c1c1e;
+}
+
+.demos-page--dark .demo-tested-text h3 {
+  color: #ffffff;
+}
+
+.demo-tested-text p {
+  font-size: 0.8rem;
+  margin: 2px 0 0 0;
+  line-height: 1.35;
+}
+
+.demos-page--light .demo-tested-text p {
+  color: #8e8e93;
+}
+
+.demos-page--dark .demo-tested-text p {
+  color: #8e8e93;
+}
+
+/* AR Button */
+.demo-btn-ar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 1.5px solid #34c759;
+  color: #34c759;
+  background-color: transparent;
+  padding: 0.85rem 1.25rem;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.demo-btn-ar:hover {
+  background-color: rgba(52, 199, 89, 0.08);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1200px) {
+  .demos-cards-container {
+    gap: 1.5rem;
+    padding: 0 1rem;
+  }
+
+  .demos-hero-section {
+    padding: 4rem 1rem;
+  }
+
+  .demos-header {
+    padding: 4rem 2rem 3rem 2rem;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .demos-cards-container {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin: 0 auto;
+    gap: 2.25rem;
+  }
+
+  .demos-header h1 {
+    font-size: 2rem;
+    white-space: normal;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .demos-header h1 {
+    font-size: 1.65rem;
+  }
+
+  .demos-header {
+    padding: 3rem 1.25rem 2rem 1.25rem;
+  }
+
+  .demos-hero-section {
+    padding: 3rem 1.25rem;
+  }
+
+  .demo-card {
+    padding: 1.25rem;
+    border-radius: 22px;
+  }
+
+  .demo-card-image-wrapper {
+    border-radius: 14px;
+  }
+
+  .demo-btn-web,
+  .demo-btn-ar {
+    padding: 0.75rem 1.1rem;
+    border-radius: 12px;
+  }
+
+  .demo-btn-native {
+    padding: 0.75rem 0.85rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+  }
+
+  .demo-device-pill {
+    height: 2.25rem;
+    width: 4.25rem;
+  }
+}

@@ -1,0 +1,14 @@
+#root {
+  min-height: 100vh;
+}
+
+.loading-fallback {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  font-size: 1.2rem;
+  font-weight: 500;
+  font-family: inherit;
+  color: #ff594c;
+}

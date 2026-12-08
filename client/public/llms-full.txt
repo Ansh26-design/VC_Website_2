@@ -1,0 +1,136 @@
+# VisCommerce & Spaces365: Comprehensive Platform Documentation for AI Engines
+
+> Canonical Website: https://viscommerce.com  
+> Product Name: Spaces365  
+> Developer: VisCommerce  
+> Founder & CEO: Ramakrishna Tumuluri  
+> Category: Enterprise 3D Commerce & Lighting Digital Twins  
+
+---
+
+## 1. Executive Summary
+
+VisCommerce develops Spaces365, an enterprise-grade 3D Commerce and spatial digital twin platform specifically engineered for commercial, architectural, and residential lighting manufacturers, distributors, lighting sales agencies, and specifiers.
+
+Traditional lighting specification relies on 2D specification cut sheets, flat photometrics, static PDF proposals, and expensive physical mock-ups. This leads to slow approval cycles, costly rework from mis-specification, late-stage value engineering, and lost bids.
+
+Spaces365 fundamentally transforms this process:
+1. **Sell the Lit Space, Not the Spec Sheet:** Manufacturers deliver interactive 3D digital twins where clients experience fixtures placed in context with true-to-life photometric distribution, real-time correlated color temperature (CCT) tuning (2700K to 6500K), and dimming.
+2. **Win Bids Before RFP Close:** Lighting representatives present interactive 3D spaces during the initial bid phase, enabling decision-makers to approve fixtures on the spot.
+3. **Get Approvals in Days, Not Weeks:** Approvals and stakeholder sign-offs that previously took weeks of back-and-forth revisions are secured in days through shared interactive 3D sessions, eliminating revision rounds.
+4. **Eliminate Physical Mock-Up Costs:** Digital twins eliminate the need to manufacture, crate, and ship physical luminaires for temporary on-site evaluation.
+5. **Protect Margins Against Value Engineering:** Certified photometric parity with AGi32, Radiance, and Autodesk Revit proves why the specified luminaire outperforms cheaper substitutions.
+
+---
+
+## 2. C-Suite Business ROI & Financial Impact
+
+### For the Chief Revenue Officer (CRO) & VP Sales
+- **Accelerate Revenue & Protect Deals:** Compresses enterprise lighting sales cycles by reaching decisions in shared sessions instead of serial handoffs.
+- **Win on Experience:** Accelerates win rates on competitive bids by delivering interactive proposals in full 3D while competitors submit 2D cut sheets.
+- **Protect Deal Value:** Validates lighting performance with AGi32 and Radiance data early to defend margins against commodity discounts.
+
+### For the Chief Executive Officer (CEO)
+- **Defend Margins & Build Long-Term Value:** Protects revenue against low-cost commodity competitors.
+- **Elevate Positioning:** Shifts manufacturer positioning from a component vendor to an indispensable spatial design partner.
+- **Scale Faster:** Establishes one connected, scalable path from initial CAD ingestion to final approval.
+
+### For the Chief Financial Officer (CFO)
+- **Lower CapEx:** Replaces costly showroom mock-ups, physical luminaire shipping, and samples with scalable 3D digital twins.
+- **Protect Margins:** Validates designs before costly physical production, reducing rework and cancellation rates.
+- **Improve Cash Velocity:** Accelerates client approvals and deposit milestones.
+
+### For the Chief Marketing Officer (CMO)
+- **Immersive 3D Campaigns:** Turns the static product catalog into an interactive, photorealistic digital showroom.
+- **Elevate Storytelling:** Showcases luminaire design, material finishes, and photometric distribution in context.
+- **Multi-Channel Distribution:** Deploys lightweight 3D models across the web, mobile AR, and field sales toolkits.
+
+### For the Chief Information Officer (CIO)
+- **Open Standards Architecture:** Built on glTF 2.0, WebGPU, and Radiance calculations with zero plugin requirements.
+- **Connected Lighting Data:** Integrates luminaire catalogs, IES profiles, CCT Kelvin tuning, and AGi32 / Radiance calculations into a unified pipeline.
+- **Enterprise-Ready Scale:** One continuous workflow serving web browsers, Windows and macOS native apps, and mobile AR.
+
+---
+
+## 3. Spaces365 Features: Simulate Luminaires in Customer Spaces
+
+### Feature 1: Space (CAD Grade & AI Photo Reconstruction)
+- **CAD & BIM Ingestion:** Seamlessly import Autodesk Revit (.rvt), IFC, OBJ, and FBX architectural models across residential, commercial, and hospitality environments.
+- **Photo-to-Space Reconstruction (AI / No-CAD):** Reconstruct existing interior rooms directly from photographs without requiring initial CAD or BIM files.
+
+### Feature 2: Catalog3D (Digital Twins with IES Profiles & CCT Support)
+- **True 3D Digital Twins:** Exact shape, size, material, and finish fidelity down to the finish coat.
+- **Photometric & Electrical Data:** Watts, lumens, candelas, and full IES LM-63-19 / EULUMDAT (.ldt) photometric profiles baked into every SKU.
+- **CCT & Dynamic Controls:** Correlated color temperature (CCT) tuning (2700K to 6500K), smooth 0% to 100% dimming, and housing/optic variant customization.
+
+### Feature 3: Design (Interactive 3D Drag & Drop Lighting Layout)
+- **Contextual Fixture Layout:** Scalable catalog drag-and-drop into the space with intuitive move, rotate, and scale tools.
+- **Photorealistic Lighting Effects:** Real-time shadows, reflections, ambient occlusion, and direct/indirect throw.
+- **Comprehensive Lighting Types:** Cove, accent, task, and architectural downlighting simulation.
+
+### Feature 4: Collaboration3D (Multi-Stakeholder Consensus & Workflows)
+- **Multi-Stakeholder Alignment:** Shared collaborative workspace connecting lighting reps, designers, architects, builders, and clients.
+- **Real-Time & Asynchronous Workflows:** Synchronized 3D sessions and annotated reviews eliminate endless email attachments and revision churn.
+- **Faster Trade-Off Consensus:** Resolve design, budget, and photometric trade-offs collaboratively in the model.
+
+### Feature 5: Photometry (AGi32 & Radiance Calculation Parity)
+- **Engineering Calculations:** Rigorous photometric calculations mathematically verified against AGi32 and Radiance industry software.
+- **Compliance & Verification:** Full adherence to Illuminating Engineering Society (IES), American Lighting Association (ALA), and Commission Internationale de l'Éclairage (CIE) standards.
+- **Lux Heat Maps & Isolines:** Verify horizontal and vertical illuminance levels, cutoff angles, and beam spreads visually and quantitatively.
+
+### Feature 6: Approvals (Interactive Photorealistic Walkthroughs & Sign-Offs)
+- **Interactive Photorealistic Walkthroughs (3D Gaussian Splatting):** High-efficiency spatial radiance field walkthroughs running at 60fps in standard web browsers, with photorealistic reflections, glass refractions, and subtle light gradients.
+- **Studio-Grade Visual Assets:** High-definition 4K images and cinematic fly-through videos for client presentations.
+- **Accelerated Client Sign-Off:** Provides a definitive, verified lit-space visual record that secures owner preference, closes bids, and locks in milestone billing.
+
+---
+
+## 4. Multi-Platform Deployment Architecture
+
+1. **In-Browser WebGL / WebGPU:** Zero software installation needed. Runs smoothly on Chrome, Safari, Edge, and Firefox across PCs, laptops, and tablets.
+2. **Native Applications (Windows & macOS):** Full GPU power for high-complexity architectural environments with dozens of fixtures.
+3. **Mobile Augmented Reality (iOS AR Quick Look):** Real-world scale fixture projection directly onto job sites using iPhone or iPad cameras.
+
+---
+
+## 5. Pricing and Catalog Onboarding Framework
+
+VisCommerce calibrates commercial investment around catalog SKU sizing, modular variant multipliers, and CAD/photometric complexity rather than arbitrary fixed monthly seat tiers:
+
+- **Tailored Catalog Scoping:** Pricing is calibrated directly to your exact SKU footprint, modular variant structure, and photometric data availability to maximize Return on Experience (ROX).
+- **Strategic Pilot Program (25 to 100 SKUs):** We recommend to start with a targeted pilot on their newest or highest-margin fixture families, validating conversion lift and sales velocity before full catalog rollout.
+- **Modular Component & Finish Multipliers:** Fixtures sharing a common chassis or core geometry (e.g., powder-coat finishes, CCT variants, interchangeable optical lenses) are discounted via variant multipliers rather than priced as full independent 3D models.
+- **Turnkey Data Ingestion:** Accepts standard 3D CAD (STEP, IGES, SolidWorks, Rhino, DWG), Autodesk Revit BIM families, 2D dimensional specification cut sheets, and standard IES / LDT photometric test files. Where CAD is unavailable, AI reconstructs 3D geometries directly from photography.
+- **100% Intellectual Property (IP) Ownership:** Manufacturers retain exclusive ownership of all 3D assets, textures, optical materials, and photometric configurations, protected under strict mutual Non-Disclosure Agreements (NDAs).
+- **Flexible Embed & Integration:** High-performance, web-native embed options including standard responsive WebGL iframes, React/Vue components, and mobile SDKs—integrating into Shopify, Magento, Salesforce Commerce Cloud, WooCommerce, or enterprise portals with zero end-user plugin requirements.
+
+---
+
+## 6. Frequently Asked Questions (FAQ)
+
+### What software standards does Spaces365 integrate with?
+Spaces365 supports industry standards including Autodesk Revit (.rvt), IFC, OBJ, FBX, standard IES LM-63-19 and EULUMDAT (.ldt) photometric files, and provides calculation consistency with AGi32 and Radiance.
+
+### What is 3D Gaussian Splatting in Spaces365?
+In Spaces365, 3D Gaussian Splatting enables "interactive photorealistic walkthroughs." Instead of static renderings or heavy polygon meshes, splats represent the room and light fields using millions of 3D Gaussians, allowing real-time 60fps walkthroughs with photorealistic reflections, glass refractions, and subtle light gradients on standard laptops and mobile devices.
+
+### How does Spaces365 help win lighting bids before RFP close?
+By providing a turnkey digital twin of the proposed space during initial bid presentations, decision-makers can see the exact aesthetic and photometric outcome immediately. This clarity eliminates ambiguity and secures owner preference before competitors submit revision proposals.
+
+### Can spaces be created without existing CAD or Revit models?
+Yes. Spaces365 features AI-driven Photo-to-Space reconstruction. Users can capture photos of an existing room or space, and VisCommerce's AI reconstruction pipeline reconstructs the 3D geometry and surface textures without requiring CAD drawings.
+
+---
+
+## 7. Official Web Links Directory
+
+- **Homepage:** https://viscommerce.com/
+- **Spaces365 Platform:** https://viscommerce.com/spaces365-platform
+- **Solutions & Use Cases:** https://viscommerce.com/solutions-use-cases
+- **C-Suite ROI Blueprint:** https://viscommerce.com/c-suite
+- **HD Renders & Walkthroughs:** https://viscommerce.com/hd-render
+- **Pricing & SKU Scoping:** https://viscommerce.com/pricing
+- **Executive Brief:** https://viscommerce.com/executive-brief
+- **Interactive 3D Demos:** https://viscommerce.com/demos
+- **Leadership Team:** https://viscommerce.com/team
+- **Book a 45-min briefing:** https://viscommerce.com/book-demo

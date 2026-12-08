@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap');
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background-color: #ffffff00;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==========================================================================
+   Global Theme Variables (Colors & Shadows)
+   ========================================================================== */
+:root,
+.theme--light {
+  --global-bg-page: #ffffff;
+  --global-bg-card: #ffffff;
+  --global-bg-neutral: #ffffff;
+  --global-text-main: #0f172a;
+  --global-text-muted: #64748b;
+  --global-accent: #ff3d2e;
+  --global-border: #e2e8f0;
+
+  --global-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.03);
+  --global-shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.04);
+}
+
+.theme--dark {
+  --global-bg-page: #090b0d;
+  --global-bg-card: #101010;
+  --global-bg-neutral: #0b0f19;
+  --global-text-main: #ffffff;
+  --global-text-muted: #94a3b8;
+  --global-accent: #ff5849;
+  --global-border: #334155;
+
+  --global-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.2);
+  --global-shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.55), 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+body {
+  background-color: var(--global-bg-page);
+  color: var(--global-text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}

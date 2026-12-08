@@ -1,0 +1,1130 @@
+/* ==========================================================================
+   Pricing Page Redesign - Spaces365 VisCommerce
+   ========================================================================== */
+
+.pricing-page-wrapper {
+  /* Light mode design tokens matching exact visual spec */
+  --pr-bg: #ffffff;
+  --pr-surface: #ffffff;
+  --pr-surface-warm: #faf7f5;
+  --pr-surface-form: #f8f5f2;
+  --pr-surface-blush: #fff2ee;
+  --pr-surface-pill-neutral: #f6f2ee;
+  --pr-surface-pill-blush: #fdf0ec;
+  --pr-surface-stage-active: #ff998e;
+
+  --pr-text-primary: #151515;
+  --pr-text-secondary: #5c5c5c;
+  --pr-text-muted: #767676;
+  --pr-text-placeholder: #9d9994;
+  --pr-text-on-stage-active: #151515;
+  --pr-text-on-stage-active-sub: #3b2220;
+
+  --pr-accent: #ff4230;
+  --pr-accent-hover: #e83524;
+
+  --pr-border: #eae4de;
+  --pr-border-light: #f0ebe6;
+  --pr-border-blush: #f1d6ce;
+  --pr-border-input: #e5dfd9;
+  --pr-step-line: #f1d4cd;
+
+  --pr-pilot-shadow: 0 12px 42px rgba(0, 0, 0, 0.075), 0 2px 8px rgba(0, 0, 0, 0.03);
+
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--pr-bg);
+  color: var(--pr-text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Dark theme compatibility overrides */
+.theme--dark .pricing-page-wrapper {
+  --pr-bg: #090b0d;
+  --pr-surface: #12151a;
+  --pr-surface-warm: #161a21;
+  --pr-surface-form: #14181f;
+  --pr-surface-blush: rgba(255, 66, 48, 0.12);
+  --pr-surface-pill-neutral: #1e232c;
+  --pr-surface-pill-blush: rgba(255, 66, 48, 0.16);
+  --pr-surface-stage-active: #ff6b5c;
+
+  --pr-text-primary: #f8fafc;
+  --pr-text-secondary: #a8b3c4;
+  --pr-text-muted: #8b97aa;
+  --pr-text-placeholder: #6b7688;
+  --pr-text-on-stage-active: #111111;
+  --pr-text-on-stage-active-sub: #2c1513;
+
+  --pr-border: #262d38;
+  --pr-border-light: #1e242e;
+  --pr-border-blush: rgba(255, 66, 48, 0.32);
+  --pr-border-input: #2c3442;
+  --pr-step-line: rgba(255, 66, 48, 0.35);
+
+  --pr-pilot-shadow: 0 14px 44px rgba(0, 0, 0, 0.45);
+}
+
+/* Shared Layout & Typography */
+.pricing-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .pricing-container {
+    padding: 0 2.5rem;
+  }
+}
+
+.pricing-section-head {
+  margin-bottom: 2.25rem;
+}
+
+.pricing-section-head--compact {
+  margin-bottom: 2rem;
+}
+
+.pricing-heading {
+  font-size: clamp(1.75rem, 3.1vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--pr-text-primary);
+  margin: 0;
+}
+
+.pricing-accent-text {
+  color: var(--pr-accent);
+}
+
+.pricing-subheading {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--pr-text-secondary);
+  margin: 0.875rem 0 0 0;
+  max-width: 590px;
+}
+
+/* Shared Pills */
+.pricing-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.48rem 0.95rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pricing-pill--neutral {
+  background-color: var(--pr-surface-pill-neutral);
+  border: 1px solid var(--pr-border);
+  color: var(--pr-text-primary);
+}
+
+.pricing-pill--blush {
+  background-color: var(--pr-surface-pill-blush);
+  color: var(--pr-text-primary);
+}
+
+.pricing-pill--accent {
+  background-color: var(--pr-accent);
+  color: #ffffff;
+  padding: 0.54rem 1rem;
+}
+
+/* Primary CTA Button */
+.pricing-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--pr-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.92rem 1.75rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.pricing-cta-btn:hover:not(:disabled) {
+  background-color: var(--pr-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 66, 48, 0.28);
+}
+
+.pricing-cta-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.pricing-cta-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   1. Hero Section
+   ========================================================================== */
+.pricing-hero {
+  padding: 4.5rem 0 4.75rem;
+}
+
+@media (min-width: 1024px) {
+  .pricing-hero {
+    padding: 5.5rem 0 5.5rem;
+  }
+}
+
+.pricing-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.75rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .pricing-hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3.5rem;
+  }
+}
+
+.pricing-hero-title {
+  font-size: clamp(2.35rem, 4.4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--pr-text-primary);
+  margin: 0 0 1.4rem 0;
+}
+
+.pricing-hero-br {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .pricing-hero-br {
+    display: inline;
+  }
+}
+
+.pricing-hero-desc {
+  font-size: 0.975rem;
+  line-height: 1.68;
+  color: var(--pr-text-secondary);
+  max-width: 470px;
+  margin: 0 0 2rem 0;
+}
+
+.pricing-hero-right {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (min-width: 960px) {
+  .pricing-hero-right {
+    justify-content: flex-end;
+  }
+}
+
+.pricing-investment-card {
+  width: 100%;
+  max-width: 470px;
+  background-color: var(--pr-surface);
+  border: 1px solid var(--pr-border);
+  border-radius: 20px;
+  padding: 1.75rem 1.65rem 1.35rem;
+}
+
+.pricing-investment-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--pr-text-primary);
+  margin: 0;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--pr-border-light);
+}
+
+.pricing-investment-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-investment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--pr-border-light);
+}
+
+.pricing-investment-label {
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--pr-text-secondary);
+}
+
+.pricing-investment-highlight {
+  margin-top: 0.95rem;
+  background-color: var(--pr-surface-blush);
+  border-radius: 12px;
+  padding: 0.95rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pricing-investment-highlight-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--pr-text-primary);
+}
+
+/* ==========================================================================
+   2. Five Stages Section
+   ========================================================================== */
+.pricing-stages-section {
+  padding: 3.5rem 0 4.75rem;
+  border-bottom: 1px solid var(--pr-border-light);
+}
+
+@media (min-width: 1024px) {
+  .pricing-stages-section {
+    padding: 4.25rem 0 5.5rem;
+  }
+}
+
+.pricing-stages-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .pricing-stages-tabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .pricing-stages-tabs {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.95rem;
+  }
+}
+
+.pricing-stage-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  background-color: var(--pr-surface-warm);
+  border: 1px solid var(--pr-border);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.pricing-stage-tab:hover:not(.is-active) {
+  border-color: rgba(255, 66, 48, 0.45);
+  transform: translateY(-1px);
+}
+
+.pricing-stage-tab.is-active {
+  background-color: var(--pr-surface-stage-active);
+  border-color: var(--pr-surface-stage-active);
+}
+
+.pricing-stage-tab-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--pr-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.pricing-stage-tab.is-active .pricing-stage-tab-eyebrow {
+  color: var(--pr-text-on-stage-active-sub);
+}
+
+.pricing-stage-tab-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--pr-text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.25rem;
+}
+
+.pricing-stage-tab.is-active .pricing-stage-tab-name {
+  color: var(--pr-text-on-stage-active);
+}
+
+.pricing-stage-tab-sku {
+  font-size: 0.78rem;
+  color: var(--pr-text-secondary);
+  line-height: 1.35;
+}
+
+.pricing-stage-tab.is-active .pricing-stage-tab-sku {
+  color: var(--pr-text-on-stage-active-sub);
+}
+
+/* Detail Card */
+.pricing-stage-detail-card {
+  margin-top: 1.25rem;
+  background-color: var(--pr-surface);
+  border: 1px solid var(--pr-border);
+  border-radius: 20px;
+  padding: 1.75rem 1.5rem 2rem;
+}
+
+@media (min-width: 768px) {
+  .pricing-stage-detail-card {
+    padding: 1.9rem 2.25rem 2.25rem;
+  }
+}
+
+.pricing-stage-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--pr-border-light);
+}
+
+.pricing-stage-detail-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--pr-accent);
+  margin: 0;
+}
+
+.pricing-stage-detail-counter {
+  font-size: 0.85rem;
+  color: var(--pr-text-muted);
+  font-weight: 500;
+}
+
+.pricing-stage-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  padding-top: 1.45rem;
+}
+
+@media (min-width: 640px) {
+  .pricing-stage-detail-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 2rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .pricing-stage-detail-grid {
+    grid-template-columns: 0.85fr 0.9fr 1.25fr 1.15fr;
+    gap: 0;
+  }
+}
+
+.pricing-stage-detail-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+@media (min-width: 960px) {
+  .pricing-stage-detail-col {
+    padding: 0 1.5rem;
+    border-right: 1px solid var(--pr-border-light);
+  }
+
+  .pricing-stage-detail-col:first-child {
+    padding-left: 0;
+  }
+
+  .pricing-stage-detail-col:last-child {
+    padding-right: 0;
+    border-right: none;
+  }
+}
+
+.pricing-stage-detail-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--pr-text-muted);
+}
+
+.pricing-stage-detail-value {
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--pr-text-primary);
+  margin: 0;
+}
+
+/* ==========================================================================
+   3. What Shapes Your Investment (Drivers + 3 Summary Cards)
+   ========================================================================== */
+.pricing-drivers-section {
+  padding: 4.5rem 0 4.5rem;
+}
+
+@media (min-width: 1024px) {
+  .pricing-drivers-section {
+    padding: 5.25rem 0 5rem;
+  }
+}
+
+.pricing-drivers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.pricing-driver-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  background-color: var(--pr-surface);
+  border: 1px solid var(--pr-border);
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .pricing-driver-row {
+    grid-template-columns: 240px 1fr auto;
+    gap: 1.5rem;
+    padding: 1.4rem 1.85rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pricing-driver-row {
+    grid-template-columns: 280px 1fr auto;
+    gap: 2rem;
+  }
+}
+
+.pricing-driver-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--pr-text-primary);
+}
+
+.pricing-driver-desc {
+  font-size: 0.885rem;
+  line-height: 1.6;
+  color: var(--pr-text-secondary);
+  margin: 0;
+  max-width: 540px;
+}
+
+.pricing-driver-badge-wrap {
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (min-width: 768px) {
+  .pricing-driver-badge-wrap {
+    justify-content: flex-end;
+  }
+}
+
+/* Three Blush Summary Cards */
+.pricing-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.65rem;
+}
+
+@media (min-width: 768px) {
+  .pricing-summary-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+.pricing-summary-card {
+  background-color: var(--pr-surface-blush);
+  border: 1px solid var(--pr-border-blush);
+  border-radius: 16px;
+  padding: 1.65rem 1.65rem 1.85rem;
+}
+
+.pricing-summary-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--pr-text-primary);
+  margin: 0 0 0.55rem 0;
+}
+
+.pricing-summary-card-desc {
+  font-size: 0.885rem;
+  line-height: 1.58;
+  color: var(--pr-text-secondary);
+  margin: 0;
+}
+
+/* ==========================================================================
+   4. Founding Pilot Guarantee Card
+   ========================================================================== */
+.pricing-pilot-section {
+  padding: 2.5rem 0 4.5rem;
+}
+
+@media (min-width: 1024px) {
+  .pricing-pilot-section {
+    padding: 3rem 0 5.25rem;
+  }
+}
+
+.pricing-pilot-outer-card {
+  background-color: var(--pr-surface);
+  border: 1px solid var(--pr-border-light);
+  border-radius: 24px;
+  padding: 2rem 1.5rem;
+  box-shadow: var(--pr-pilot-shadow);
+}
+
+@media (min-width: 768px) {
+  .pricing-pilot-outer-card {
+    padding: 3rem 3.25rem;
+  }
+}
+
+.pricing-pilot-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .pricing-pilot-grid {
+    grid-template-columns: 0.96fr 1.04fr;
+    gap: 3.5rem;
+  }
+}
+
+.pricing-pilot-title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--pr-text-primary);
+  margin: 0 0 1.1rem 0;
+}
+
+.pricing-pilot-br {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .pricing-pilot-br {
+    display: inline;
+  }
+}
+
+.pricing-pilot-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--pr-text-secondary);
+  max-width: 390px;
+  margin: 0 0 2.25rem 0;
+}
+
+.pricing-pilot-stat-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pricing-pilot-stat {
+  font-size: clamp(4.25rem, 7vw, 6rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: var(--pr-accent);
+}
+
+.pricing-pilot-stat-caption {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--pr-text-primary);
+  max-width: 300px;
+  margin: 0;
+}
+
+.pricing-pilot-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.pricing-pilot-item {
+  background-color: var(--pr-surface);
+  border: 1px solid var(--pr-border);
+  border-radius: 14px;
+  padding: 1.25rem 1.45rem;
+}
+
+.pricing-pilot-item-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.4rem;
+}
+
+.pricing-pilot-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--pr-accent);
+  flex-shrink: 0;
+}
+
+.pricing-pilot-item-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--pr-text-primary);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.pricing-pilot-item-desc {
+  padding-left: calc(10px + 0.7rem);
+  font-size: 0.86rem;
+  line-height: 1.58;
+  color: var(--pr-text-secondary);
+  margin: 0;
+}
+
+/* ==========================================================================
+   5. Stakeholder Answers Grid
+   ========================================================================== */
+.pricing-faq-section {
+  padding: 3.5rem 0 4.75rem;
+}
+
+@media (min-width: 1024px) {
+  .pricing-faq-section {
+    padding: 4rem 0 5.5rem;
+  }
+}
+
+.pricing-faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .pricing-faq-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.35rem;
+  }
+}
+
+.pricing-faq-card {
+  background-color: var(--pr-surface);
+  border: 1px solid var(--pr-border);
+  border-radius: 16px;
+  padding: 1.65rem 1.75rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pricing-faq-pill {
+  margin-bottom: 1rem;
+}
+
+.pricing-faq-question {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--pr-text-primary);
+  margin: 0 0 0.65rem 0;
+}
+
+.pricing-faq-answer {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--pr-text-secondary);
+  margin: 0;
+}
+
+/* ==========================================================================
+   6. Executive Briefing Section & Form
+   ========================================================================== */
+.pricing-briefing-section {
+  padding: 3.5rem 0 6.5rem;
+}
+
+@media (min-width: 1024px) {
+  .pricing-briefing-section {
+    padding: 4.5rem 0 7.5rem;
+  }
+}
+
+.pricing-briefing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .pricing-briefing-grid {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 4rem;
+  }
+}
+
+.pricing-briefing-title {
+  font-size: clamp(1.9rem, 3.3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--pr-text-primary);
+  margin: 0 0 1.1rem 0;
+}
+
+.pricing-briefing-br {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .pricing-briefing-br {
+    display: inline;
+  }
+}
+
+.pricing-briefing-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--pr-text-secondary);
+  max-width: 400px;
+  margin: 0 0 2.5rem 0;
+}
+
+/* Vertical 3-Step List */
+.pricing-briefing-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-briefing-step {
+  display: flex;
+  align-items: stretch;
+  gap: 1.15rem;
+}
+
+.pricing-step-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 34px;
+}
+
+.pricing-step-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--pr-surface-blush);
+  color: var(--pr-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pricing-step-line {
+  width: 1.5px;
+  flex: 1;
+  min-height: 22px;
+  background-color: var(--pr-step-line);
+  margin: 6px 0;
+}
+
+.pricing-step-text {
+  font-size: 0.915rem;
+  line-height: 1.55;
+  color: var(--pr-text-primary);
+  margin: 0.35rem 0 0 0;
+  padding-bottom: 1.35rem;
+  max-width: 370px;
+}
+
+.pricing-briefing-step:last-child .pricing-step-text {
+  padding-bottom: 0;
+}
+
+/* Form Card */
+.pricing-briefing-card {
+  background-color: var(--pr-surface-form);
+  border: 1px solid var(--pr-border);
+  border-radius: 20px;
+  padding: 1.75rem 1.35rem;
+}
+
+@media (min-width: 640px) {
+  .pricing-briefing-card {
+    padding: 2rem 2rem;
+  }
+}
+
+.pricing-briefing-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.pricing-briefing-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 640px) {
+  .pricing-briefing-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+}
+
+.pricing-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-field-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--pr-text-primary);
+  margin-bottom: 0.45rem;
+}
+
+.pricing-field-input,
+.pricing-field-select {
+  width: 100%;
+  height: 46px;
+  padding: 0 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--pr-border-input);
+  background-color: var(--pr-surface);
+  color: var(--pr-text-primary);
+  font-size: 0.885rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pricing-field-input::placeholder {
+  color: var(--pr-text-placeholder);
+}
+
+.pricing-field-input:focus,
+.pricing-field-select:focus {
+  border-color: var(--pr-accent);
+  box-shadow: 0 0 0 3px rgba(255, 66, 48, 0.12);
+}
+
+.pricing-field-input.has-error {
+  border-color: var(--pr-accent);
+}
+
+.pricing-select-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.pricing-field-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+.pricing-select-chevron {
+  position: absolute;
+  right: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--pr-text-primary);
+  pointer-events: none;
+}
+
+.pricing-field-error {
+  font-size: 0.74rem;
+  color: var(--pr-accent);
+  margin-top: 0.3rem;
+}
+
+.pricing-briefing-submit {
+  width: 100%;
+  height: 50px;
+  margin-top: 0.35rem;
+  font-size: 0.94rem;
+}
+
+/* Success Banner */
+.pricing-briefing-success {
+  margin-top: 1.25rem;
+  background-color: var(--pr-surface-blush);
+  border: 1px solid var(--pr-border-blush);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pricing-briefing-success-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--pr-accent);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pricing-briefing-success-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.pricing-briefing-success-eyebrow {
+  font-size: 0.76rem;
+  color: var(--pr-text-muted);
+  font-weight: 500;
+}
+
+.pricing-briefing-success-msg {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--pr-text-primary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   One Section Per View (Desktop Viewport Framing - Matching Site Principle)
+   ========================================================================== */
+@media (min-width: 901px) {
+  .pricing-hero {
+    min-height: calc(100vh - 88px);
+    min-height: calc(100dvh - 88px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 2rem 0;
+  }
+
+  .pricing-stages-section,
+  .pricing-drivers-section,
+  .pricing-pilot-section,
+  .pricing-faq-section {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 2.5rem 0;
+  }
+
+  .pricing-briefing-section {
+    min-height: calc(100vh - 88px);
+    min-height: calc(100dvh - 88px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 2.5rem 0;
+    scroll-margin-top: 24px;
+  }
+
+  /* Keep multi-card sections compact enough to fit cleanly within a single viewport */
+  .pricing-drivers-section .pricing-section-head {
+    margin-bottom: 1.5rem;
+  }
+
+  .pricing-drivers-list {
+    gap: 0.65rem;
+  }
+
+  .pricing-driver-row {
+    padding: 1.05rem 1.75rem;
+  }
+
+  .pricing-summary-grid {
+    margin-top: 1.25rem;
+  }
+
+  .pricing-summary-card {
+    padding: 1.3rem 1.5rem 1.4rem;
+  }
+
+  .pricing-pilot-outer-card {
+    padding: 2.5rem 3rem;
+  }
+
+  .pricing-pilot-right {
+    gap: 0.75rem;
+  }
+
+  .pricing-pilot-item {
+    padding: 1.05rem 1.35rem;
+  }
+
+  .pricing-faq-section .pricing-section-head--compact {
+    margin-bottom: 1.6rem;
+  }
+
+  .pricing-faq-grid {
+    gap: 1.1rem;
+  }
+
+  .pricing-faq-card {
+    padding: 1.35rem 1.55rem 1.45rem;
+  }
+
+  .pricing-faq-pill {
+    margin-bottom: 0.75rem;
+  }
+
+  .pricing-faq-question {
+    margin-bottom: 0.45rem;
+  }
+}

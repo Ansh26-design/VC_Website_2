@@ -1,0 +1,216 @@
+/* ==========================================================================
+   Product in Context Section Styles
+   ========================================================================== */
+
+.product-context-section {
+  padding: 64px 0 80px;
+}
+
+@media (min-width: 993px) {
+  .product-context-section {
+    min-height: calc(100dvh - 160px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0;
+  }
+}
+
+.product-context-header {
+  margin-bottom: 40px;
+}
+
+.product-context-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.product-context-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ee3028;
+  display: inline-block;
+}
+
+.product-context-eyebrow-text {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #ee3028;
+  text-transform: uppercase;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.product-context-title {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  color: #090b0d;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.product-context-subtitle {
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(9, 11, 13, 0.7);
+  max-width: 860px;
+  margin: 0;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Grid Layout */
+.product-context-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.product-context-row-1 {
+  display: grid;
+  grid-template-columns: 1.62fr 1fr;
+  gap: 24px;
+}
+
+.product-context-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1.62fr;
+  gap: 24px;
+}
+
+.product-context-card {
+  position: relative;
+  height: clamp(300px, 32vw, 420px);
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #0f172a;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.product-context-card:hover {
+  transform: translateY(-4px);
+  border-color: #ee3028;
+  box-shadow: 0 16px 36px rgba(238, 48, 40, 0.14), 0 2px 8px rgba(238, 48, 40, 0.06);
+}
+
+.product-context-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-context-card:hover .product-context-image {
+  transform: scale(1.04);
+}
+
+/* Badges */
+.product-context-badge-pill {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #1e293b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.product-context-card:hover .product-context-badge-pill {
+  background-color: #ee3028;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(238, 48, 40, 0.35);
+}
+
+.product-context-sku-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #334155;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Dark theme overrides */
+.product-context-dark .product-context-title {
+  color: #ffffff;
+}
+
+.product-context-dark .product-context-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.product-context-dark .product-context-card {
+  background-color: #0f131a;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.product-context-dark .product-context-card:hover {
+  border-color: #ff5849;
+  box-shadow: 0 16px 36px rgba(255, 88, 73, 0.2), 0 2px 8px rgba(255, 88, 73, 0.1);
+}
+
+.product-context-dark .product-context-badge-pill {
+  background-color: rgba(15, 23, 42, 0.85);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.product-context-dark .product-context-card:hover .product-context-badge-pill {
+  background-color: #ff5849;
+  color: #ffffff;
+  border-color: #ff5849;
+  box-shadow: 0 2px 10px rgba(255, 88, 73, 0.4);
+}
+
+.product-context-dark .product-context-sku-badge {
+  background-color: rgba(15, 23, 42, 0.85);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .product-context-row-1,
+  .product-context-row-2 {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .product-context-card {
+    height: clamp(240px, 45vw, 340px);
+  }
+
+  .product-context-section {
+    padding: 48px 0 64px;
+  }
+}

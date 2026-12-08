@@ -1,0 +1,59 @@
+/* ----------------------------------------------------------------- Video modal */
+.home-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.home-modal__body {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+}
+
+.home-modal__close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.home-modal__frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000000;
+}
+
+.home-modal__frame iframe,
+.home-modal__frame video {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.home-modal__frame video {
+  object-fit: cover;
+}
+
+/* The Drive videos are 16:9, so the frame must stay 16:9 to avoid black
+   letterbox bands and to keep the player controls aligned to the video. On
+   narrow screens, trim the backdrop padding so the 16:9 frame is as large as
+   possible. */
+@media (max-width: 600px) {
+  .home-modal {
+    padding: 12px;
+  }
+}

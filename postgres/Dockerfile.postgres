@@ -1,0 +1,10 @@
+# Base image
+FROM postgres:16
+
+
+
+
+# # Add any initialization script  
+COPY ./init.sql /docker-entrypoint-initdb.d/
+
+

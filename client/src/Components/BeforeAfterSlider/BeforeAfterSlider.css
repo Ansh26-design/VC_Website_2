@@ -1,0 +1,254 @@
+.hero-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.62;
+  /* Premium mockups widescreen aspect ratio */
+  border-radius: 12px;
+  overflow: hidden;
+  user-select: none;
+  cursor: ew-resize;
+  box-shadow: var(--home-image-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  container-type: inline-size;
+}
+
+.hero-slider__wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-slider__wrapper--before {
+  z-index: 1;
+}
+
+.hero-slider__wrapper--after {
+  z-index: 2;
+}
+
+.hero-slider__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  pointer-events: none;
+}
+
+.hero-slider__image--before {
+  z-index: 1;
+}
+
+.hero-slider__image--after {
+  z-index: 2;
+}
+
+/* Badges styling */
+.hero-slider__badge {
+  position: absolute;
+  top: 24px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 6px 18px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-slider__badge--before {
+  left: 24px;
+}
+
+.hero-slider__badge--after {
+  right: 24px;
+}
+
+/* Divider Line */
+.hero-slider__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ffffff;
+  z-index: 3;
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Draggable Handle Button */
+.hero-slider__handle {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  background: #ffffff;
+  border-radius: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a1a1a;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hero-slider:hover .hero-slider__handle {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Controls Bar (Compact Glassmorphic Pill Dock) */
+.hero-slider__controls {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px); /* Expands to full width with 12px side padding */
+  max-width: 580px; /* Constrains desktop size to a neat central dock */
+  background: rgba(22, 18, 16, 0.75);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 99px; /* Pill dock shape */
+  padding: 6px 14px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Tightly centers dock contents */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  cursor: default;
+  white-space: nowrap;
+}
+
+.hero-slider__control-item {
+  display: flex;
+  flex-direction: row; /* Horizontal layout: icon next to text */
+  align-items: center;
+  gap: 5px;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-slider__control-item:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.hero-slider__control-icon {
+  width: 14px; /* Shrunk for extreme compactness */
+  height: 14px;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.hero-slider__control-item:hover .hero-slider__control-icon {
+  opacity: 1;
+}
+
+.hero-slider__control-label {
+  font-size: 0.62rem; /* Clean micro font size */
+  font-weight: 600;
+  letter-spacing: -0.01em; /* Tighter letter spacing to save space */
+}
+
+.hero-slider__control-divider {
+  width: 1px;
+  height: 14px; /* Shrunk divider */
+  background: rgba(255, 255, 255, 0.15);
+  margin: 0 8px; /* Tighter margins to prevent text overflow */
+  flex-shrink: 0;
+}
+
+/* Tablet responsive styles */
+@media (max-width: 900px) {
+  .hero-slider {
+    aspect-ratio: 1.45;
+    /* Square-ish viewports need a slightly taller aspect ratio */
+  }
+}
+
+@media (max-width: 650px) {
+  .hero-slider {
+    aspect-ratio: 1.35;
+  }
+}
+
+@container (max-width: 680px) {
+  .hero-slider__controls {
+    padding: 5px 10px;
+  }
+
+  .hero-slider__control-label {
+    font-size: 0.58rem;
+  }
+
+  .hero-slider__control-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .hero-slider__control-divider {
+    height: 12px;
+    margin: 0 6px;
+  }
+}
+
+@container (max-width: 550px) {
+  .hero-slider__control-label {
+    display: none;
+  }
+
+  .hero-slider__controls {
+    max-width: fit-content;
+    padding: 6px 12px;
+  }
+
+  .hero-slider__control-item {
+    gap: 0;
+  }
+
+  .hero-slider__control-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hero-slider__control-divider {
+    margin: 0 8px;
+    height: 12px;
+  }
+}
+
+@container (max-width: 360px) {
+  .hero-slider__controls {
+    display: none;
+  }
+}
+
+/* Mobile small viewports layout rules */
+@container (max-width: 500px) {
+  .hero-slider__badge {
+    top: 14px;
+    padding: 5px 12px;
+    font-size: 0.65rem;
+  }
+
+  .hero-slider__badge--before {
+    left: 14px;
+  }
+
+  .hero-slider__badge--after {
+    right: 14px;
+  }
+}

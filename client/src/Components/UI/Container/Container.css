@@ -1,0 +1,6 @@
+.container {
+  max-width: 1448px !important;
+  margin: auto;
+  width: 90%;
+  /* border-radius: 12px !important; */
+}

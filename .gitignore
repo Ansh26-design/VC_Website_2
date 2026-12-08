@@ -1,0 +1,4 @@
+node_modules
+pgadmin
+postgres/postgres_data
+backup
