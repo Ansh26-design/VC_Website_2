@@ -69,7 +69,7 @@ export default function ProductContextSection() {
         <div className="product-context-row-1">
           {topRowItems.map((item) => (
             <div key={item.id} className="product-context-card">
-              <span className="product-context-badge-pill">{item.badge}</span>
+              <span className="product-context-badge-pill" data-segment={item.id}>{item.badge}</span>
               <span className="product-context-sku-badge">{item.sku}</span>
               <img
                 src={item.image}
@@ -85,7 +85,7 @@ export default function ProductContextSection() {
         <div className="product-context-row-2">
           {bottomRowItems.map((item) => (
             <div key={item.id} className="product-context-card">
-              <span className="product-context-badge-pill">{item.badge}</span>
+              <span className="product-context-badge-pill" data-segment={item.id}>{item.badge}</span>
               <span className="product-context-sku-badge">{item.sku}</span>
               <img
                 src={item.image}

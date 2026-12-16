@@ -1,5 +1,5 @@
 .buttonDefault {
-  text-transform: capitalize;
+  text-transform: none;
   font-size: 16px;
   white-space: nowrap;
   padding: 8px;
@@ -14,22 +14,22 @@
   border: none;
   border-radius: 18px;
   padding: 12px 34px;
-  background: linear-gradient(90deg, #ff3f32 0%, #ee3028 52%, #b82b25 100%);
-  color: #ffffff;
+  background: #D33828;
+  color: #FFFFFF;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: 0.01em;
-  box-shadow: 0 12px 22px rgba(87, 20, 17, 0.22);
+  box-shadow: 0 12px 22px rgba(20, 33, 61, 0.22);
   cursor: pointer;
   transition: box-shadow 0.2s ease, filter 0.2s ease, transform 0.2s ease;
 }
 
 .buttonPrimary:hover {
-  background: linear-gradient(90deg, #ff3f32 0%, #ee3028 52%, #b82b25 100%);
-  color: #ffffff;
+  background: var(--c-red-hover);
+  color: #FFFFFF;
   filter: brightness(1.05);
-  box-shadow: 0 16px 28px rgba(87, 20, 17, 0.3);
+  box-shadow: 0 16px 28px rgba(20, 33, 61, 0.3);
   transform: translateY(-1px);
 }
 

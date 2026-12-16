@@ -75,19 +75,19 @@ const teamCards: TeamCard[] = [
 // const problemCards: ProblemCard[] = [
 //   {
 //     num: '01',
-//     title: 'High Return Rates',
+//     title: 'High return rates',
 //     description:
 //       "Buyers simply can't judge actual fixture scale, color temperature warmness, or beam spread from flat, studio-light catalog photographs.",
 //   },
 //   {
 //     num: '02',
-//     title: 'Low Online Conversion',
+//     title: 'Low online conversion',
 //     description:
 //       'Without architectural context or environmental scale, buyers abandon high-consideration items out of spatial uncertainty.',
 //   },
 //   {
 //     num: '03',
-//     title: 'Long Specification Cycles',
+//     title: 'Long specification cycles',
 //     description:
 //       'Architects and designers lose valuable time cycling through manual photorealistic renderings and tedious client approval loops.',
 //   },
@@ -176,7 +176,7 @@ const Team = () => {
                 Lighting is complex.<br />We make it simple.
               </h2>
               <p className="team-simplicity__tagline">
-                See It. Style It. Sell It.
+                See it. Style it. Sell it.
               </p>
               <p className="team-simplicity__description">
                 We combine <strong>industry expertise, design, and 3D technology</strong> to
@@ -220,7 +220,7 @@ const Team = () => {
         <Container>
           <div className="team-meet__header">
             <div>
-              <h1>Meet the Team</h1>
+              <h1>Meet the team</h1>
               <p className="team-meet__subtitle">The expertise behind your transformation</p>
             </div>
             <p className="team-meet__intro">

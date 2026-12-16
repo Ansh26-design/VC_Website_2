@@ -9,8 +9,8 @@
   --team-card: var(--global-bg-card);
   --team-border: var(--global-border);
   --team-founder-bg: var(--global-bg-card);
-  --team-founder-tint: radial-gradient(circle at top left, rgba(255, 61, 46, 0.08), transparent 45%);
-  --team-dot: rgba(255, 61, 46, 0.45);
+  --team-founder-tint: radial-gradient(circle at top left, rgba(242, 181, 68, 0.14), transparent 45%);
+  --team-dot: rgba(242, 181, 68, 0.55);
   --team-badge-bg: var(--global-bg-neutral);
   --team-trust-bg: transparent;
   --team-meet-bg: var(--global-bg-card);
@@ -23,9 +23,9 @@
   --team-muted: var(--global-text-muted);
   --team-card: var(--global-bg-card);
   --team-border: var(--global-border);
-  --team-founder-bg: linear-gradient(135deg, #161616 0%, #0b0b0b 100%);
+  --team-founder-bg: linear-gradient(135deg, #14213D 0%, #14213D 100%);
   --team-founder-tint: none;
-  --team-dot: rgba(255, 61, 46, 0.55);
+  --team-dot: rgba(211, 56, 40, 0.55);
   --team-badge-bg: rgba(255, 255, 255, 0.05);
   --team-trust-bg: var(--global-bg-page);
   --team-meet-bg: var(--global-bg-page);
@@ -38,7 +38,7 @@
 }
 
 .team-eyebrow {
-  color: #ff3d2e;
+  color: var(--c-graphite);
   font-weight: 600;
   font-size: 0.85rem;
   margin-bottom: 8px;
@@ -72,10 +72,10 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg,
-      rgba(0, 0, 0, 0.94) 0%,
-      rgba(0, 0, 0, 0.8) 32%,
-      rgba(0, 0, 0, 0.45) 60%,
-      rgba(0, 0, 0, 0.1) 100%);
+      rgba(20, 33, 61, 0.94) 0%,
+      rgba(20, 33, 61, 0.8) 32%,
+      rgba(20, 33, 61, 0.45) 60%,
+      rgba(20, 33, 61, 0.1) 100%);
   pointer-events: none;
 }
 
@@ -83,29 +83,29 @@
   position: relative;
   z-index: 2;
   max-width: 580px;
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
 .team-hero__eyebrow {
-  color: #ff3d2e;
+  color: var(--c-graphite);
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 0.02em;
   margin-bottom: 16px;
-  text-transform: capitalize;
+  text-transform: none;
 }
 
 .team-hero__title {
-  font-size: clamp(2.25rem, 4.2vw, 3.6rem);
+  font-size: var(--fs-display);
   font-weight: 800;
-  line-height: 1.18;
-  color: #ffffff;
+  line-height: 1.1;
+  color: #FFFFFF;
   margin-bottom: 24px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .team-hero__description {
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  font-size: var(--fs-body);
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.88);
   font-weight: 400;
@@ -113,7 +113,7 @@
 }
 
 .team-hero__description strong {
-  color: #ffffff;
+  color: #FFFFFF;
   font-weight: 700;
 }
 
@@ -180,7 +180,9 @@
 }
 
 .team-founder__body h2 {
-  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-size: var(--fs-headline);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   font-weight: 700;
   margin-bottom: 16px;
 }
@@ -233,16 +235,17 @@
 }
 
 .team-simplicity__heading {
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: var(--fs-subhead);
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--team-text);
   margin-bottom: 12px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .team-simplicity__tagline {
-  font-size: 1.15rem;
+  font-size: var(--fs-body);
+  line-height: 1.6;
   font-weight: 700;
   color: var(--team-text);
   margin-bottom: 20px;
@@ -250,7 +253,7 @@
 }
 
 .team-simplicity__description {
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   line-height: 1.7;
   color: var(--team-muted);
   margin-bottom: 24px;
@@ -270,7 +273,7 @@
 }
 
 .team-simplicity__list li {
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--team-muted);
 }
@@ -283,19 +286,19 @@
 .team-simplicity__media {
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
-  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow: 0 16px 40px rgba(20, 33, 61, 0.12);
+  border: 1px solid rgba(20, 33, 61, 0.12);
   transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .team--dark .team-simplicity__media {
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 16px 40px rgba(20, 33, 61, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .team-simplicity__media:hover {
   transform: translateY(-4px);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 24px 48px rgba(20, 33, 61, 0.18);
 }
 
 .team-simplicity__img {
@@ -313,8 +316,10 @@
 
 .team-trust__heading {
   text-align: center;
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-  font-weight: 700;
+  font-size: var(--fs-subhead);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 600;
   margin-bottom: 40px;
 }
 
@@ -360,50 +365,51 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid rgba(238, 48, 40, 0.25);
-  background: rgba(238, 48, 40, 0.04);
+  border: 1px solid var(--c-border);
+  background: var(--c-mist);
   padding: 5px 16px;
   border-radius: 999px;
   margin-bottom: 16px;
 }
 
 .team--dark .team-problem-solution__eyebrow-pill {
-  border-color: rgba(255, 88, 73, 0.3);
-  background: rgba(255, 88, 73, 0.08);
+  border-color: rgba(211, 56, 40, 0.3);
+  background: rgba(211, 56, 40, 0.08);
 }
 
 .team-problem-solution__eyebrow-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #ee3028;
+  background-color: var(--c-navy);
   display: inline-block;
 }
 
 .team-problem-solution__eyebrow-text {
-  font-size: 0.75rem;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
   font-weight: 800;
   letter-spacing: 0.1em;
-  color: #ee3028;
+  color: var(--c-graphite);
   text-transform: uppercase;
-  font-family: 'Poppins', sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 .team--dark .team-problem-solution__eyebrow-text {
-  color: #ff5849;
+  color: #D33828;
 }
 
 .team-problem-solution__title {
-  font-size: clamp(2rem, 3.8vw, 3rem);
-  font-weight: 800;
+  font-size: var(--fs-headline);
+  font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.18;
   color: var(--team-text);
   margin-bottom: 16px;
 }
 
 .team-problem-solution__subtitle {
-  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  font-size: var(--fs-body);
   font-weight: 400;
   line-height: 1.65;
   color: var(--team-muted);
@@ -432,13 +438,13 @@
 
 .team-problem-card:hover {
   transform: translateY(-4px);
-  border-color: #ee3028;
-  box-shadow: 0 16px 36px rgba(238, 48, 40, 0.12), 0 2px 8px rgba(238, 48, 40, 0.04);
+  border-color: var(--c-navy);
+  box-shadow: 0 16px 36px rgba(20, 33, 61, 0.06), 0 2px 8px rgba(20, 33, 61, 0.02);
 }
 
 .team--dark .team-problem-card:hover {
-  border-color: #ff5849;
-  box-shadow: 0 16px 36px rgba(255, 88, 73, 0.16), 0 2px 8px rgba(255, 88, 73, 0.08);
+  border-color: #D33828;
+  box-shadow: 0 16px 36px rgba(211, 56, 40, 0.18), 0 2px 8px rgba(211, 56, 40, 0.18);
 }
 
 .team-problem-card__top {
@@ -450,34 +456,35 @@
 
 .team-problem-card__number {
   font-size: 2.2rem;
-  font-weight: 800;
-  color: #ee3028;
+  font-weight: 600;
+  color: var(--c-navy);
   line-height: 1;
   letter-spacing: -0.02em;
 }
 
 .team--dark .team-problem-card__number {
-  color: #ff5849;
+  color: #D33828;
 }
 
 .team-problem-card__dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: rgba(238, 48, 40, 0.25);
+  background-color: var(--c-mist);
   margin-top: 6px;
 }
 
 .team-problem-card__title {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: var(--fs-subhead);
+  font-weight: 600;
   color: var(--team-text);
   margin-bottom: 12px;
-  line-height: 1.35;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .team-problem-card__desc {
-  font-size: 0.92rem;
+  font-size: var(--fs-body);
   line-height: 1.65;
   color: var(--team-muted);
   margin: 0;
@@ -491,7 +498,8 @@
 }
 
 .team-visual-comparison__heading {
-  font-size: 1.15rem;
+  font-size: var(--fs-body);
+  line-height: 1.6;
   font-weight: 700;
   color: var(--team-text);
   margin-bottom: 16px;
@@ -514,55 +522,57 @@
 }
 
 .team-visual-comparison__panel--before {
-  background-color: #f1f5f9;
+  background-color: #F4F6FA;
 }
 
 .team--dark .team-visual-comparison__panel--before {
-  background-color: #1a202c;
+  background-color: #14213D;
 }
 
 .team-visual-comparison__panel--after {
-  background-color: #0f172a;
+  background-color: #14213D;
 }
 
 .team-visual-comparison__badge-before {
   position: absolute;
   top: 20px;
   left: 20px;
-  background: rgba(30, 41, 59, 0.88);
+  background: rgba(20, 33, 61, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #ffffff;
-  font-size: 11px;
+  color: #FFFFFF;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 6px 14px;
   border-radius: 6px;
   z-index: 2;
-  font-family: 'Poppins', sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 .team-visual-comparison__badge-after {
   position: absolute;
   top: 20px;
   right: 20px;
-  background: #ee3028;
-  color: #ffffff;
-  font-size: 11px;
+  background: var(--c-navy);
+  color: #FFFFFF;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 6px 14px;
   border-radius: 6px;
   z-index: 2;
-  box-shadow: 0 2px 10px rgba(238, 48, 40, 0.35);
-  font-family: 'Poppins', sans-serif !important;
+  box-shadow: 0 2px 10px rgba(20, 33, 61, 0.12);
+  font-family: var(--font-sans) !important;
 }
 
 .team--dark .team-visual-comparison__badge-after {
-  background: #ff5849;
-  box-shadow: 0 2px 10px rgba(255, 88, 73, 0.4);
+  background: #D33828;
+  box-shadow: 0 2px 10px rgba(211, 56, 40, 0.18);
 }
 
 .team-visual-comparison__img {
@@ -593,21 +603,24 @@
 
 .team-meet__header h1,
 .team-meet__header h2 {
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-size: var(--fs-headline);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   font-weight: 700;
   margin-bottom: 8px;
 }
 
 .team-meet__subtitle {
-  color: #ff3d2e;
+  color: var(--c-graphite);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
+  line-height: 1.6;
 }
 
 .team-meet__intro {
   color: var(--team-muted);
   line-height: 1.7;
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
 }
 
 .team-meet__grid {
@@ -627,11 +640,11 @@
 
 .team-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(255, 61, 46, 0.12);
+  box-shadow: 0 20px 40px rgba(20, 33, 61, 0.06);
 }
 
 .team-card__media {
-  background: #ffffff;
+  background: #FFFFFF;
 }
 
 .team-card__media img {
@@ -669,13 +682,14 @@
 }
 
 .team-card__title h3 {
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
+  line-height: 1.6;
   font-weight: 600;
 }
 
 .team-card__body p {
   color: var(--team-muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
 }
 
@@ -714,10 +728,10 @@
 
   .team-hero__overlay {
     /* background: linear-gradient(180deg,
-        rgba(0, 0, 0, 0.88) 0%,
-        rgba(0, 0, 0, 0.84) 45%,
-        rgba(0, 0, 0, 0.92) 100%); */
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.8) 50%, rgba(0, 0, 0, 0.45) 100%, rgba(0, 0, 0, 0.1) 100%);
+        rgba(20, 33, 61, 0.88) 0%,
+        rgba(20, 33, 61, 0.84) 45%,
+        rgba(20, 33, 61, 0.92) 100%); */
+    background: linear-gradient(90deg, rgba(20, 33, 61, 0.94) 0%, rgba(20, 33, 61, 0.8) 50%, rgba(20, 33, 61, 0.45) 100%, rgba(20, 33, 61, 0.1) 100%);
   }
 
   .team-hero__content {
@@ -733,18 +747,18 @@
   }
 
   .team-hero__title {
-    font-size: clamp(1.65rem, 6.2vw, 2.15rem);
-    line-height: 1.25;
+    font-size: var(--fs-display);
+    line-height: 1.1;
     margin-bottom: 16px;
-    letter-spacing: -0.015em;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    letter-spacing: -0.025em;
+    text-shadow: 0 2px 10px rgba(20, 33, 61, 0.4);
   }
 
   .team-hero__description {
-    font-size: 0.925rem;
+    font-size: var(--fs-body);
     line-height: 1.6;
     color: rgba(255, 255, 255, 0.92);
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    text-shadow: 0 1px 6px rgba(20, 33, 61, 0.4);
   }
 
   .team-founder__card {
@@ -772,21 +786,26 @@
   }
 
   .team-simplicity__heading {
-    font-size: clamp(1.75rem, 5vw, 2.2rem);
+    font-size: var(--fs-subhead);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
   }
 
   .team-simplicity__tagline {
-    font-size: 1.05rem;
+    font-size: var(--fs-body);
+    line-height: 1.6;
     margin-bottom: 16px;
   }
 
   .team-simplicity__description {
-    font-size: 0.9rem;
+    font-size: var(--fs-body);
+    line-height: 1.6;
     margin-bottom: 20px;
   }
 
   .team-simplicity__list li {
-    font-size: 0.9rem;
+    font-size: var(--fs-body);
+    line-height: 1.6;
   }
 
   .team-simplicity__media {
@@ -845,13 +864,14 @@
   }
 
   .team-hero__title {
-    font-size: 1.6rem;
-    line-height: 1.25;
+    font-size: var(--fs-display);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
     margin-bottom: 14px;
   }
 
   .team-hero__description {
-    font-size: 0.88rem;
+    font-size: var(--fs-body);
     line-height: 1.55;
   }
 }

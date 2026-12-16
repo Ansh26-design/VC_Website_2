@@ -83,7 +83,7 @@ const Demos = () => {
               />
             </div>
             <div className="demo-card-body">
-              <h2 className="demo-card-title">Web Experience</h2>
+              <h2 className="demo-card-title">Web experience</h2>
               <p className="demo-card-subtitle">Design and visualize lighting in your browser.</p>
 
               <div className="demo-card-spacer" />
@@ -162,7 +162,7 @@ const Demos = () => {
               />
             </div>
             <div className="demo-card-body">
-              <h2 className="demo-card-title">Native Experience</h2>
+              <h2 className="demo-card-title">Native experience</h2>
               <p className="demo-card-subtitle">
                 High performance. Offline capable. Built natively.
               </p>
@@ -213,7 +213,7 @@ const Demos = () => {
                   width="20"
                   height="20"
                   fill="none"
-                  stroke="#FF3D00"
+                  stroke="#14213D"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -222,7 +222,7 @@ const Demos = () => {
                   <polyline points="9 11 11 13 15 9" />
                 </svg>
                 <div className="demo-tested-text">
-                  <h3>Designed & Tested on:</h3>
+                  <h3>Designed & tested on:</h3>
                   <p>Windows 10/11, MacBook Air M1, M2, M3</p>
                 </div>
               </div>
@@ -238,7 +238,7 @@ const Demos = () => {
               />
             </div>
             <div className="demo-card-body">
-              <h2 className="demo-card-title">Augmented Reality</h2>
+              <h2 className="demo-card-title">Augmented reality</h2>
               <p className="demo-card-subtitle">See lighting in your space before you decide.</p>
 
               <div className="demo-card-spacer" />

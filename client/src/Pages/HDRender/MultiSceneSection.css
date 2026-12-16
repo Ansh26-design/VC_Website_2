@@ -31,37 +31,38 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #ee3028;
+  background-color: var(--c-navy);
   display: inline-block;
 }
 
 .multi-scene-eyebrow-text {
-  font-size: 0.8rem;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: #ee3028;
+  color: var(--c-graphite);
   text-transform: uppercase;
-  font-family: 'Poppins', sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 .multi-scene-title {
-  font-size: clamp(2rem, 3.8vw, 3rem);
-  font-weight: 800;
+  font-size: var(--fs-headline);
+  font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.18;
   margin-bottom: 16px;
-  color: #090b0d;
-  font-family: 'Poppins', sans-serif !important;
+  color: #14213D;
+  font-family: var(--font-sans) !important;
 }
 
 .multi-scene-subtitle {
-  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  font-size: var(--fs-body);
   font-weight: 400;
   line-height: 1.6;
-  color: rgba(9, 11, 13, 0.7);
+  color: rgba(20, 33, 61, 0.7);
   max-width: 860px;
   margin: 0;
-  font-family: 'Poppins', sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 .multi-scene-grid {
@@ -71,11 +72,11 @@
 }
 
 .multi-scene-card {
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   border-radius: 20px;
   padding: 16px;
   border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 20px rgba(20, 33, 61, 0.04);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   flex-direction: column;
@@ -84,8 +85,8 @@
 
 .multi-scene-card:hover {
   transform: translateY(-4px);
-  border-color: #ee3028;
-  box-shadow: 0 12px 32px rgba(238, 48, 40, 0.14), 0 2px 8px rgba(238, 48, 40, 0.06);
+  border-color: var(--c-navy);
+  box-shadow: 0 12px 32px rgba(20, 33, 61, 0.07), 0 2px 8px rgba(20, 33, 61, 0.03);
 }
 
 /* Image Container */
@@ -95,7 +96,7 @@
   aspect-ratio: 4 / 3;
   border-radius: 14px;
   overflow: hidden;
-  background-color: #0f172a;
+  background-color: #14213D;
 }
 
 .multi-scene-image {
@@ -118,24 +119,25 @@
   background-color: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #1e293b;
-  font-size: 11px;
+  color: #14213D;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 5px 12px;
   border-radius: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 8px rgba(20, 33, 61, 0.15);
   z-index: 2;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  font-family: 'Poppins', sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 .multi-scene-card:hover .multi-scene-badge-pill {
-  background-color: #ee3028;
-  color: #ffffff;
-  border-color: #ee3028;
-  box-shadow: 0 2px 10px rgba(238, 48, 40, 0.35);
+  background-color: var(--c-navy);
+  color: #FFFFFF;
+  border-color: var(--c-navy);
+  box-shadow: 0 2px 10px rgba(20, 33, 61, 0.12);
 }
 
 .multi-scene-sku-badge {
@@ -145,16 +147,16 @@
   background-color: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #334155;
+  color: #14213D;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 5px 10px;
   border-radius: 6px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 8px rgba(20, 33, 61, 0.15);
   z-index: 2;
-  font-family: 'Poppins', sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 /* Content */
@@ -166,27 +168,27 @@
 }
 
 .multi-scene-card-title {
-  font-size: 1.15rem;
+  font-size: var(--fs-body);
   font-weight: 700;
-  color: #090b0d;
+  color: #14213D;
   margin-bottom: 8px;
-  line-height: 1.35;
-  font-family: 'Poppins', sans-serif !important;
+  line-height: 1.6;
+  font-family: var(--font-sans) !important;
 }
 
 .multi-scene-card-desc {
-  font-size: 0.9rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
-  color: rgba(9, 11, 13, 0.7);
+  color: rgba(20, 33, 61, 0.7);
   margin: 0;
   font-weight: 400;
-  font-family: 'Poppins', sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 /* Dark theme overrides */
 .multi-scene-dark .multi-scene-title,
 .multi-scene-dark .multi-scene-card-title {
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
 .multi-scene-dark .multi-scene-subtitle,
@@ -195,32 +197,32 @@
 }
 
 .multi-scene-dark .multi-scene-card {
-  background-color: #0f131a;
+  background-color: #14213D;
   border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 20px rgba(20, 33, 61, 0.35);
 }
 
 .multi-scene-dark .multi-scene-card:hover {
-  border-color: #ff5849;
-  box-shadow: 0 12px 32px rgba(255, 88, 73, 0.2), 0 2px 8px rgba(255, 88, 73, 0.1);
+  border-color: #D33828;
+  box-shadow: 0 12px 32px rgba(211, 56, 40, 0.18), 0 2px 8px rgba(211, 56, 40, 0.18);
 }
 
 .multi-scene-dark .multi-scene-badge-pill {
-  background-color: rgba(15, 23, 42, 0.85);
-  color: #f1f5f9;
+  background-color: rgba(20, 33, 61, 0.85);
+  color: #F4F6FA;
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .multi-scene-dark .multi-scene-card:hover .multi-scene-badge-pill {
-  background-color: #ff5849;
-  color: #ffffff;
-  border-color: #ff5849;
-  box-shadow: 0 2px 10px rgba(255, 88, 73, 0.4);
+  background-color: #D33828;
+  color: #FFFFFF;
+  border-color: #D33828;
+  box-shadow: 0 2px 10px rgba(211, 56, 40, 0.18);
 }
 
 .multi-scene-dark .multi-scene-sku-badge {
-  background-color: rgba(15, 23, 42, 0.85);
-  color: #f1f5f9;
+  background-color: rgba(20, 33, 61, 0.85);
+  color: #F4F6FA;
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -235,5 +237,27 @@
 
   .multi-scene-section {
     padding: 48px 0 64px;
+  }
+}
+
+/* CCT coding — 2700K / 2000K scenes use Warm Glow, 4000K uses Champagne */
+.multi-scene-card[data-segment] .multi-scene-card-body {
+  background: var(--seg);
+  padding: 20px 20px 22px;
+  border-radius: 0 0 16px 16px;
+}
+
+.multi-scene-card[data-segment] .multi-scene-badge-pill,
+.multi-scene-card[data-segment]:hover .multi-scene-badge-pill {
+  background-color: var(--seg);
+  color: var(--c-navy);
+  border-color: var(--seg-edge);
+}
+
+/* Narrow cards: move the SKU chip to the bottom corner so it never collides with the scene badge */
+@media (max-width: 560px) {
+  .multi-scene-sku-badge {
+    top: auto;
+    bottom: 14px;
   }
 }

@@ -18,7 +18,7 @@ const simulationCards: SimulationCardItem[] = [
     badgeText: '2700K WARM GLOW',
     sku: 'SKU: LX-4200-W',
     image: ASSETS_URL.HD_RENDER_SIM_1,
-    title: '2700K Warm Glow Scene',
+    title: '2700K warm glow scene',
     description:
       'Simulates relaxed hospitality and residential evening vibes, bringing forth rich wood and brass grain.',
   },
@@ -27,7 +27,7 @@ const simulationCards: SimulationCardItem[] = [
     badgeText: '4000K OFFICE DAYLIGHT',
     sku: 'SKU: LX-4200-C',
     image: ASSETS_URL.HD_RENDER_SIM_2,
-    title: '4000K Office Daylight Scene',
+    title: '4000K office daylight scene',
     description:
       'Clean, focused white distribution suitable for professional workspaces, active productivity, and medical clinics.',
   },
@@ -36,7 +36,7 @@ const simulationCards: SimulationCardItem[] = [
     badgeText: '2000K CINEMATIC DUSK',
     sku: 'SKU: LX-4200-D',
     image: ASSETS_URL.HD_RENDER_SIM_3,
-    title: '2000K Cinematic Dusk Scene',
+    title: '2000K cinematic dusk scene',
     description:
       'High-contrast accent spots and low-intensity dusk hues, sculpted specifically for art galleries and executive bars.',
   },
@@ -63,7 +63,11 @@ export default function MultiSceneSection() {
       {/* ── Cards Grid ── */}
       <div className="multi-scene-grid">
         {simulationCards.map((card) => (
-          <div key={card.id} className="multi-scene-card">
+          <div
+            key={card.id}
+            className="multi-scene-card"
+            data-segment={card.id === 'office-daylight' ? 'commercial' : 'residential'}
+          >
             {/* Image Container */}
             <div className="multi-scene-image-wrapper">
               <span className="multi-scene-badge-pill">{card.badgeText}</span>

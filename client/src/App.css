@@ -7,8 +7,10 @@
   justify-content: center;
   align-items: center;
   min-height: 60vh;
-  font-size: 1.2rem;
-  font-weight: 500;
+  font-size: var(--fs-subhead);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 600;
   font-family: inherit;
-  color: #ff594c;
+  color: var(--c-navy);
 }

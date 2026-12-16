@@ -25,20 +25,21 @@ export default function HDRenderSplat() {
           sx={{
             fontWeight: 700,
             color: colors.FONT_PRIMARY,
-            fontSize: { xs: '2rem', sm: '2.5rem', md: '3rem' },
-            lineHeight: 1.2,
+            fontSize: 'var(--fs-headline)',
+            lineHeight: 1.18,
+            letterSpacing: '-0.02em',
             mb: 2,
           }}
         >
-          Interactive Photorealistic Walkthrough
+          Interactive photorealistic walkthrough
         </Typography>
         <Typography
           variant="body1"
           sx={{
-            color: dark ? 'rgba(255,255,255,0.7)' : 'rgba(9,11,13,0.7)',
+            color: dark ? 'rgba(255,255,255,0.7)' : 'rgba(20, 33, 61, 0.7)',
             maxWidth: 600,
             mx: 'auto',
-            fontSize: { xs: '0.95rem', md: '1.05rem' },
+            fontSize: 'var(--fs-body)',
             lineHeight: 1.6,
           }}
         >
@@ -55,7 +56,7 @@ export default function HDRenderSplat() {
           mx: 'auto',
           borderRadius: '12px',
           overflow: 'hidden',
-          boxShadow: dark ? '0 12px 40px rgba(0,0,0,0.5)' : '0 12px 40px rgba(0,0,0,0.15)',
+          boxShadow: dark ? '0 12px 40px rgba(20, 33, 61, 0.5)' : '0 12px 40px rgba(20, 33, 61, 0.15)',
         }}
       >
         <GaussianSplatViewer />

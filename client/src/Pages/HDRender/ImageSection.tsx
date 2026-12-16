@@ -31,37 +31,37 @@ const getImageUrl = (image: string | undefined) => {
 const IMAGE_ASSETS = [
   {
     img: 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/Img_1.webp',
-    title: 'Office Room',
+    title: 'Office room',
     desc: 'Office Room',
   },
   {
     img: 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/Img_2.webp',
-    title: 'Hospital Room',
+    title: 'Hospital room',
     desc: 'Hospitals',
   },
   {
     img: '/rainy-suburban-streetlight-reflections.png',
-    title: 'Rainy Suburban Streetlight Reflections',
+    title: 'Rainy suburban streetlight reflections',
     desc: 'Rainy suburban street with streetlight reflections on wet pavement.',
   },
   {
     img: 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/Img_4.webp',
-    title: 'Reception Lobby',
+    title: 'Reception lobby',
     desc: 'Reception Lobby',
   },
   {
     img: 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/Img_5.webp',
-    title: 'Living Room',
+    title: 'Living room',
     desc: 'Living Room',
   },
   {
     img: 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/0008.png',
-    title: 'Luxury Living Room',
+    title: 'Luxury living room',
     desc: 'Luxury Living Room',
   },
   {
     img: 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/0009.png',
-    title: 'Modern Living Room',
+    title: 'Modern living room',
     desc: 'Modern Living Room',
   },
 ];
@@ -137,8 +137,9 @@ export default function HDRenderImages() {
           sx={{
             fontWeight: 700,
             color: colors.FONT_PRIMARY,
-            fontSize: { xs: '2rem', sm: '2.5rem', md: '3rem' },
-            lineHeight: 1.2,
+            fontSize: 'var(--fs-headline)',
+            lineHeight: 1.18,
+            letterSpacing: '-0.02em',
             mb: 2,
           }}
         >
@@ -147,10 +148,10 @@ export default function HDRenderImages() {
         <Typography
           variant="body1"
           sx={{
-            color: dark ? 'rgba(255,255,255,0.7)' : 'rgba(9,11,13,0.7)',
+            color: dark ? 'rgba(255,255,255,0.7)' : 'rgba(20, 33, 61, 0.7)',
             maxWidth: 600,
             mx: 'auto',
-            fontSize: { xs: '0.95rem', md: '1.05rem' },
+            fontSize: 'var(--fs-body)',
             lineHeight: 1.6,
           }}
         >
@@ -202,7 +203,7 @@ export default function HDRenderImages() {
           sx={{
             position: 'fixed',
             inset: 0,
-            bgcolor: 'rgba(0,0,0,0.92)',
+            bgcolor: 'rgba(20, 33, 61, 0.92)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -217,7 +218,7 @@ export default function HDRenderImages() {
               position: 'absolute',
               top: 16,
               right: 16,
-              color: '#fff',
+              color: '#FFFFFF',
               bgcolor: 'rgba(255,255,255,0.1)',
               '&:hover': { bgcolor: 'rgba(255,255,255,0.2)' },
             }}
@@ -234,7 +235,7 @@ export default function HDRenderImages() {
             sx={{
               position: 'absolute',
               left: { xs: 8, md: 24 },
-              color: '#fff',
+              color: '#FFFFFF',
               bgcolor: 'rgba(255,255,255,0.1)',
               '&:hover': { bgcolor: 'rgba(255,255,255,0.2)' },
             }}
@@ -250,7 +251,7 @@ export default function HDRenderImages() {
               maxHeight: '85vh',
               borderRadius: '8px',
               overflow: 'hidden',
-              boxShadow: '0 32px 80px rgba(0,0,0,0.8)',
+              boxShadow: '0 32px 80px rgba(20, 33, 61, 0.8)',
               display: 'flex',
               flexDirection: 'column',
             }}
@@ -276,7 +277,7 @@ export default function HDRenderImages() {
             sx={{
               position: 'absolute',
               right: { xs: 8, md: 24 },
-              color: '#fff',
+              color: '#FFFFFF',
               bgcolor: 'rgba(255,255,255,0.1)',
               '&:hover': { bgcolor: 'rgba(255,255,255,0.2)' },
             }}

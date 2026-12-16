@@ -32,8 +32,8 @@ function App() {
   useEffect(() => {
     const body = document.querySelector('body');
     if (body) {
-      body.style.backgroundColor = dark ? '#090B0D' : '#FFFFFF';
-      body.className = dark ? 'theme--dark' : 'theme--light';
+      body.style.backgroundColor = '#FFFFFF';
+      body.className = 'theme--light'; // light theme only
     }
   }, [dark]);
 
@@ -42,6 +42,7 @@ function App() {
   return (
     <BrowserRouter>
       <GoogeAnalytics />
+      <div className="page-glow" aria-hidden="true" />
       {showMobileNav ? <MobileNav /> : <Nav />}
       <Pages />
       <Footer />

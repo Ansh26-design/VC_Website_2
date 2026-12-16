@@ -5,15 +5,16 @@
   gap: 2rem;
 }
 .footer-links {
-  color: white;
+  color: var(--c-navy);
   text-decoration: none !important;
 }
 .pointer {
   cursor: pointer;
 }
 .footer-container {
-  background-color: #18181b !important;
-  color: white;
+  background-color: var(--c-mist) !important;
+  color: var(--c-graphite);
+  border-top: 1px solid var(--c-border);
 }
 
 .footer-container .right-container {
@@ -28,13 +29,17 @@
 }
 
 .left-container > p {
-  line-height: 34px;
-  font-size: 16px;
+  line-height: 1.6;
+  font-size: var(--fs-body);
   font-weight: 400;
 }
 
 .footer-container-bottom {
-  background-color: #ff3d2e;
+  background-color: var(--c-white);
+  border-top: 1px solid var(--c-border);
+  color: var(--c-graphite);
+  font-size: var(--fs-caption);
+  line-height: 1.5;
 }
 
 .footer-btm-data {
@@ -50,7 +55,14 @@
 }
 
 .link-start {
-  color: #fff;
+  color: var(--c-navy);
+  font-weight: 600;
+}
+
+.footer-container a:hover {
+  color: var(--c-navy);
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
 }
 
 .right-container > div > p {
@@ -66,8 +78,8 @@
 
 @media only screen and (max-width: 768px) {
   .right-container > div > p {
-    line-height: 30px;
-    font-size: 16px;
+    line-height: 1.6;
+    font-size: var(--fs-body);
     font-weight: 400;
   }
 
@@ -79,7 +91,19 @@
   }
 
   .footer-btm-data > div {
-    font-size: 12px;
-    color: black;
+    font-size: var(--fs-caption);
+    line-height: 1.5;
+    color: var(--c-graphite);
   }
+}
+
+/* Social icons sit on a light strip now — render them in ink navy */
+.icon-container-footer img:not([alt="WhatsApp"]) {
+  filter: brightness(0) invert(11%) sepia(28%) saturate(2200%) hue-rotate(200deg) brightness(92%);
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.icon-container-footer a:hover img:not([alt="WhatsApp"]) {
+  opacity: 1;
 }

@@ -44,31 +44,31 @@ const csuiteBenefits: BenefitItem[] = [
   {
     id: 'sales-cycle',
     icon: <Box size={22} strokeWidth={1.8} />,
-    title: 'Shorter Sales Cycle',
+    title: 'Shorter sales cycle',
     description: 'Decisions reached in shared sessions, not serial handoffs',
   },
   {
     id: 'spec-retention',
     icon: <ShieldCheck size={22} strokeWidth={1.8} />,
-    title: 'Higher Spec Retention',
+    title: 'Higher spec retention',
     description: 'Conviction built early keeps your fixture in the order',
   },
   {
     id: 'cost-to-sell',
     icon: <BarChart3 size={22} strokeWidth={1.8} />,
-    title: 'Lower Cost to Sell',
+    title: 'Lower cost to sell',
     description: 'Less spend on showrooms, samples & travel',
   },
   {
     id: 'differentiation',
     icon: <Atom size={22} strokeWidth={1.8} />,
-    title: 'Differentiation Beyond Price',
+    title: 'Differentiation beyond price',
     description: "An experience competitors can't put in a PDF",
   },
   {
     id: 'fewer-returns',
     icon: <CircleX size={22} strokeWidth={1.8} />,
-    title: 'Fewer Returns',
+    title: 'Fewer returns',
     description: 'Buyers see the lit result before they commit',
   },
   {
@@ -83,21 +83,21 @@ const businessProblemCards: BenefitItem[] = [
   {
     id: 'spec-substitution',
     icon: <AlertTriangle size={20} strokeWidth={1.8} />,
-    title: 'Specs Get Substituted',
+    title: 'Specs get substituted',
     description:
       'At bid stage, an unproven lighting design makes it easier for competitors to replace your specified product.',
   },
   {
     id: 'mockup-cost',
     icon: <Store size={20} strokeWidth={1.8} />,
-    title: 'Costly Mock-ups & Samples',
+    title: 'Costly mock-ups & samples',
     description:
       'Physical mock-ups, sample kits, showrooms and travel add cost to every project.',
   },
   {
     id: 'slow-approvals',
     icon: <Clock size={20} strokeWidth={1.8} />,
-    title: 'Slow Approvals',
+    title: 'Slow approvals',
     description:
       'Designers, owners, contractors and reps review too late or not at all — putting the spec and margin at risk.',
   },
@@ -153,7 +153,7 @@ type CapabilityStep = {
 const spacesCapabilities: CapabilityStep[] = [
   {
     step: '01',
-    color: '#ea580c',
+    color: '#14213D',
     title: 'Space',
     tagline: '“Accurate Spaces, Built Right”',
     items: [
@@ -165,7 +165,7 @@ const spacesCapabilities: CapabilityStep[] = [
   },
   {
     step: '02',
-    color: '#d97706',
+    color: '#14213D',
     title: 'Catalog3D',
     tagline: '“Realistic Products You Can Trust”',
     items: [
@@ -177,7 +177,7 @@ const spacesCapabilities: CapabilityStep[] = [
   },
   {
     step: '03',
-    color: '#65a30d',
+    color: '#14213D',
     title: 'Design',
     tagline: '“Design Beautiful Lighting With Ease”',
     items: [
@@ -190,7 +190,7 @@ const spacesCapabilities: CapabilityStep[] = [
   },
   {
     step: '04',
-    color: '#16a34a',
+    color: '#14213D',
     title: 'Collaborate3D',
     tagline: '“Collaborate Better, Decide Smarter”',
     items: [
@@ -202,7 +202,7 @@ const spacesCapabilities: CapabilityStep[] = [
   },
   {
     step: '05',
-    color: '#0d9488',
+    color: '#14213D',
     title: 'Photometry',
     tagline: '“Precision Performance”',
     items: [
@@ -214,7 +214,7 @@ const spacesCapabilities: CapabilityStep[] = [
   },
   {
     step: '06',
-    color: '#0f766e',
+    color: '#14213D',
     title: 'Approvals',
     tagline: '“Faster Approvals, Greater Confidence”',
     items: [
@@ -230,7 +230,7 @@ const leaderTabs: LeaderTab[] = [
     id: 'cro',
     label: 'CRO',
     theme: 'cro',
-    header: 'Accelerate Revenue & Protect Every Deal',
+    header: 'Accelerate revenue & protect every deal',
     challenge: [
       <>
         <strong>Slow Sales Cycles</strong> — Design revisions & stakeholder handoffs delay closure.
@@ -259,7 +259,7 @@ const leaderTabs: LeaderTab[] = [
     id: 'ceo',
     label: 'CEO',
     theme: 'ceo',
-    header: 'Drive Premium Growth & Defend Margins',
+    header: 'Drive premium growth & defend margins',
     challenge: [
       <>
         <strong>Pricing Pressure</strong> — Product parity erodes margins.
@@ -288,7 +288,7 @@ const leaderTabs: LeaderTab[] = [
     id: 'cmo',
     label: 'CMO',
     theme: 'cmo',
-    header: 'Elevate Brand Storytelling & Engagement',
+    header: 'Elevate brand storytelling & engagement',
     challenge: [
       <>
         <strong>Static Marketing</strong> — Catalogs don't create strong engagement.
@@ -317,7 +317,7 @@ const leaderTabs: LeaderTab[] = [
     id: 'cfo',
     label: 'CFO',
     theme: 'cfo',
-    header: 'Reduce Costs & Maximize ROI',
+    header: 'Reduce costs & maximize ROI',
     challenge: [
       <>
         <strong>High Overhead</strong> — Physical showrooms & samples increase CapEx.
@@ -346,7 +346,7 @@ const leaderTabs: LeaderTab[] = [
     id: 'cio',
     label: 'CIO',
     theme: 'cio',
-    header: 'Build a Future-Ready Digital Foundation',
+    header: 'Build a future-ready digital foundation',
     challenge: [
       <>
         <strong>Data Silos</strong> — CAD/BIM/IFC imports and luminaire data live across disconnected tools.
@@ -484,7 +484,7 @@ const CSuite = () => {
 
             {/* Crawler & AI Accessible Role Fallback for all 5 C-Suite roles */}
             <div className="seo-crawler-fallback" aria-hidden="true">
-              <h3>Spaces365 by Executive Role</h3>
+              <h3>Spaces365 by executive role</h3>
               {leaderTabs.map((tab) => (
                 <article key={tab.id}>
                   <h4>{tab.label}: {tab.header}</h4>
@@ -517,7 +517,7 @@ const CSuite = () => {
               <span aria-hidden="true" /> THE BUSINESS PROBLEM
             </span>
             <h2 className="csuite-business-problem-title">
-              Every Lost Spec Is Lost Margin.
+              Every lost spec is lost margin.
             </h2>
             <p className="csuite-business-problem-subtitle">
               Lighting is still sold through 2D PDFs, sample kits and long approval loops.
@@ -548,7 +548,7 @@ const CSuite = () => {
         <Container>
           <div className="csuite-why-matters-header">
             <h2 className="csuite-why-matters-title text-center">
-              Why It Matters to the C-Suite
+              Why it matters to the C-suite
             </h2>
             <p className="csuite-why-matters-subtitle text-center">
               Transform customer experiences into predictable growth, accelerated pipelines, and
@@ -576,7 +576,7 @@ const CSuite = () => {
           <div className="csuite-cause-effect-header text-center">
             <span className="csuite-cause-effect-badge">CAUSE &amp; EFFECT</span>
             <h2 className="csuite-cause-effect-title">
-              How Spaces365 Is Designed to Address Each
+              How Spaces365 is designed to address each
             </h2>
             <p className="csuite-cause-effect-subtitle">
               A direct, cause-and-effect map — not a stats claim.
@@ -631,7 +631,7 @@ const CSuite = () => {
         <Container>
           <div className="csuite-capabilities-header">
             <h2 className="csuite-capabilities-title text-center">
-              Spaces365 — One Platform. Six Powerful Capabilities.
+              Spaces365 — one platform. Six powerful capabilities.
             </h2>
             <p className="csuite-capabilities-subtitle text-center">
               One connected workflow. Every stakeholder, every step.

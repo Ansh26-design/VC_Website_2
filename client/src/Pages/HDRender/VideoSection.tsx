@@ -17,25 +17,25 @@ const BASE_URL = 'https://d3t7cnf9sa42u5.cloudfront.net/';
 
 const videos: VideoItem[] = [
   {
-    title: 'Office Room',
+    title: 'Office room',
     type: 'office',
     url: BASE_URL + 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/Office.mp4',
     thumbnail: 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/Img_1.webp',
   },
   {
-    title: 'Living Room',
+    title: 'Living room',
     type: 'living',
     url: BASE_URL + 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/Living room.mp4',
     thumbnail: 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/Img_5.webp',
   },
   {
-    title: 'Exterior View',
+    title: 'Exterior view',
     type: 'exterior',
     url: BASE_URL + 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/Exterior.mp4',
     thumbnail: 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/Img_3.webp',
   },
   {
-    title: 'Reception Lobby',
+    title: 'Reception lobby',
     type: 'hotel',
     url: BASE_URL + 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/Hotel lobby.mp4',
     thumbnail: 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/Img_4.webp',
@@ -103,8 +103,9 @@ export default function HDRenderVideos() {
           sx={{
             fontWeight: 700,
             color: colors.FONT_PRIMARY,
-            fontSize: { xs: '2rem', sm: '2.5rem', md: '3rem' },
-            lineHeight: 1.2,
+            fontSize: 'var(--fs-headline)',
+            lineHeight: 1.18,
+            letterSpacing: '-0.02em',
             mb: 2,
           }}
         >
@@ -113,10 +114,10 @@ export default function HDRenderVideos() {
         <Typography
           variant="body1"
           sx={{
-            color: dark ? 'rgba(255,255,255,0.7)' : 'rgba(9,11,13,0.7)',
+            color: dark ? 'rgba(255,255,255,0.7)' : 'rgba(20, 33, 61, 0.7)',
             maxWidth: 600,
             mx: 'auto',
-            fontSize: { xs: '0.95rem', md: '1.05rem' },
+            fontSize: 'var(--fs-body)',
             lineHeight: 1.6,
           }}
         >
@@ -150,12 +151,12 @@ export default function HDRenderVideos() {
               borderRadius: '8px',
               cursor: 'pointer',
               aspectRatio: '16/9',
-              boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
+              boxShadow: '0 4px 20px rgba(20, 33, 61, 0.08)',
               border: `1px solid ${colors.PRIMARY}15`,
               transition: 'transform 0.35s ease, box-shadow 0.35s ease',
               '&:hover': {
                 transform: 'translateY(-4px)',
-                boxShadow: dark ? '0 12px 30px rgba(255,255,255,0.08)' : '0 12px 30px rgba(0,0,0,0.15)',
+                boxShadow: dark ? '0 12px 30px rgba(255,255,255,0.08)' : '0 12px 30px rgba(20, 33, 61, 0.15)',
                 '& img': {
                   transform: 'scale(1.04)',
                 },
@@ -193,12 +194,12 @@ export default function HDRenderVideos() {
                 width: 56,
                 height: 56,
                 borderRadius: '18px',
-                backgroundColor: 'rgba(0, 0, 0, 0.65)',
+                backgroundColor: 'rgba(20, 33, 61, 0.65)',
                 backdropFilter: 'blur(4px)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#fff',
+                color: '#FFFFFF',
                 transition: 'all 0.3s ease',
                 border: '2px solid rgba(255,255,255,0.4)',
               }}

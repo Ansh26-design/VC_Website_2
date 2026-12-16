@@ -4,7 +4,7 @@
   aspect-ratio: 1.62;
   border-radius: 12px;
   overflow: hidden;
-  background: #0a0a0a;
+  background: #14213D;
   box-shadow: var(--home-image-shadow);
   border: 1px solid rgba(255, 255, 255, 0.08);
   contain: layout paint;
@@ -38,8 +38,8 @@
 }
 
 .splat-loader__spinner {
-  color: #d12c20;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+  color: var(--c-navy);
+  filter: drop-shadow(0 2px 8px rgba(20, 33, 61, 0.35));
   animation: splat-loader-spin 1s linear infinite;
 }
 
@@ -48,11 +48,11 @@
   padding: 8px 16px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.94);
-  color: #d12c20;
+  color: var(--c-graphite);
   font-size: 0.82rem;
   font-weight: 600;
   text-align: center;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 6px 20px rgba(20, 33, 61, 0.2);
 }
 
 @keyframes splat-loader-spin {
@@ -104,11 +104,12 @@
   padding: 6px 12px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.94);
-  color: #d12c20;
-  font-size: 0.78rem;
+  color: var(--c-graphite);
+  font-size: var(--fs-caption);
+  line-height: 1.5;
   font-weight: 600;
   letter-spacing: 0.01em;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 4px 16px rgba(20, 33, 61, 0.18);
   pointer-events: none;
 }
 
@@ -149,11 +150,11 @@
   padding: 8px 16px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.96);
-  color: #d12c20;
+  color: var(--c-navy);
   font-size: 0.82rem;
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 6px 20px rgba(20, 33, 61, 0.2);
   animation: splat-brand-in 0.6s ease;
 }
 
@@ -176,7 +177,7 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  color: #fff;
+  color: #FFFFFF;
   pointer-events: none;
   opacity: 1;
   transition: opacity 0.4s ease;
@@ -200,8 +201,8 @@
   place-items: center;
   width: 88px;
   height: 88px;
-  color: #fff;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.55)) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
+  color: #FFFFFF;
+  filter: drop-shadow(0 2px 8px rgba(20, 33, 61, 0.55)) drop-shadow(0 8px 24px rgba(20, 33, 61, 0.45));
   animation: splat-stage-in 0.4s ease;
 }
 
@@ -211,14 +212,14 @@
   justify-content: center;
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(22, 22, 22, 0.82);
+  background: rgba(20, 33, 61, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 0.82rem;
   font-weight: 500;
   white-space: nowrap;
   box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.35),
-    0 12px 32px rgba(0, 0, 0, 0.45);
+    0 2px 8px rgba(20, 33, 61, 0.35),
+    0 12px 32px rgba(20, 33, 61, 0.45);
   animation: splat-stage-in 0.35s ease;
 }
 
@@ -269,13 +270,13 @@
   min-height: 0;
   overflow: hidden;
   border-radius: 16px;
-  background: #f4f4f4;
+  background: #F4F6FA;
   box-shadow: 
-    0 1.31px 2.62px rgba(0, 0, 0, 0.1),
-    0 5.24px 5.24px rgba(0, 0, 0, 0.09),
-    0 13.09px 7.85px rgba(0, 0, 0, 0.05),
-    0 22.25px 9.16px rgba(0, 0, 0, 0.01),
-    0 35.34px 9.16px rgba(0, 0, 0, 0);
+    0 1.31px 2.62px rgba(20, 33, 61, 0.1),
+    0 5.24px 5.24px rgba(20, 33, 61, 0.09),
+    0 13.09px 7.85px rgba(20, 33, 61, 0.05),
+    0 22.25px 9.16px rgba(20, 33, 61, 0.01),
+    0 35.34px 9.16px rgba(20, 33, 61, 0);
 }
 
 .splat-compare__pane .gaussian-splat-viewer__placeholder {
@@ -307,7 +308,7 @@
 }
 
 .splat-compare__play {
-  color: #8d8d8d;
+  color: #5B6475;
   flex-shrink: 0;
 }
 
@@ -319,9 +320,9 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #ffffff;
-  color: #d12c20;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+  background: #FFFFFF;
+  color: var(--c-navy);
+  box-shadow: 0 6px 20px rgba(20, 33, 61, 0.16);
 }
 
 .splat-compare__join {
@@ -347,7 +348,7 @@
   width: 70%;
   justify-self: anchor-center;
   box-sizing: border-box;
-  border: 1px solid #c8c8c8;
+  border: 1px solid #E3E7EF;
   border-top: none;
   border-radius: 0 0 24px 24px;
   pointer-events: none;
@@ -363,10 +364,10 @@
   margin-top: 20px;
   padding: 10px 22px;
   border: none;
-  background: #ffffff;
-  color: #e24a32;
+  background: #FFFFFF;
+  color: var(--c-navy);
   animation: none;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1), 0 8px 8px rgba(0, 0, 0, 0.09), 0 19px 11px rgba(0, 0, 0, 0.05), 0 33px 13px rgba(0, 0, 0, 0.01) !important;
+  box-shadow: 0 2px 5px rgba(20, 33, 61, 0.1), 0 8px 8px rgba(20, 33, 61, 0.09), 0 19px 11px rgba(20, 33, 61, 0.05), 0 33px 13px rgba(20, 33, 61, 0.01) !important;
 }
 
 .splat-compare__brand-icon {
@@ -376,7 +377,7 @@
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  color: #e24a32;
+  color: var(--c-navy);
 }
 
 @media (max-width: 900px) {
@@ -390,19 +391,22 @@
   .splat-transition__scene-label {
     left: 12px;
     bottom: 12px;
-    font-size: 0.72rem;
+    font-size: var(--fs-caption);
+    line-height: 1.5;
     padding: 5px 10px;
   }
 
   .splat-transition__brand {
     bottom: 12px;
-    font-size: 0.75rem;
+    font-size: var(--fs-caption);
+    line-height: 1.5;
     padding: 7px 12px;
     gap: 6px;
   }
 
   .splat-loader__text {
-    font-size: 0.75rem;
+    font-size: var(--fs-caption);
+    line-height: 1.5;
     padding: 7px 12px;
   }
 
@@ -412,6 +416,7 @@
   }
 
   .splat-overlay__caption {
-    font-size: 0.78rem;
+    font-size: var(--fs-caption);
+    line-height: 1.5;
   }
 }

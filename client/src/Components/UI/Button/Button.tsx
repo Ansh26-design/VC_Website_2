@@ -42,7 +42,7 @@ export default function Button(props: Props) {
           buttonTransparent: props.varient === 'transparent',
           'bg-transparent text-slate-800': props.varient === null,
         },
-        'hover:bg-[#FF8279] hover:border-white hover:text-white',
+        'hover:bg-[#BC3122] hover:border-white hover:text-white',
         props.className
       )}
       data-innertext={props.innertext}

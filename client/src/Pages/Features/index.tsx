@@ -105,7 +105,7 @@ const Features = () => {
     <main className={`features ${dark ? 'features--dark' : 'features--light'}`}>
       <Container>
         <header className="features-header">
-          <h1 className="features-header__title">Spaces365 Features</h1>
+          <h1 className="features-header__title">Spaces365 features</h1>
           <p className="features-header__subtitle">
             Empowering Lighting Companies to Win Business
           </p>

@@ -5,8 +5,8 @@ import type { RootState } from '../../Redux/Store';
 import { getColors } from './theme';
 
 const bullets = [
-  '⁠Streamline the Approval process for renovation & new construction.',
-  'Deliver a high-fidelity Preview for stakeholder decision-making.',
+  '⁠Streamline the approval process for renovation & new construction.',
+  'Deliver a high-fidelity preview for stakeholder decision-making.',
   '⁠Photorealistic rendering of images, videos & interactive walkthroughs.',
   '⁠Reduce decision-making time & guesswork.',
 ];
@@ -34,9 +34,10 @@ export default function HeroSection() {
             variant="h2"
             component="h1"
             sx={{
-              fontSize: { xs: '2.4rem', md: '3.2rem' },
-              fontWeight: 700,
-              lineHeight: 1.2,
+              fontSize: 'var(--fs-display)',
+              fontWeight: 800,
+              lineHeight: 1.1,
+              letterSpacing: '-0.025em',
               mb: 4,
             }}
           >

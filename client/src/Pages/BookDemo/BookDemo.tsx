@@ -170,19 +170,19 @@ export default function BookDemo() {
               <li className="info-bullet">
                 <CheckIcon />
                 <span>
-                  Win bids
+                  Win more specs
                 </span>
               </li>
               <li className="info-bullet">
                 <CheckIcon />
                 <span>
-                  Obtain approvals
+                  Approvals in days, not weeks
                 </span>
               </li>
               <li className="info-bullet">
                 <CheckIcon />
                 <span>
-                  Value before install
+                  Cut sample &amp; mockup costs
                 </span>
               </li>
             </ul>
@@ -191,7 +191,7 @@ export default function BookDemo() {
           {/* Right Column: Form Container */}
           <div className="book-demo-card">
             <div className="book-demo-header">
-              <h2>Schedule Consultation</h2>
+              <h2>Schedule consultation</h2>
               <p>Request a customized walk-through and pilot session for your product catalog.</p>
             </div>
             <form

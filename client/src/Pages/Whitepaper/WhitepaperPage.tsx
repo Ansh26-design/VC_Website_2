@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ASSETS_URL } from '../../Common/constants';
 import { useDocumentMetadata } from '../../utils/useDocumentMetadata';
@@ -486,6 +486,20 @@ const formatCurrency = (val: number): string => `$${Math.round(val).toLocaleStri
 
 const WhitepaperPage: React.FC = () => {
   useDocumentMetadata(ROUTES_METADATA['/executive-brief']);
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  // Give every table cell its column header as data-label, so narrow screens
+  // can show each row as a stacked card instead of cutting columns off.
+  useEffect(() => {
+    pageRef.current?.querySelectorAll('.wp-tbl-wrap table').forEach((table) => {
+      const headers = Array.from(table.querySelectorAll('thead th')).map((th) => th.textContent?.trim() ?? '');
+      table.querySelectorAll('tbody tr').forEach((row) => {
+        Array.from(row.children).forEach((cell, i) => {
+          if (headers[i]) cell.setAttribute('data-label', headers[i]);
+        });
+      });
+    });
+  }, []);
 
   // Active Capability Stepper
   const [activeCapIdx, setActiveCapIdx] = useState<number>(0);
@@ -549,7 +563,7 @@ const WhitepaperPage: React.FC = () => {
   ];
 
   return (
-    <div className="whitepaper-page">
+    <div className="whitepaper-page" ref={pageRef}>
       {/* Hero Section */}
       <section className="wp-hero" id="top">
         <div className="wp-wrap">

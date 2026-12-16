@@ -11,7 +11,6 @@ import { useDocumentMetadata } from '../../utils/useDocumentMetadata';
 import { ROUTES_METADATA } from '../../Common/routesMetadata';
 import GaussianSplatViewer from '../../Components/GaussianSplatViewer/GaussianSplatViewer';
 import { HiTrophy, HiBolt, HiBanknotes, HiShieldCheck } from 'react-icons/hi2';
-import heroCheckMark from './assets/check-mark.png';
 import './Home.css';
 
 /* ----------------------------------------------------------------------------
@@ -51,7 +50,7 @@ const howItWorksSteps: HowWorksStep[] = [
     id: 'capture-spaces',
     number: '01',
     theme: 'orange',
-    title: 'Capture Existing Spaces',
+    title: 'Capture existing spaces',
     subtitle: 'Turn photos, plans, and BIM data into digital twins.',
     image: ASSETS_URL.SPACES365_INTRO_4,
     includes: [
@@ -66,7 +65,7 @@ const howItWorksSteps: HowWorksStep[] = [
     id: 'validate-installation',
     number: '02',
     theme: 'orange',
-    title: 'Validate Before Installation',
+    title: 'Validate before installation',
     subtitle: 'Simulate lighting performance using your luminaires and IES data.',
     image: ASSETS_URL.SPACES365_INTRO_2,
     includes: [
@@ -82,7 +81,7 @@ const howItWorksSteps: HowWorksStep[] = [
     id: 'align-stakeholder',
     number: '03',
     theme: 'orange',
-    title: 'Align Every Stakeholder',
+    title: 'Align every stakeholder',
     subtitle: 'Collaborate with architects, consultants, contractors, and clients in one workspace.',
     image: ASSETS_URL.SPACES365_INTRO_5,
     includes: [
@@ -110,7 +109,7 @@ const whySlides: WhySlide[] = [
   {
     id: 'commercial-lighting',
     number: 1,
-    title: 'Commercial Retrofit',
+    title: 'Commercial retrofit',
     feature: 'AI-driven 3D reconstruction straight from site photos.',
     benefit: 'Capture high-margin renovation share — no CAD or mock-ups needed.',
     images: [ASSETS_URL.SOLUTIONS_COMMERCIAL_RETROFIT],
@@ -118,7 +117,7 @@ const whySlides: WhySlide[] = [
   {
     id: 'residential-lighting',
     number: 2,
-    title: 'Residential New Construction',
+    title: 'Residential new construction',
     feature: 'Interactive 3D layouts with effortless drag-and-drop placement.',
     benefit: 'Scale revenue per plot and upsell buyers into premium packages.',
     images: [ASSETS_URL.SOLUTIONS_RESIDENTIAL_NEW],
@@ -127,7 +126,7 @@ const whySlides: WhySlide[] = [
   {
     id: 'reduce-waste',
     number: 3,
-    title: 'Reduce Waste and Returns',
+    title: 'Reduce waste and returns',
     feature: 'Photorealistic pre-visualization catches spec errors before fabrication.',
     benefit: 'Cuts costly returns and rework across every project type you run.',
     images: [ASSETS_URL.SOLUTIONS_WASTE],
@@ -271,7 +270,10 @@ const Hero = ({
           <ul className="home-hero__bullets">
             {heroBullets.map((bullet, idx) => (
               <li key={idx} className="home-bullet">
-                <img src={heroCheckMark} alt="" aria-hidden="true" className="home-hero__check" />
+                <svg className="home-hero__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="8 12.5 11 15.5 16 9.5" />
+                </svg>
                 <span>
                   {bullet.prefix && (
                     <strong className="home-bullet__prefix">{bullet.prefix} &ndash; </strong>
@@ -525,14 +527,14 @@ export const OutcomesSection = ({
         <div className="home-outcomes__header">
           <span className="home-outcomes__eyebrow">OUTCOMES</span>
           <h2 className="home-outcomes__title">
-            One Platform. Every Lighting Market Segment.
+            One platform. Every lighting market segment.
           </h2>
           <p className="home-outcomes__subtitle">
             Show buyers your luminaires in their own space, and close specifications faster.
           </p>
         </div>
 
-        <div className="home-outcomes__card">
+        <div className="home-outcomes__card" data-segment={activeId}>
           <div className="home-outcomes__tabs" role="tablist" aria-label="Lighting market segments">
             {OUTCOMES_TABS.map((tab) => {
               const isActive = tab.id === activeId;
@@ -586,7 +588,7 @@ export const OutcomesSection = ({
                     className="home-outcomes__video-thumb"
                   />
                   <div className="home-outcomes__play-btn" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="#FFFFFF">
                       <path d="M8 5v14l11-7z" />
                     </svg>
                   </div>
@@ -596,7 +598,7 @@ export const OutcomesSection = ({
                       viewBox="0 0 24 24"
                       width="20"
                       height="20"
-                      fill="#ffffff"
+                      fill="#FFFFFF"
                     >
                       <path d="M6 4v16l14-8z" />
                     </svg>
@@ -816,7 +818,7 @@ export const ExteriorLightingSection = () => {
           </h2>
         </div>
 
-        <div className="home-outcomes__card home-exterior__card">
+        <div className="home-outcomes__card home-exterior__card" data-segment="street">
           <div className="home-outcomes__body home-exterior__body">
             <div className="home-outcomes__media home-exterior__media">
               <img
@@ -950,7 +952,7 @@ export const ProblemSection = () => {
   const problems = [
     {
       id: 'lost-bids',
-      title: 'Lost Bids',
+      title: 'Lost bids',
       description:
         'Competitors who can show — not just tell — win the specification and capture client buy-in every time.',
       icon: (
@@ -959,7 +961,7 @@ export const ProblemSection = () => {
           height="22"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#FF5733"
+          stroke="#14213D"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -973,7 +975,7 @@ export const ProblemSection = () => {
     },
     {
       id: 'slow-approvals',
-      title: 'Slow Approvals',
+      title: 'Slow approvals',
       description:
         'Approval cycles stretched by endless spec revisions, manual calculations, and long email chains.',
       icon: (
@@ -982,7 +984,7 @@ export const ProblemSection = () => {
           height="22"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#FF5733"
+          stroke="#14213D"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -998,7 +1000,7 @@ export const ProblemSection = () => {
     },
     {
       id: 'costly-rework',
-      title: 'Costly Rework',
+      title: 'Costly rework',
       description:
         "Returns and rework from mismatched on-site expectations that static paper documents can't prevent.",
       icon: (
@@ -1007,7 +1009,7 @@ export const ProblemSection = () => {
           height="22"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#FF5733"
+          stroke="#14213D"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -1026,8 +1028,8 @@ export const ProblemSection = () => {
         <div className="home-problem__header">
           <span className="home-problem__eyebrow">THE PROBLEM</span>
           <h2 className="home-problem__title">
-            Lighting Sales Is Still Stuck in{' '}
-            <span className="home-problem__highlight">PDFs and Guesswork</span>
+            Lighting sales is still stuck in{' '}
+            <span className="home-problem__highlight">PDFs and guesswork</span>
           </h2>
           <p className="home-problem__subtitle">
             Static sheets cannot communicate the true behavior of light, leading to slow conversions and friction at every touchpoint.
@@ -1103,7 +1105,7 @@ export const WhatIsSpaces365 = () => {
   return (
     <section className="home-section">
       <div className="home-section__header">
-        <h2 className="home-section__title">How Spaces365 Works</h2>
+        <h2 className="home-section__title">How Spaces365 works</h2>
         <p className="home-section__subtitle">
           How We Close the Gap — Without Adding to Your Stack
         </p>
@@ -1239,7 +1241,10 @@ const WhyCardImageCycle = ({
 };
 
 const WhySpaces365Card = ({ slide }: { slide: WhySlide }) => (
-  <article className="home-what-card">
+  <article
+    className="home-what-card"
+    data-segment={/commercial|residential|street/.test(slide.id) ? slide.id : undefined}
+  >
     <WhyCardImageCycle images={slide.images} title={slide.title} imageClassName={slide.imageClassName} />
     <div className="home-what-card__header">
       <span className="home-what-card__number">{slide.number}</span>
@@ -1425,7 +1430,7 @@ const KhronosVideo = () => {
             />
             <div className="home-khronos__play-overlay">
               <div className="home-khronos__play-btn">
-                <svg viewBox="0 0 24 24" width="30" height="30" fill="#ffffff">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="#FFFFFF">
                   <path d="M8 5v14l11-7z" />
                 </svg>
               </div>
@@ -1592,7 +1597,7 @@ export const HomeFaqSection = () => {
         <div className="home-faq__header">
           <span className="home-faq__eyebrow">FREQUENTLY ASKED QUESTIONS</span>
           <h2 className="home-faq__title">
-            Everything You Need <span className="home-faq__title-accent">to Know</span>
+            Everything you need <span className="home-faq__title-accent">to know</span>
           </h2>
           <p className="home-faq__subtitle">
             Clear answers on file formats, calculation accuracy, turnaround times, and enterprise security.
@@ -1821,7 +1826,7 @@ const TrustAndStandardsSection = () => {
       <div className="home-trust-sticky-wrapper">
         <Container>
           <div className="home-section__header home-trust-header">
-            <h2 className="home-section__title">Open Standards. No Lock-In. No Risk to Your Roadmap.</h2>
+            <h2 className="home-section__title">Open standards. No <span style={{ whiteSpace: 'nowrap' }}>lock-in</span>. No risk to your roadmap.</h2>
           </div>
 
           <div className="home-trust-tabs-container">
@@ -2344,7 +2349,7 @@ const IndustrySplitImage: React.FC<{
             height="16"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#FF5733"
+            stroke="#14213D"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -2364,14 +2369,14 @@ export const IndustryUseCases = () => {
         <div className="home-use-cases__header">
           <span className="home-use-cases__eyebrow">INDUSTRY USE CASES</span>
           <h2 className="home-use-cases__title">
-            See the Transformation. Feel the Impact.
+            See the transformation. Feel the impact.
           </h2>
         </div>
 
         <div className="home-use-cases__container">
           <div className="home-use-cases__grid">
             {/* Card 1: Commercial Retrofit */}
-            <div className="home-use-case-card">
+            <div className="home-use-case-card" data-segment="commercial">
               <IndustrySplitImage
                 beforeImage={ASSETS_URL.USECASE_SEC3_IMG_1}
                 afterImage={ASSETS_URL.USECASE_SEC3_IMG_2}
@@ -2387,7 +2392,7 @@ export const IndustryUseCases = () => {
                       height="22"
                       viewBox="0 0 24 24"
                       fill="none"
-                      stroke="#FF5733"
+                      stroke="#14213D"
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -2402,7 +2407,7 @@ export const IndustryUseCases = () => {
                     </svg>
                   </div>
                   <h3 className="home-use-case-card__title">
-                    Commercial Retrofit
+                    Commercial retrofit
                   </h3>
                 </div>
 
@@ -2422,7 +2427,7 @@ export const IndustryUseCases = () => {
                         height="18"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#FF5733"
+                        stroke="#14213D"
                         strokeWidth="2.2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -2430,7 +2435,7 @@ export const IndustryUseCases = () => {
                         <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
                         <polyline points="17 18 23 18 23 12" />
                       </svg>
-                      <h4 className="home-use-case-card__metric-title">Lower Costs</h4>
+                      <h4 className="home-use-case-card__metric-title">Lower costs</h4>
                     </div>
                     <span className="home-use-case-card__metric-subtitle">
                       Cut rework and downtime
@@ -2444,7 +2449,7 @@ export const IndustryUseCases = () => {
                         height="18"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#FF5733"
+                        stroke="#14213D"
                         strokeWidth="2.2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -2452,7 +2457,7 @@ export const IndustryUseCases = () => {
                         <circle cx="12" cy="12" r="10" />
                         <polyline points="12 6 12 12 16 14" />
                       </svg>
-                      <h4 className="home-use-case-card__metric-title">Faster Turnaround</h4>
+                      <h4 className="home-use-case-card__metric-title">Faster turnaround</h4>
                     </div>
                     <span className="home-use-case-card__metric-subtitle">
                       Approvals in days
@@ -2466,7 +2471,7 @@ export const IndustryUseCases = () => {
                         height="18"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#FF5733"
+                        stroke="#14213D"
                         strokeWidth="2.2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -2488,8 +2493,8 @@ export const IndustryUseCases = () => {
                       width="14"
                       height="14"
                       viewBox="0 0 24 24"
-                      fill="#ffffff"
-                      stroke="#ffffff"
+                      fill="#FFFFFF"
+                      stroke="#FFFFFF"
                       strokeWidth="1"
                     >
                       <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
@@ -2503,7 +2508,7 @@ export const IndustryUseCases = () => {
             </div>
 
             {/* Card 2: Residential New Construction */}
-            <div className="home-use-case-card">
+            <div className="home-use-case-card" data-segment="residential">
               <IndustrySplitImage
                 beforeImage={ASSETS_URL.USECASE_SEC3_IMG_3}
                 afterImage={ASSETS_URL.USECASE_SEC3_IMG_4}
@@ -2519,7 +2524,7 @@ export const IndustryUseCases = () => {
                       height="22"
                       viewBox="0 0 24 24"
                       fill="none"
-                      stroke="#FF5733"
+                      stroke="#14213D"
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -2529,7 +2534,7 @@ export const IndustryUseCases = () => {
                     </svg>
                   </div>
                   <h3 className="home-use-case-card__title">
-                    Residential New Construction
+                    Residential new construction
                   </h3>
                 </div>
 
@@ -2549,7 +2554,7 @@ export const IndustryUseCases = () => {
                         height="18"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#FF5733"
+                        stroke="#14213D"
                         strokeWidth="2.2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -2557,7 +2562,7 @@ export const IndustryUseCases = () => {
                         <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
                         <line x1="1" y1="1" x2="23" y2="23" />
                       </svg>
-                      <h4 className="home-use-case-card__metric-title">Visualize Early</h4>
+                      <h4 className="home-use-case-card__metric-title">Visualize early</h4>
                     </div>
                     <span className="home-use-case-card__metric-subtitle">
                       Vision to life
@@ -2571,7 +2576,7 @@ export const IndustryUseCases = () => {
                         height="18"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#FF5733"
+                        stroke="#14213D"
                         strokeWidth="2.2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -2579,7 +2584,7 @@ export const IndustryUseCases = () => {
                         <polyline points="9 11 12 14 22 4" />
                         <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
                       </svg>
-                      <h4 className="home-use-case-card__metric-title">Faster Approvals</h4>
+                      <h4 className="home-use-case-card__metric-title">Faster approvals</h4>
                     </div>
                     <span className="home-use-case-card__metric-subtitle">
                       Win sign-off fast
@@ -2593,7 +2598,7 @@ export const IndustryUseCases = () => {
                         height="18"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#FF5733"
+                        stroke="#14213D"
                         strokeWidth="2.2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -2603,7 +2608,7 @@ export const IndustryUseCases = () => {
                         <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
                         <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                       </svg>
-                      <h4 className="home-use-case-card__metric-title">Premium Appeal</h4>
+                      <h4 className="home-use-case-card__metric-title">Premium appeal</h4>
                     </div>
                     <span className="home-use-case-card__metric-subtitle">
                       Attract more buyers
@@ -2617,8 +2622,8 @@ export const IndustryUseCases = () => {
                       width="14"
                       height="14"
                       viewBox="0 0 24 24"
-                      fill="#ffffff"
-                      stroke="#ffffff"
+                      fill="#FFFFFF"
+                      stroke="#FFFFFF"
                       strokeWidth="1"
                     >
                       <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
@@ -2849,7 +2854,7 @@ export const UseCasesInteractiveSection = () => {
           </p>
         </div>
 
-        <div className="home-uc-interactive__card">
+        <div className="home-uc-interactive__card" data-segment={project}>
           <div className="home-uc-interactive__intro">
             <span className="home-uc-interactive__eyebrow">USE CASES</span>
             <h3 className="home-uc-interactive__title">
@@ -3023,19 +3028,19 @@ export const HowItWorksCatalogSection = () => {
   const steps = [
     {
       id: 'upload-data',
-      title: 'Upload Your Data',
+      title: 'Upload your data',
       description: 'Share product specs, IES files & CAD models.',
       image: ASSETS_URL.HOW_IT_WORKS_IMG_1,
     },
     {
       id: 'build-twins',
-      title: 'We Build Your Digital Twins',
+      title: 'We build your digital twins',
       description: 'Get photorealistic, photometrically accurate 3D models.',
       image: ASSETS_URL.HOW_IT_WORKS_IMG_2,
     },
     {
       id: 'team-sells',
-      title: 'Your Team Sells With It',
+      title: 'Your team sells with it',
       description: 'Power showrooms, demos & sales with interactive 3D.',
       image: ASSETS_URL.HOW_IT_WORKS_IMG_3,
     },
@@ -3071,8 +3076,8 @@ export const HowItWorksCatalogSection = () => {
         <div className="home-how-works__header">
           <span className="home-how-works__eyebrow">HOW IT WORKS</span>
           <h2 className="home-how-works__title">
-            From Product Catalog to Interactive 3D in{' '}
-            <span className="home-how-works__title-highlight">Weeks, Not Months</span>
+            From product catalog to interactive 3D in{' '}
+            <span className="home-how-works__title-highlight">weeks, not months</span>
           </h2>
         </div>
 
@@ -3153,7 +3158,7 @@ export const CommerceComparisonSection = () => {
                     THE OLD WAY
                   </span>
                   <h3 className="home-commerce-card__title">
-                    The Flat Specification
+                    The flat specification
                   </h3>
                   <p className="home-commerce-card__subtitle">
                     Static documents. Limited context. Missed opportunities.
@@ -3206,7 +3211,7 @@ export const CommerceComparisonSection = () => {
                     A BETTER WAY
                   </span>
                   <h3 className="home-commerce-card__title">
-                    Interactive 3D Specification
+                    Interactive 3D specification
                   </h3>
                   <p className="home-commerce-card__subtitle">
                     Real products. Real lighting. Real decisions.
@@ -3225,7 +3230,7 @@ export const CommerceComparisonSection = () => {
                 <ul className="home-commerce-card__list home-commerce-card__list--better">
                   <li className="home-commerce-card__item">
                     <span className="home-commerce-card__check-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5733" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14213D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <circle cx="12" cy="12" r="10" />
                         <polyline points="9 12 11 14 15 10" />
                       </svg>
@@ -3236,7 +3241,7 @@ export const CommerceComparisonSection = () => {
                   </li>
                   <li className="home-commerce-card__item">
                     <span className="home-commerce-card__check-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5733" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14213D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <circle cx="12" cy="12" r="10" />
                         <polyline points="9 12 11 14 15 10" />
                       </svg>
@@ -3247,7 +3252,7 @@ export const CommerceComparisonSection = () => {
                   </li>
                   <li className="home-commerce-card__item">
                     <span className="home-commerce-card__check-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5733" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14213D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <circle cx="12" cy="12" r="10" />
                         <polyline points="9 12 11 14 15 10" />
                       </svg>
@@ -3258,7 +3263,7 @@ export const CommerceComparisonSection = () => {
                   </li>
                   <li className="home-commerce-card__item">
                     <span className="home-commerce-card__check-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5733" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14213D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <circle cx="12" cy="12" r="10" />
                         <polyline points="9 12 11 14 15 10" />
                       </svg>

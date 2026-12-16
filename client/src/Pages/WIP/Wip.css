@@ -5,13 +5,13 @@
 }
 
 .wip--light {
-  --wip-text: #090b0d;
-  --wip-muted: #4a5568;
+  --wip-text: #14213D;
+  --wip-muted: #5B6475;
 }
 
 .wip--dark {
-  --wip-text: #ffffff;
-  --wip-muted: #a0aec0;
+  --wip-text: #FFFFFF;
+  --wip-muted: #5B6475;
 }
 
 .wip__inner {
@@ -22,10 +22,11 @@
 
 .wip__badge {
   display: inline-block;
-  background: #ff3d2e;
-  color: #ffffff;
+  background: var(--c-navy);
+  color: #FFFFFF;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
   letter-spacing: 0.08em;
   padding: 6px 16px;
   border-radius: 999px;
@@ -33,12 +34,15 @@
 }
 
 .wip__title {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-size: var(--fs-display);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   font-weight: 800;
   margin-bottom: 12px;
 }
 
 .wip__text {
   color: var(--wip-muted);
-  font-size: 1rem;
+  font-size: var(--fs-body);
+  line-height: 1.6;
 }

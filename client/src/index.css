@@ -1,23 +1,77 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap');
+/* Plus Jakarta Sans is loaded via <link> in index.html */
+
+/* ==========================================================================
+   Brand palette & type scale (light theme only)
+   ========================================================================== */
+:root {
+  /* Core palette */
+  --c-white: #FFFFFF;       /* Daylight White — backgrounds (~60%) */
+  --c-navy: #14213D;        /* Ink Navy — headings & body (~20%) */
+  --c-red: #D33828;         /* Filament Red — CTA, logo, one accent word (~5%) */
+  --c-red-hover: #BC3122;
+  --c-gold: #F2B544;        /* Lumen Gold — glow / highlight / fills only, never text */
+  --c-graphite: #5B6475;    /* Secondary text */
+  --c-mist: #F4F6FA;        /* Panels, tables, cards */
+  --c-border: #E3E7EF;
+
+  /* CCT pastels — panel / card tints */
+  --c-warm-glow: #FDE6D4;   /* Residential */
+  --c-champagne: #F6EBD9;   /* Commercial */
+  --c-moonlight: #E3ECF8;   /* Street & Outdoor */
+  --c-sage: #E2F1E8;        /* Approvals */
+  --c-lavender: #ECE8F7;    /* AI / innovation */
+
+  /* Photo scrim (for text on images) */
+  --scrim: linear-gradient(180deg, rgba(20, 33, 61, 0.25) 0%, rgba(20, 33, 61, 0.72) 100%);
+
+  /* Type scale */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-display: clamp(2.25rem, 3.4vw + 0.6rem, 3.5rem);   /* 56px, weight 800 */
+  --fs-headline: clamp(1.75rem, 2vw + 0.75rem, 2.25rem);  /* 36px, weight 700 */
+  --fs-subhead: clamp(1.2rem, 0.8vw + 0.9rem, 1.375rem);  /* 22px, weight 600 */
+  --fs-body: 1.0625rem;                                   /* 17px, weight 400 */
+  --fs-caption: 0.8125rem;                                /* 13px, weight 400 */
+
+  /* Legacy tokens used across page stylesheets */
+  --global-bg-page: var(--c-white);
+  --global-bg-card: var(--c-white);
+  --global-bg-neutral: var(--c-mist);
+  --global-text-main: var(--c-navy);
+  --global-text-muted: var(--c-graphite);
+  --global-accent: var(--c-red);
+  --global-border: var(--c-border);
+
+  --global-shadow-card: 0 1px 2px rgba(20, 33, 61, 0.04), 0 6px 18px rgba(20, 33, 61, 0.06);
+  --global-shadow-hover: 0 2px 4px rgba(20, 33, 61, 0.05), 0 14px 32px rgba(20, 33, 61, 0.1);
+}
 
 * {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-family: 'Poppins', sans-serif !important;
+  font-family: var(--font-sans) !important;
   -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
-  background-color: #ffffff00;
+  background-color: rgba(242, 181, 68, 0.35);
+  color: inherit;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
   min-height: 100vh;
+  background-color: var(--c-white);
+  color: var(--c-navy);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 a {
@@ -25,38 +79,149 @@ a {
   color: inherit;
 }
 
+/* Base heading styles — component classes may refine these */
+:where(h1, h2, h3, h4, h5, h6) {
+  color: var(--c-navy);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+:where(h1) { font-size: var(--fs-display); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; }
+:where(h2) { font-size: var(--fs-headline); font-weight: 700; }
+:where(h3) { font-size: var(--fs-subhead); font-weight: 600; }
+
+
+:where(small, figcaption, caption) {
+  font-size: var(--fs-caption);
+  color: var(--c-graphite);
+}
+
+/* Italic only for quotes */
+em, i, cite { font-style: normal; }
+blockquote, q, blockquote em, blockquote i, q em, q i { font-style: italic; }
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  font-weight: 500;
+}
+
+/* Tabular figures keep stats steady */
+:where([class*='stat'], [class*='number'], [class*='metric'], [class*='price']) {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-navy);
+  outline-offset: 2px;
+}
+
 /* ==========================================================================
-   Global Theme Variables (Colors & Shadows)
+   Segment coding (CCT pastels)
+   Put data-segment="residential|commercial|street|approvals|ai" on a panel,
+   card or chip; it exposes --seg (tint) and --seg-edge (a slightly deeper edge).
    ========================================================================== */
-:root,
-.theme--light {
-  --global-bg-page: #ffffff;
-  --global-bg-card: #ffffff;
-  --global-bg-neutral: #ffffff;
-  --global-text-main: #0f172a;
-  --global-text-muted: #64748b;
-  --global-accent: #ff3d2e;
-  --global-border: #e2e8f0;
-
-  --global-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.03);
-  --global-shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.04);
+[data-segment] {
+  --seg: var(--c-mist);
+  --seg-edge: var(--c-border);
 }
 
-.theme--dark {
-  --global-bg-page: #090b0d;
-  --global-bg-card: #101010;
-  --global-bg-neutral: #0b0f19;
-  --global-text-main: #ffffff;
-  --global-text-muted: #94a3b8;
-  --global-accent: #ff5849;
-  --global-border: #334155;
-
-  --global-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.2);
-  --global-shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.55), 0 4px 8px rgba(0, 0, 0, 0.3);
+[data-segment*='residential'],
+[data-segment*='living'] {
+  --seg: #FEF1E7; /* Warm Glow softened ~55% toward white */
+  --seg-edge: #FAE0CC;
 }
 
+[data-segment*='commercial'],
+[data-segment*='office'],
+[data-segment*='corporate'],
+[data-segment*='hospital'],
+[data-segment*='healthcare'],
+[data-segment*='hotel'],
+[data-segment*='retail'] {
+  --seg: #FAF3E8; /* Champagne softened ~60% toward white */
+  --seg-edge: #EFE3D0;
+}
+
+[data-segment*='street'],
+[data-segment*='outdoor'],
+[data-segment*='exterior'] {
+  --seg: var(--c-moonlight);
+  --seg-edge: #C9D8EE;
+}
+
+[data-segment*='approval'] {
+  --seg: var(--c-sage);
+  --seg-edge: #C3E2CF;
+}
+
+[data-segment='ai'] {
+  --seg: var(--c-lavender);
+  --seg-edge: #D6CEEF;
+}
+
+/* Generic helpers */
+.seg-surface {
+  background: var(--seg) !important;
+  border-color: var(--seg-edge) !important;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.seg-chip {
+  background: var(--seg) !important;
+  color: var(--c-navy) !important;
+  border: 1px solid var(--seg-edge) !important;
+}
+
+/* ==========================================================================
+   Page glow — soft Lumen Gold light in the top-right of every page
+   ========================================================================== */
 body {
-  background-color: var(--global-bg-page);
-  color: var(--global-text-main);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  position: relative;
+}
+
+.page-glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(62vw, 920px);
+  height: 640px;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(ellipse 70% 75% at 100% 0%,
+      rgba(242, 181, 68, 0.48) 0%,
+      rgba(246, 200, 140, 0.26) 30%,
+      rgba(253, 230, 212, 0.12) 52%,
+      rgba(255, 255, 255, 0) 75%);
+}
+
+@media (max-width: 768px) {
+  .page-glow {
+    width: 100vw;
+    height: 420px;
+  }
+}
+
+/* ==========================================================================
+   Eyebrows — one consistent kicker style above every section headline
+   ========================================================================== */
+html body [class*='eyebrow']:not([class*='eyebrow-dot']):not([class*='eyebrow-pill']) {
+  font-size: var(--fs-caption) !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+}
+
+/* Nicer line breaks: no orphans in paragraphs, balanced headline lines */
+p {
+  text-wrap: pretty;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
 }

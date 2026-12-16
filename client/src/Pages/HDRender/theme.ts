@@ -6,8 +6,8 @@ export type HDRenderColors = {
 };
 
 export const getColors = (dark: boolean): HDRenderColors => ({
-  PRIMARY: '#FF3D2E',
-  FONT_PRIMARY: dark ? '#FFFFFF' : '#090B0D',
+  PRIMARY: '#14213D',
+  FONT_PRIMARY: dark ? '#FFFFFF' : '#14213D',
   WHITE: '#FFFFFF',
-  BACKGROUND_PRIMARY: dark ? '#000000' : '#F6F6F6',
+  BACKGROUND_PRIMARY: dark ? '#14213D' : '#F4F6FA',
 });

@@ -56,7 +56,7 @@ const introSlides: IntroSlide[] = [
         description: 'Photos become CAD-grade digital twins, no modeling skills needed.',
       },
       {
-        title: 'Universal CAD Import',
+        title: 'Universal CAD import',
         description: 'Native support for BIM, IFC, and existing CAD across residential, commercial & beyond.',
       },
     ],
@@ -66,7 +66,7 @@ const introSlides: IntroSlide[] = [
         description: "compress timelines your competitors can't match.",
       },
       {
-        title: 'Zero Technical Barriers',
+        title: 'Zero technical barriers',
         description: 'any team member ships accurate 3D spaces, no specialist hires.',
       },
     ],
@@ -78,21 +78,21 @@ const introSlides: IntroSlide[] = [
     title: 'Catalog3D',
     features: [
       {
-        title: 'True Physical Twins',
+        title: 'True physical twins',
         description: 'Exact shape, size, material, and finish, down to the finish coat.',
       },
       {
-        title: 'Live Photometric Data',
+        title: 'Live photometric data',
         description: 'Watts, lumens, CCT, and IES profiles baked into every SKU.',
       },
     ],
     benefits: [
       {
-        title: 'Zero Learning Curve',
+        title: 'Zero learning curve',
         description: 'Distributors and installers are productive on day one.',
       },
       {
-        title: 'Faster Specification Cycles',
+        title: 'Faster specification cycles',
         description: 'Interactive 3D replaces static PDFs, cutting sample-request delays.',
       },
     ],
@@ -104,21 +104,21 @@ const introSlides: IntroSlide[] = [
     title: 'Design',
     features: [
       {
-        title: 'Scalable Luminaire Catalog',
+        title: 'Scalable luminaire catalog',
         description: 'Millions of SKUs, drag-and-drop into any space in seconds.',
       },
       {
-        title: 'Photoreal Rendering',
+        title: 'Photoreal rendering',
         description: 'True reflections, shadows & ambient occlusion across cove, accent, and task lighting.',
       },
     ],
     benefits: [
       {
-        title: 'CAD-Free Proposals in Minutes',
+        title: 'CAD-free proposals in minutes',
         description: 'True-to-scale visuals without a design team bottleneck.',
       },
       {
-        title: 'Win More Bids',
+        title: 'Win more bids',
         description: 'Immersive 3D beats flat 2D specs in every client meeting.',
       },
     ],
@@ -130,21 +130,21 @@ const introSlides: IntroSlide[] = [
     title: 'Collaborate3D',
     features: [
       {
-        title: 'Multi-Stakeholder Workspace',
+        title: 'Multi-stakeholder workspace',
         description: 'Designers, analysts, builders & clients, live, in one environment.',
       },
       {
-        title: 'Real-Time + Async Sync',
+        title: 'Real-time + async sync',
         description: 'Annotations and markups update instantly across every screen.',
       },
     ],
     benefits: [
       {
-        title: 'Faster Approvals',
+        title: 'Faster approvals',
         description: 'Kill the email chains; decisions compress from weeks to days.',
       },
       {
-        title: 'Higher Win Rates',
+        title: 'Higher win rates',
         description: 'Live proof-of-concept demos build client trust before contracts sign.',
       },
     ],
@@ -156,21 +156,21 @@ const introSlides: IntroSlide[] = [
     title: 'Photometry',
     features: [
       {
-        title: 'Two-Way AGi32 & Radiance Integration',
+        title: 'Two-way AGi32 & Radiance integration',
         description: 'Import/export CAD and photometric reports natively, no file gymnastics.',
       },
       {
-        title: 'Built-In Compliance Engine',
+        title: 'Built-in compliance engine',
         description: 'Automated lux heat maps, isolines & standards checks, calculated on-platform.',
       },
     ],
     benefits: [
       {
-        title: 'Verified Accuracy on Every Project',
+        title: 'Verified accuracy on every project',
         description: 'Bids backed by hard data, not estimates.',
       },
       {
-        title: 'Faster Sign-Off',
+        title: 'Faster sign-off',
         description: 'Auto-generated compliance PDFs shrink approval cycles.',
       },
     ],
@@ -182,21 +182,21 @@ const introSlides: IntroSlide[] = [
     title: 'Approvals',
     features: [
       {
-        title: 'Photorealistic Images & Video',
+        title: 'Photorealistic images & video',
         description: 'Clients see exactly how the finished space will look and feel.',
       },
       {
-        title: 'Interactive Photorealistic Walkthrough',
+        title: 'Interactive photorealistic walkthrough',
         description: 'Ultra-realistic captures of real spaces with true-to-life light behavior.',
       },
     ],
     benefits: [
       {
-        title: 'Win More Bids',
+        title: 'Win more bids',
         description: '"Before & after" previews remove doubt before construction starts.',
       },
       {
-        title: 'Faster Client Sign-Off',
+        title: 'Faster client sign-off',
         description: 'Instant visual clarity means faster deployment, zero physical shoot cost.',
       },
     ],
@@ -237,7 +237,7 @@ const onboardingSteps: OnboardingStep[] = [
     id: 'prove',
     number: '03',
     title: 'PROVE',
-    subtitle: 'See the Digital Experience Before You Scale',
+    subtitle: 'See the digital experience before you scale',
     body: (
       <p>
         A working{' '}
@@ -252,7 +252,7 @@ const onboardingSteps: OnboardingStep[] = [
     id: 'validate',
     number: '04',
     title: 'VALIDATE',
-    subtitle: 'Turn Digital Proof Into Commercial Confidence',
+    subtitle: 'Turn digital proof into commercial confidence',
     body: (
       <p>
         We put the experience into{' '}
@@ -267,7 +267,7 @@ const onboardingSteps: OnboardingStep[] = [
     id: 'adopt',
     number: '05',
     title: 'ADOPT',
-    subtitle: 'Equip Teams to Turn Digital Capability Into Daily Advantage',
+    subtitle: 'Equip teams to turn digital capability into daily advantage',
     body: (
       <p>
         We enable{' '}
@@ -285,7 +285,7 @@ const onboardingSteps: OnboardingStep[] = [
     id: 'scale',
     number: '06',
     title: 'SCALE',
-    subtitle: 'Connect the Experience to the Business',
+    subtitle: 'Connect the experience to the business',
     body: (
       <p>
         Once the business case is proven,{' '}
@@ -307,6 +307,42 @@ type ImpactCategory = {
   points: string[];
   image: string;
 };
+
+/** "Business case in 60 seconds" cards. meter = share of the bar filled (0-100). */
+const businessCaseCards = [
+  {
+    value: 'Pre-RFP',
+    unit: '',
+    title: 'Win more projects',
+    description: 'Buyers see your light in their own space before they decide.',
+    meter: 100,
+    meterLabel: 'Shown before the RFP closes',
+  },
+  {
+    value: '2',
+    unit: 'days, not 28',
+    title: 'Close faster',
+    description: 'One shared 3D view replaces email loops and sample shipping.',
+    meter: 7,
+    meterLabel: '2 days compared with 28',
+  },
+  {
+    value: '~0',
+    unit: 'cost per unit',
+    title: 'Spend less',
+    description: 'No physical samples, trial poles or mock-ups to make and ship.',
+    meter: 3,
+    meterLabel: 'Near-zero cost per unit',
+  },
+  {
+    value: 'Pre-install',
+    unit: '',
+    title: 'Reduce risk',
+    description: 'Glare, light spill and compliance are checked before installation.',
+    meter: 100,
+    meterLabel: 'Checked before installation',
+  },
+];
 
 const impactCategories: ImpactCategory[] = [
   {
@@ -398,7 +434,7 @@ const architectureTabs = [
 const architectureWebItems: ArchitectureItem[] = [
   {
     id: 'spaces365-webapp-architecture',
-    title: 'WebApp Architecture',
+    title: 'WebApp architecture',
     pdf: 'https://d3t7cnf9sa42u5.cloudfront.net/websiteAssets/resource_page/innovations/webapp-arch.pdf',
     pdfMobile:
       'https://d3t7cnf9sa42u5.cloudfront.net/websiteAssets/resource_page/innovations/webapp-arch_mobile.pdf',
@@ -433,7 +469,7 @@ const architectureWebItems: ArchitectureItem[] = [
   // },
   {
     id: 'spaces365-hdrender-architecture',
-    title: 'HDRender Architecture',
+    title: 'HDRender architecture',
     pdf: 'https://d3t7cnf9sa42u5.cloudfront.net/websiteAssets/resource_page/innovations/hdrender.pdf',
     pdfMobile:
       'https://d3t7cnf9sa42u5.cloudfront.net/websiteAssets/resource_page/innovations/hdrender_mobile.pdf',
@@ -752,7 +788,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
             >
               <header className="spaces365-reconstruction__header">
                 <h2 className="spaces365-reconstruction__title">
-                  Your Product Catalog, Reconstructed in 3D
+                  Your product catalog, reconstructed in 3D
                 </h2>
                 <p className="spaces365-reconstruction__subtitle">
                   We bridge the gap between high-end industrial design and modern engineering,
@@ -772,7 +808,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                   <div className="spaces365-reconstruction__card-icon">
                     <Sparkles size={22} />
                   </div>
-                  <h3 className="spaces365-reconstruction__card-title">AI 3D Reconstruction</h3>
+                  <h3 className="spaces365-reconstruction__card-title">AI 3D reconstruction</h3>
                   <p className="spaces365-reconstruction__card-desc">
                     Transform simple photos, line drawings, or product specs into volumetric, photorealistic lighting assets automatically.
                   </p>
@@ -782,7 +818,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                   <div className="spaces365-reconstruction__card-icon">
                     <FileText size={22} />
                   </div>
-                  <h3 className="spaces365-reconstruction__card-title">Universal CAD Import</h3>
+                  <h3 className="spaces365-reconstruction__card-title">Universal CAD import</h3>
                   <p className="spaces365-reconstruction__card-desc">
                     Native BIM (IFC) Import — Direct import of IFC files, including native Revit exports. No conversion, no plugins.
                   </p>
@@ -792,7 +828,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                   <div className="spaces365-reconstruction__card-icon">
                     <Sun size={22} />
                   </div>
-                  <h3 className="spaces365-reconstruction__card-title">Instant Photometric Output</h3>
+                  <h3 className="spaces365-reconstruction__card-title">Instant photometric output</h3>
                   <p className="spaces365-reconstruction__card-desc">
                     Embed native IES photometric files directly into models, accurately visualizing real lux distribution and lux output.
                   </p>
@@ -818,7 +854,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                   <div className="spaces365-reconstruction__feature">
                     <span className="spaces365-reconstruction__badge">Weeks to Hours</span>
                     <h3 className="spaces365-reconstruction__feature-title">
-                      Rapid Digital Asset Production
+                      Rapid digital asset production
                     </h3>
                     <p className="spaces365-reconstruction__feature-desc">
                       No more waiting for factory tooling or overseas shipping loops. Submit files and receive high-fidelity, photometrically accurate digital twins within 48 hours to secure specifications.
@@ -828,7 +864,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                   <div className="spaces365-reconstruction__feature">
                     <span className="spaces365-reconstruction__badge">Zero Technical Barriers</span>
                     <h3 className="spaces365-reconstruction__feature-title">
-                      Embed Anywhere. Share Instantly.
+                      Embed anywhere. Share instantly.
                     </h3>
                     <p className="spaces365-reconstruction__feature-desc">
                       Specifiers and reps access your entire catalog via browser. Immersive 3D visualization works on mobile, tablet, and desktop without installing heavy proprietary visualization software.
@@ -869,11 +905,37 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
               id="business-case"
               className="spaces365-section spaces365-business-case"
             >
-              <img
-                className="spaces365-business-case__artwork"
-                src="/business-case-60-seconds.svg"
-                alt="The business case in 60 seconds: win more projects, close faster, spend less, and reduce risk."
-              />
+              <div className="s365-bc">
+                <header className="s365-bc__header">
+                  <h2 className="s365-bc__title">
+                    The business case in 60 seconds
+                    <span className="s365-bc__badge">New</span>
+                  </h2>
+                  <p className="s365-bc__subtitle">
+                    Be the manufacturer whose luminaires buyers can see, test and approve first.
+                  </p>
+                </header>
+
+                <div className="s365-bc__grid">
+                  {businessCaseCards.map((card) => (
+                    <article key={card.title} className="s365-bc__card">
+                      <p className="s365-bc__stat">
+                        <span className="s365-bc__value">{card.value}</span>
+                        {card.unit && <span className="s365-bc__unit">{card.unit}</span>}
+                      </p>
+                      <h3 className="s365-bc__card-title">{card.title}</h3>
+                      <p className="s365-bc__card-desc">{card.description}</p>
+                      <div
+                        className="s365-bc__meter"
+                        role="img"
+                        aria-label={card.meterLabel}
+                      >
+                        <span className="s365-bc__meter-fill" style={{ width: `${card.meter}%` }} />
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
             </section>
 
             {/* Onboarding */}
@@ -884,7 +946,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
               <div className="spaces365-onboarding">
                 <header className="spaces365-onboarding__header">
                   <h2 className="spaces365-onboarding__title">
-                    Onboarding Spaces365 for Lighting Companies
+                    Onboarding Spaces365 for lighting companies
                   </h2>
                   <span className="spaces365-pill">Luminaires - 3D Digital Twin</span>
                 </header>
@@ -938,7 +1000,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                   BROAD TECHNICAL VERSATILITY
                 </span>
                 <h2 className="spaces365-impact__title">
-                  Built for Every Lighting Category
+                  Built for every lighting category
                 </h2>
                 <p className="spaces365-impact__subtitle">
                   Whether navigating complex clinical lux bounds or modeling high-end hotel ambient
@@ -961,9 +1023,11 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
 
                 <div className="spaces365-impact__banner-inner">
                   <div className="spaces365-impact__banner-left">
-                    <span className="spaces365-impact__banner-pill">use case</span>
+                    <span className="spaces365-impact__banner-pill" data-segment="street">
+                      Street &amp; outdoor
+                    </span>
                     <h3 className="spaces365-impact__banner-title">
-                      Street &amp; Outdoor Lighting
+                      Street &amp; outdoor lighting
                     </h3>
                     <p className="spaces365-impact__banner-tagline">
                       Every street. Every outdoor space. Lit. Approved.
@@ -1010,6 +1074,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                   <motion.div
                     key={cat.id}
                     className="spaces365-impact__card"
+                    data-segment={cat.id}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-40px' }}
@@ -1046,7 +1111,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                   UNMATCHED OPERATIONAL EFFICIENCY
                 </span>
                 <h2 className="spaces365-efficiency__title">
-                  What Spaces365 Changes for Your Bottom Line
+                  What Spaces365 changes for your bottom line
                 </h2>
                 <p className="spaces365-efficiency__subtitle">
                   Compare the high friction, slow physical sample lifecycle against instant digital
@@ -1088,7 +1153,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                     <span className="spaces365-efficiency__cycle-badge">
                       SPECIFICATION CYCLE TIME
                     </span>
-                    <h3 className="spaces365-efficiency__cycle-title">Sample-to-Approval Delay</h3>
+                    <h3 className="spaces365-efficiency__cycle-title">Sample-to-approval delay</h3>
                   </div>
 
                   <div className="spaces365-efficiency__cycle-bars">

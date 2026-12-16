@@ -73,7 +73,7 @@ const navItems = [
 
 const heroBullets = [
   { title: 'Less uncertainty', text: 'Simulate photoreal lighting in real-time.' },
-  { title: 'Less Waste', text: 'Replace expensive physical mockups and returns.' },
+  { title: 'Less waste', text: 'Replace expensive physical mockups and returns.' },
   { title: 'Higher deal value', text: 'Enable seamless premium luminaire upselling.' },
 ];
 
@@ -237,8 +237,8 @@ const solutions: Solution[] = [
     navLabel: 'Commercial',
     tabs: [
       {
-        tabLabel: 'Commercial New Build',
-        title: 'Commercial New Build',
+        tabLabel: 'Commercial new build',
+        title: 'Commercial new build',
         description:
           'Suppliers win large commercial builds using immersive 3D simulations. Architects visualize fixtures, furniture, and paint instantly. This secures stakeholder buy-in before any orders.',
         benefits: [
@@ -255,8 +255,8 @@ const solutions: Solution[] = [
         image: ASSETS_URL.SOLUTIONS_COMMERCIAL_NEW,
       },
       {
-        tabLabel: 'Commercial Renovation',
-        title: 'Commercial Renovation',
+        tabLabel: 'Commercial renovation',
+        title: 'Commercial renovation',
         description:
           'Spaces365 AI builds precise 3D digital twins from standard photos. This is critical for renovations lacking CAD data. It visualizes lighting and flooring performance instantly.',
         benefits: [
@@ -279,8 +279,8 @@ const solutions: Solution[] = [
     navLabel: 'Residential',
     tabs: [
       {
-        tabLabel: 'Residential New Build',
-        title: 'Residential New Build',
+        tabLabel: 'Residential new build',
+        title: 'Residential new build',
         description:
           'Developers showcase realistic room-by-room 3D simulations. Homebuyers experience future lighting, furniture, and flooring firsthand. This visual proof drives premium upgrades.',
         benefits: [
@@ -296,8 +296,8 @@ const solutions: Solution[] = [
         image: ASSETS_URL.SOLUTIONS_RESIDENTIAL_NEW,
       },
       {
-        tabLabel: 'Residential Renovation',
-        title: 'Residential Renovation',
+        tabLabel: 'Residential renovation',
+        title: 'Residential renovation',
         description:
           'Designers and clients upload room photos to generate instant 3D twins. They visualize new lighting in their actual space. This enables confident approvals from anywhere.',
         benefits: [
@@ -316,10 +316,18 @@ const solutions: Solution[] = [
   },
 ];
 
+/** Maps a use case to its CCT pastel: Street & Outdoor, Commercial or Residential. */
+const segmentFor = (id: string): string | undefined => {
+  if (id === 'street' || id === 'exterior') return 'street';
+  if (id === 'residential') return 'residential';
+  if (['commercial', 'hospitals', 'hospitality', 'industrial', 'stage'].includes(id)) return 'commercial';
+  return undefined;
+};
+
 const useCaseGridItems = [
   {
     id: 'street',
-    label: 'Street & Outdoor Lighting',
+    label: 'Street & outdoor lighting',
     image: 'https://d3t7cnf9sa42u5.cloudfront.net/VC_Website_lighting/websiteAssets/SolutionsPageAssets/useCases/img_6.webp',
     span: 1,
   },
@@ -441,12 +449,13 @@ const Sidebar = ({ active, onNavigate, open, onClose, isCollapsed, onToggleColla
       >
         ‹
       </button>
-      {/* <h2 className="solutions-use-cases-sidebar__title">Use Cases</h2> */}
+      {/* <h2 className="solutions-use-cases-sidebar__title">Use cases</h2> */}
       <ul className="solutions-use-cases-sidebar__list">
         {navItems.map((item) => (
           <li
             key={item.id}
             className={`solutions-use-cases-sidebar__item ${active === item.id ? 'is-active' : ''}`}
+            data-segment={segmentFor(item.id)}
             onClick={() => onNavigate(item.id)}
             onKeyDown={(e) => e.key === 'Enter' && onNavigate(item.id)}
             role="button"
@@ -557,7 +566,7 @@ const RetrofitWorkflowSection = () => (
     transition={{ duration: 0.45 }}
   >
     <div className="retrofit-workflow__header">
-      <h2 className="retrofit-workflow__title">Retrofit Workflow</h2>
+      <h2 className="retrofit-workflow__title">Retrofit workflow</h2>
       <span className="retrofit-workflow__underline" aria-hidden="true" />
     </div>
 
@@ -728,9 +737,9 @@ const SolutionsUseCases = () => {
             <section className="solutions-use-cases-hero">
               <div className="solutions-use-cases-hero__text">
                 <h1 className="solutions-use-cases-hero__title">
-                  Win More Bids. <br />
-                  Cut Returns. <br />
-                  Protect Every Margin Point.
+                  Win more bids. <br />
+                  Cut returns. <br />
+                  Protect every margin point.
                 </h1>
                 <ul className="solutions-use-cases-hero__bullets">
                   {heroBullets.map((bullet) => (
@@ -769,7 +778,7 @@ const SolutionsUseCases = () => {
                   <span aria-hidden="true">◷</span> FOR LIGHTING LEADERS
                 </span>
                 <h2 className="solutions-business-case-title">
-                  The Business Case in <span>30 Seconds</span>
+                  The business case in <span>30 seconds</span>
                 </h2>
                 <p className="solutions-business-case-subtitle">
                   What Spaces365 changes for your revenue, cost and risk.
@@ -934,7 +943,7 @@ const SolutionsUseCases = () => {
                           height="24"
                           rx="4"
                           transform="rotate(-15 7 11)"
-                          stroke="#94a3b8"
+                          stroke="#5B6475"
                           strokeWidth="1.5"
                           strokeDasharray="3 3"
                         />
@@ -945,14 +954,14 @@ const SolutionsUseCases = () => {
                           height="24"
                           rx="4"
                           transform="rotate(12 14 10)"
-                          stroke="#ff4d3a"
+                          stroke="#14213D"
                           strokeWidth="1.8"
                         />
                         <circle
                           cx="27"
                           cy="23"
                           r="2.2"
-                          fill="#ff4d3a"
+                          fill="#14213D"
                         />
                       </svg>
                     </div>
@@ -1020,7 +1029,7 @@ const SolutionsUseCases = () => {
 
             <section id='usecases' className="solutions-use-cases-grid-section">
               <div className="retrofit-workflow__header">
-                <h2 className="retrofit-workflow__title">Use Cases</h2>
+                <h2 className="retrofit-workflow__title">Use cases</h2>
                 <span className="retrofit-workflow__underline" aria-hidden="true" />
               </div>
               <div className="use-cases-grid">
@@ -1048,7 +1057,9 @@ const SolutionsUseCases = () => {
                       <div className="use-case-card__overlay" />
                     </div>
 
-                    <span className="use-case-card__pill">{item.label}</span>
+                    <span className="use-case-card__pill" data-segment={segmentFor(item.id)}>
+                      {item.label}
+                    </span>
 
                     <div
                       className="use-case-card__button"
@@ -1076,6 +1087,7 @@ const SolutionsUseCases = () => {
             <section id="street" className="solutions-use-cases-section solutions-street-section">
               <motion.div
                 className="solutions-street-card"
+                data-segment="street"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
@@ -1084,7 +1096,7 @@ const SolutionsUseCases = () => {
                 <div className="solutions-street-card__grid">
                   <div className="solutions-street-card__content">
                     <h2 className="solutions-street-card__title">
-                      Street &amp; Outdoor Lighting
+                      Street &amp; outdoor lighting
                     </h2>
                     <p className="solutions-street-card__tagline">
                       Every street. Every outdoor space. Lit. Approved.
@@ -1147,6 +1159,7 @@ const SolutionsUseCases = () => {
                 key={solution.id}
                 id={solution.id}
                 className="solutions-use-cases-section"
+                data-segment={segmentFor(solution.id)}
               >
                 {solution.kind === 'tabbed' ? (
                   <TabbedSection solution={solution} />
@@ -1161,7 +1174,7 @@ const SolutionsUseCases = () => {
 
             <section id="design-types" className="solutions-design-types-section">
               <div className="retrofit-workflow__header">
-                <h2 className="retrofit-workflow__title">Design Types</h2>
+                <h2 className="retrofit-workflow__title">Design types</h2>
                 <span className="retrofit-workflow__underline" aria-hidden="true" />
               </div>
 
@@ -1198,7 +1211,7 @@ const SolutionsUseCases = () => {
 
             <section id="artifacts" className="solutions-artifacts-section">
               <div className="retrofit-workflow__header">
-                <h2 className="retrofit-workflow__title">Artifacts Visualization</h2>
+                <h2 className="retrofit-workflow__title">Artifacts visualization</h2>
                 <span className="retrofit-workflow__underline" aria-hidden="true" />
               </div>
 
@@ -1235,7 +1248,7 @@ const SolutionsUseCases = () => {
 
             <section id="luminaires" className="solutions-luminaires-section">
               <div className="retrofit-workflow__header">
-                <h2 className="retrofit-workflow__title">Luminaires Gallery</h2>
+                <h2 className="retrofit-workflow__title">Luminaires gallery</h2>
                 <span className="retrofit-workflow__underline" aria-hidden="true" />
               </div>
 
