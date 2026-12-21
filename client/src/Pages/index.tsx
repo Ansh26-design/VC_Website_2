@@ -71,6 +71,11 @@ const Pages = () => {
             path="/c-suite/"
             element={<CSuite />}
           />
+          {/* /c-suite/cro … /c-suite/cmo: same page, that role's tab pre-selected */}
+          <Route
+            path="/c-suite/:role"
+            element={<CSuite />}
+          />
           <Route
             path="/pricing"
             element={<PricePage />}

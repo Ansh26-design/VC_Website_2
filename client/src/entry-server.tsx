@@ -19,6 +19,7 @@ import { Nav } from './Components/Nav/Nav';
 import Footer from './Components/Footer/Footer';
 
 import { type RouteMeta, ROUTES_METADATA } from './Common/routesMetadata';
+import { CSUITE_ROLE_IDS } from './Common/csuiteRoles';
 export type { RouteMeta };
 export { ROUTES_METADATA };
 
@@ -33,6 +34,7 @@ const routeComponentMap: Record<string, React.ReactElement> = {
   '/demos': <Demos />,
   '/team': <Team />,
   '/book-demo': <BookDemo />,
+  ...Object.fromEntries(CSUITE_ROLE_IDS.map((id) => [`/c-suite/${id}`, <CSuite />])),
 };
 
 export function render(url: string): { html: string; meta: RouteMeta } {

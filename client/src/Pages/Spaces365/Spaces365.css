@@ -101,7 +101,6 @@
   padding: clamp(28px, 4vw, 56px);
 }
 
-
 .s365-bc__header {
   margin-bottom: 32px;
 }
@@ -190,27 +189,10 @@
 }
 
 .s365-bc__card-desc {
-  margin: 0 0 24px;
+  margin: 0;
   font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--c-graphite);
-}
-
-/* Meter: Lumen Gold fill on a soft track */
-.s365-bc__meter {
-  margin-top: auto;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--c-border);
-  overflow: hidden;
-}
-
-.s365-bc__meter-fill {
-  display: block;
-  height: 100%;
-  min-width: 7px;
-  border-radius: inherit;
-  background: var(--c-gold);
 }
 
 @media (max-width: 1279px) {
@@ -1340,6 +1322,15 @@
   align-items: center;
 }
 
+.spaces365-efficiency__grid--single {
+  grid-template-columns: 1fr;
+}
+
+/* ProofBlock sits under the comparison table */
+.spaces365-proof-block {
+  margin-top: 32px;
+}
+
 /* Comparison Table Card */
 .spaces365-efficiency__table-card {
   background: var(--s365-card);
@@ -1420,107 +1411,6 @@
 .spaces365-efficiency__cell-digital {
   font-weight: 700;
   color: var(--c-navy);
-}
-
-/* Cycle Time Card */
-.spaces365-efficiency__cycle-card {
-  background: var(--c-mist);
-  border: 1px solid var(--c-border);
-  border-radius: 16px;
-  padding: 32px 28px 24px;
-  box-shadow: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.spaces365-efficiency__cycle-head {
-  margin-bottom: 22px;
-}
-
-.spaces365-efficiency__cycle-badge {
-  display: inline-block;
-  font-size: var(--fs-caption);
-  line-height: 1.5;
-  font-weight: 700;
-  color: var(--c-graphite);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
-.spaces365-efficiency__cycle-title {
-  font-size: var(--fs-subhead);
-  font-weight: 600;
-  color: var(--c-navy);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-.spaces365-efficiency__cycle-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  margin-bottom: 24px;
-}
-
-.spaces365-efficiency__bar-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.spaces365-efficiency__bar-labels {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.86rem;
-}
-
-.spaces365-efficiency__bar-name {
-  color: #5B6475;
-  font-weight: 500;
-}
-
-.spaces365-efficiency__bar-val {
-  font-weight: 700;
-}
-
-.spaces365-efficiency__bar-val--legacy {
-  color: var(--c-graphite);
-}
-
-.spaces365-efficiency__bar-val--digital {
-  color: var(--c-navy);
-}
-
-.spaces365-efficiency__bar-track {
-  width: 100%;
-  height: 10px;
-  border-radius: 5px;
-  background: var(--c-border);
-  overflow: hidden;
-}
-
-.spaces365-efficiency__bar-fill {
-  height: 100%;
-  border-radius: 5px;
-  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.spaces365-efficiency__bar-fill--legacy {
-  background: var(--c-graphite);
-}
-
-.spaces365-efficiency__bar-fill--digital {
-  background: var(--c-gold);
-}
-
-.spaces365-efficiency__footnote {
-  font-size: var(--fs-caption);
-  color: #5B6475;
-  line-height: 1.5;
-  margin: 0;
 }
 
 /* Architecture */
@@ -1843,9 +1733,6 @@
     color: var(--c-navy);
   }
 
-  .spaces365-efficiency__cycle-card {
-    padding: 26px 20px 22px;
-  }
 }
 
 /* Collapsible Desktop Sidebar Styles */

@@ -5,26 +5,26 @@
 ## Core Value Proposition
 
 - **Win More Specs & Fast Approvals:** Win bids before RFP close by showing clients and owners their exact lit space in interactive 3D, rather than relying on flat 2D cut sheets and static PDFs.
-- **Approvals in Days, Not Weeks:** Compress bid approvals and stakeholder sign-offs from weeks down to days, eliminating revision rounds before the RFP closes.
-- **Zero Mock-Up Waste:** Eliminate physical prototype manufacturing, crate shipping, and on-site mock-up costs with physically accurate digital twins.
-- **Protect Gross Margins:** Prevent value-engineering substitutions by demonstrating certified photometric performance (AGi32, Radiance, Revit) directly inside the design model.
+- **Approvals in Days, Not Weeks:** Compress bid approvals and stakeholder sign-offs from weeks down to days, reducing revision rounds before the RFP closes.
+- **Less Mock-Up Waste:** Reduce physical prototype manufacturing, crate shipping, and on-site mock-up costs with digital twins built from your IES data.
+- **Protect Gross Margins:** Prevent value-engineering substitutions by showing photometric performance inside the design model: calculated from your IES data with Radiance, and checkable in AGi32.
 
 ## Key Platform Pages & Visible Documentation
 
 - [Spaces365 Platform](https://viscommerce.com/spaces365-platform): Core enterprise B2B interactive 3D lighting digital twin platform. Features AI-powered photo-to-space reconstruction (No-CAD requirement), CAD & BIM (Revit/IFC) model ingestion, real-time IES/CCT simulation, and multi-user collaboration.
 - [Solutions & Use Cases](https://viscommerce.com/solutions-use-cases): Applied B2B workflows across commercial (office new build, office renovation, retail), residential (new build, renovation), retrofit surveys/upgrades, architectural lighting design types, and luminaire digital twins.
-- [C-Suite ROI Blueprint](https://viscommerce.com/c-suite): Strategic framework for CRO, CEO, CMO, CFO, and CIO detailing sales cycle compression (decisions reached in shared sessions, not serial handoffs), margin defense against value engineering, and physical mock-up scrap elimination.
+- [C-Suite ROI Blueprint](https://viscommerce.com/c-suite): Strategic framework for CRO, CEO, CMO, CFO, and CIO detailing sales cycle compression (decisions reached in shared sessions, not serial handoffs), margin defense against value engineering, and physical mock-up scrap reduction.
 - [HD Renders & Multi-Scene Photometry](https://viscommerce.com/hd-render): Six active sections: interactive photorealistic walkthroughs (3D Gaussian Splats), multi-scene lighting simulations (day, dusk, night), product-in-context videos, and high-resolution ray-traced image & video galleries.
 - [Enterprise Pricing & SKU Sizing Scoping](https://viscommerce.com/pricing): Transparent scoping calibrated to catalog SKU footprint, modular parameter multipliers, and geometry complexity, with optional Strategic Pilot collections (25 to 100 SKUs) and 100% customer IP ownership.
 - [Executive Brief](https://viscommerce.com/executive-brief): Executive brief outlining the paradigm shift: "Sell the Lit Room, Not the Spec Sheet" through Revit and AGi32-compliant digital twin workflows.
 - [Interactive 3D Demos](https://viscommerce.com/demos): Hands-on demonstrations across in-browser WebGL/WebGPU (Launch Web Demo), Native desktop apps (Windows and macOS), and Mobile AR (Android APK and iOS AR).
 - [About VisCommerce Team](https://viscommerce.com/team): Information on company leadership (Founder & CEO Ramakrishna Tumuluri, 3D Commerce pioneer), developers, designers, quality assurance, sales, and enterprise technology.
-- [Book a 45-min briefing](https://viscommerce.com/book-demo): Schedule a 45-min briefing and pilot demonstration with solutions engineers.
+- [Book a 45-min briefing](https://viscommerce.com/book-demo): See a fixture like yours lit in a real space, and leave with a written pilot scope.
 
 ## Technical Specifications & Standards
 
 - **Photometric Formats:** IES LM-63-19 and EULUMDAT (.ldt) support with true candela distribution curves.
-- **Engineering Calculation Parity:** AGi32, Radiance, and Autodesk Revit compliance.
+- **Engineering Calculations:** Calculated from your IES data with Radiance; you can check the same scene in AGi32. Works with Autodesk Revit (IFC) workflows.
 - **Rendering Technologies:** Real-time WebGL/WebGPU, 3D Gaussian Splatting for interactive photorealistic walkthroughs, and Blender/Cycles GPU cloud ray-tracing.
 - **3D Asset Formats & Standards:** Open-standard glTF 2.0 / GLB with WebGPU in-browser rendering.
 - **CAD & BIM Interoperability:** Autodesk Revit (.rvt), IFC, OBJ, FBX, and 2D photo-to-3D AI reconstruction.

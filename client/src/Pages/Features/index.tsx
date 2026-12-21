@@ -60,7 +60,7 @@ const featureCards: FeatureCard[] = [
   {
     id: 'collaborate3d',
     number: '04',
-    title: 'Collaboration3D',
+    title: 'Collaborate3D',
     image: ASSETS_URL.FEATURES_IMG_4,
     points: [
       'Multi-stakeholder Collaboration',

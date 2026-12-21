@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useSelector } from 'react-redux';
 import {
@@ -12,7 +13,6 @@ import {
   Store,
   AlertTriangle,
   Hourglass,
-  Lock,
 } from 'lucide-react';
 import Container from '../../Components/UI/Container';
 import Button from '../../Components/UI/Button/Button';
@@ -20,18 +20,9 @@ import { ASSETS_URL } from '../../Common/constants';
 import type { RootState } from '../../Redux/Store';
 import { useDocumentMetadata } from '../../utils/useDocumentMetadata';
 import { ROUTES_METADATA } from '../../Common/routesMetadata';
+import { CSUITE_ROLES, roleFromPath, type CsuiteRoleId } from '../../Common/csuiteRoles';
 import './CSuite.css';
 import { logAnalyticsEvent } from '../../GoogeAnalytics';
-
-type LeaderTab = {
-  id: string;
-  label: string;
-  theme: string; // 'cro' | 'ceo' | 'cmo' | 'cfo' | 'cio'
-  header: string;
-  challenge: React.ReactNode[];
-  solution: React.ReactNode[];
-  image: string;
-};
 
 type BenefitItem = {
   id: string;
@@ -142,299 +133,70 @@ const causeEffectRows: CauseEffectItem[] = [
   },
 ];
 
-type CapabilityStep = {
-  step: string;
-  color: string;
-  title: string;
-  tagline: string;
-  items: string[];
-};
-
-const spacesCapabilities: CapabilityStep[] = [
-  {
-    step: '01',
-    color: '#14213D',
-    title: 'Space',
-    tagline: '“Accurate Spaces, Built Right”',
-    items: [
-      'CAD-grade accuracy',
-      'Residential, Commercial & more',
-      'From CAD/BIM/IFC formats',
-      'No CAD required: Reconstructed from pictures (AI)',
-    ],
-  },
-  {
-    step: '02',
-    color: '#14213D',
-    title: 'Catalog3D',
-    tagline: '“Realistic Products You Can Trust”',
-    items: [
-      'True 3D digital twins',
-      'Shape, size, material fidelity',
-      'Watts, Lumens, Candelas',
-      'Full IES profiles & CCT support',
-    ],
-  },
-  {
-    step: '03',
-    color: '#14213D',
-    title: 'Design',
-    tagline: '“Design Beautiful Lighting With Ease”',
-    items: [
-      'Drag & drop from full catalog',
-      'Move, Rotate & Scale features',
-      'Intensity & color control',
-      'Real-time shadows & reflections',
-      'Cove, accent & task lighting',
-    ],
-  },
-  {
-    step: '04',
-    color: '#14213D',
-    title: 'Collaborate3D',
-    tagline: '“Collaborate Better, Decide Smarter”',
-    items: [
-      'Multi-stakeholder workspace',
-      'Real-time & async sessions',
-      'Designer, client & builder alignment',
-      'Faster trade-off consensus',
-    ],
-  },
-  {
-    step: '05',
-    color: '#14213D',
-    title: 'Photometry',
-    tagline: '“Precision Performance”',
-    items: [
-      'AGi32 & Radiance calculations',
-      'Lux heat maps & isolines',
-      'Standards & regulatory checks',
-      'Exportable PDF report generation',
-    ],
-  },
-  {
-    step: '06',
-    color: '#14213D',
-    title: 'Approvals',
-    tagline: '“Faster Approvals, Greater Confidence”',
-    items: [
-      'Photoreal images & video',
-      'Interactive photorealistic walkthroughs',
-      'Fully documented client sign-off',
-    ],
-  },
-];
-
-const leaderTabs: LeaderTab[] = [
-  {
-    id: 'cro',
-    label: 'CRO',
-    theme: 'cro',
-    header: 'Accelerate revenue & protect every deal',
-    challenge: [
-      <>
-        <strong>Slow Sales Cycles</strong> — Design revisions & stakeholder handoffs delay closure.
-      </>,
-      <>
-        <strong>Low Win Confidence</strong> — 2D proposals make value hard to prove.
-      </>,
-      <>
-        <strong>Deal Risk</strong> — Uncertainty drives discounts and competitor wins.
-      </>,
-    ],
-    solution: [
-      <>
-        <strong>Sell in 3D</strong> — Turn CAD spaces + luminaires into compelling proposals.
-      </>,
-      <>
-        <strong>Prove the Value</strong> — Combine visual design with AGi32/photometric validation.
-      </>,
-      <>
-        <strong>Close Faster</strong> — Align stakeholders, accelerate approvals & convert pipeline.
-      </>,
-    ],
-    image: ASSETS_URL.CSUITE_NEW_CRO,
-  },
-  {
-    id: 'ceo',
-    label: 'CEO',
-    theme: 'ceo',
-    header: 'Drive premium growth & defend margins',
-    challenge: [
-      <>
-        <strong>Pricing Pressure</strong> — Product parity erodes margins.
-      </>,
-      <>
-        <strong>Brand Commoditization</strong> — Static content weakens differentiation.
-      </>,
-      <>
-        <strong>Scale Friction</strong> — Disconnected workflows slow growth.
-      </>,
-    ],
-    solution: [
-      <>
-        <strong>Premium by Experience</strong> — Transform CAD + luminaires into immersive 3D.
-      </>,
-      <>
-        <strong>Differentiate with Proof</strong> — Showcase design + performance with AGi32.
-      </>,
-      <>
-        <strong>Scale Faster</strong> — One connected path from design to approval.
-      </>,
-    ],
-    image: ASSETS_URL.CSUITE_NEW_CEO,
-  },
-  {
-    id: 'cmo',
-    label: 'CMO',
-    theme: 'cmo',
-    header: 'Elevate brand storytelling & engagement',
-    challenge: [
-      <>
-        <strong>Static Marketing</strong> — Catalogs don't create strong engagement.
-      </>,
-      <>
-        <strong>Low Differentiation</strong> — Specs don't tell a compelling brand story.
-      </>,
-      <>
-        <strong>Visualization Gap</strong> — Complex lighting is hard to communicate.
-      </>,
-    ],
-    solution: [
-      <>
-        <strong>Immersive 3D Campaigns</strong> — Turn CAD spaces & luminaires into experiences.
-      </>,
-      <>
-        <strong>Stronger Product Story</strong> — Showcase design + aesthetics + performance.
-      </>,
-      <>
-        <strong>Proof-Driven Content</strong> — Blend 3D visuals with photometric/AGi32 data.
-      </>,
-    ],
-    image: ASSETS_URL.CSUITE_NEW_CMO,
-  },
-  {
-    id: 'cfo',
-    label: 'CFO',
-    theme: 'cfo',
-    header: 'Reduce costs & maximize ROI',
-    challenge: [
-      <>
-        <strong>High Overhead</strong> — Physical showrooms & samples increase CapEx.
-      </>,
-      <>
-        <strong>Margin Leakage</strong> — Rework & project inefficiencies erode margins.
-      </>,
-      <>
-        <strong>Slow Cash Conversion</strong> — Delayed approvals push out revenue.
-      </>,
-    ],
-    solution: [
-      <>
-        <strong>Lower CapEx</strong> — Shift physical experiences to scalable 3D.
-      </>,
-      <>
-        <strong>Protect Margins</strong> — Validate designs before costly execution.
-      </>,
-      <>
-        <strong>Improve Cash Velocity</strong> — Accelerate approvals & revenue realization.
-      </>,
-    ],
-    image: ASSETS_URL.CSUITE_NEW_CFO,
-  },
-  {
-    id: 'cio',
-    label: 'CIO',
-    theme: 'cio',
-    header: 'Build a future-ready digital foundation',
-    challenge: [
-      <>
-        <strong>Data Silos</strong> — CAD/BIM/IFC imports and luminaire data live across disconnected tools.
-      </>,
-      <>
-        <strong>Format & Tool Complexity</strong> — IES, AGi32 & Radiance workflows create integration friction.
-      </>,
-      <>
-        <strong>Scaling Across Platforms</strong> — Multiple tools and environments complicate deployment.
-      </>,
-    ],
-    solution: [
-      <>
-        <strong>Unified 3D Workflow</strong> — Import CAD/BIM/IFC and build accurate 3D spaces.
-      </>,
-      <>
-        <strong>Connected Lighting Data</strong> — Integrate luminaire catalogs, IES profiles, CCT, AGi32 & Radiance.
-      </>,
-      <>
-        <strong>Enterprise-Ready Scale</strong> — One workflow across Web, Windows, iOS, Android & AR.
-      </>,
-    ],
-    image: ASSETS_URL.CSUITE_NEW_CIO,
-  },
-];
 
 
 const CSuite = () => {
-  useDocumentMetadata(ROUTES_METADATA['/c-suite']);
+  const location = useLocation();
+  const roleInUrl = roleFromPath(location.pathname);
+  const [activeId, setActiveId] = useState<CsuiteRoleId>(roleInUrl ?? 'cro');
+  // Metadata follows the tab once the URL names a role (deep link or tab switch).
+  const [urlRole, setUrlRole] = useState<CsuiteRoleId | null>(roleInUrl);
+  useDocumentMetadata(ROUTES_METADATA[urlRole ? `/c-suite/${urlRole}` : '/c-suite']);
 
   const dark = useSelector((state: RootState) => state.themeSlice.dark);
-  // const isMobile = useSelector((state: RootState) => state.mobileSlice.isMobile);
-  const [activeTabIdx, setActiveTabIdx] = useState(0);
-  const activeTab = leaderTabs[activeTabIdx];
+  const tabsRef = useRef<HTMLElement>(null);
+  const activeRole = CSUITE_ROLES.find((r) => r.id === activeId) ?? CSUITE_ROLES[0];
 
-  // Preload all tab images to prevent flicker
+  // /c-suite/<role>: open that tab and bring it into view.
   useEffect(() => {
-    const imagesToPreload = [
-      ...leaderTabs.map((t) => t.image),
-      ASSETS_URL.CSUITE_NEW_WHY_MATTERS,
-      ASSETS_URL.CSUITE_NEW_WHY_MATTERS_MOBILE,
-      ASSETS_URL.CSUITE_NEW_SEVEN_CAPABILITIES,
-      ASSETS_URL.CSUITE_NEW_SEVEN_CAPABILITIES_MOBILE,
-      ASSETS_URL.CSUITE_NEW_WORKFLOW,
-      ASSETS_URL.CSUITE_NEW_WORKFLOW_MOBILE,
-    ];
-    const loadedImgs = imagesToPreload.map((src) => {
+    if (!roleInUrl) return;
+    const t = window.setTimeout(() => {
+      const el = tabsRef.current;
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 16, behavior: 'auto' });
+    }, 60);
+    return () => window.clearTimeout(t);
+  }, [roleInUrl]);
+
+  // Preload the five role images so switching tabs never flickers.
+  useEffect(() => {
+    const imgs = CSUITE_ROLES.map((r) => {
       const img = new Image();
-      img.src = src;
+      img.src = r.image;
       return img;
     });
-    return () => {
-      loadedImgs.forEach((img) => {
-        img.src = '';
-      });
-    };
+    return () => imgs.forEach((img) => (img.src = ''));
   }, []);
+
+  const selectRole = (id: CsuiteRoleId) => {
+    logAnalyticsEvent('button_click', {
+      button_name: `csuite_tab_${id}`,
+      button_type: 'engagement_control',
+      page_path: window.location.pathname,
+    });
+    setActiveId(id);
+    setUrlRole(id);
+    window.history.replaceState(window.history.state, '', `/c-suite/${id}`);
+  };
 
   return (
     <main className={`csuite ${dark ? 'csuite--dark' : 'csuite--light'}`}>
       <Container>
-        <section className="csuite-tabs-section">
-          <h1 className="csuite-section-title text-center">
-            What Spaces365 means for your role
-          </h1>
+        <section className="csuite-tabs-section" ref={tabsRef} id="roles">
+          <h1 className="csuite-section-title text-center">What Spaces365 means for your role</h1>
           <div className="csuite-tabs-container">
-            <div
-              className="csuite-sidebar"
-              role="tablist"
-              aria-orientation="vertical"
-            >
-              {leaderTabs.map((tab, idx) => (
+            <div className="csuite-sidebar" role="tablist" aria-orientation="vertical" aria-label="Executive role">
+              {CSUITE_ROLES.map((role) => (
                 <button
-                  key={tab.id}
+                  key={role.id}
+                  id={`csuite-tab-${role.id}`}
                   type="button"
                   role="tab"
-                  aria-selected={idx === activeTabIdx}
-                  className={`csuite-sidebar-btn ${idx === activeTabIdx ? 'is-active' : ''}`}
-                  onClick={() => {
-                    logAnalyticsEvent('button_click', {
-                      button_name: `csuite_tab_${tab.id.toLowerCase()}`,
-                      button_type: 'engagement_control',
-                      page_path: window.location.pathname,
-                    });
-                    setActiveTabIdx(idx);
-                  }}
+                  aria-selected={role.id === activeId}
+                  aria-controls="csuite-role-panel"
+                  className={`csuite-sidebar-btn ${role.id === activeId ? 'is-active' : ''}`}
+                  onClick={() => selectRole(role.id)}
                 >
-                  {tab.label}
+                  {role.label}
                 </button>
               ))}
             </div>
@@ -442,39 +204,48 @@ const CSuite = () => {
             <div className="csuite-card-wrapper">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeTab.id}
-                  className={`csuite-leader-card csuite-leader-card--${activeTab.theme}`}
+                  key={activeRole.id}
+                  id="csuite-role-panel"
+                  role="tabpanel"
+                  aria-labelledby={`csuite-tab-${activeRole.id}`}
+                  className={`csuite-leader-card csuite-leader-card--${activeRole.id}`}
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -15 }}
                   transition={{ duration: 0.3, ease: 'easeInOut' }}
                 >
-                  <h3 className="csuite-card-header">{activeTab.header}</h3>
                   <div className="csuite-card-content">
                     <div className="csuite-card-details">
-                      <div className="csuite-detail-group">
-                        <h4 className="csuite-detail-label">Challenge</h4>
-                        <ul className="csuite-detail-list">
-                          {activeTab.challenge.map((item, idx) => (
-                            <li key={idx}>{item}</li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div className="csuite-detail-group">
-                        <h4 className="csuite-detail-label">Solution</h4>
-                        <ul className="csuite-detail-list">
-                          {activeTab.solution.map((item, idx) => (
-                            <li key={idx}>{item}</li>
-                          ))}
-                        </ul>
-                      </div>
+                      <p className="csuite-card-eyebrow">For the {activeRole.label}</p>
+                      <h2 className="csuite-card-line">{activeRole.line}</h2>
+                      <ul className="csuite-detail-list">
+                        {activeRole.bullets.map((b) => (
+                          <li key={b}>{b}</li>
+                        ))}
+                      </ul>
+                      <Link
+                        to={`/book-demo?role=${activeRole.id}`}
+                        className="csuite-role-cta"
+                        onClick={() =>
+                          logAnalyticsEvent('button_click', {
+                            button_name: `csuite_cta_${activeRole.id}`,
+                            button_type: 'cta',
+                            page_path: window.location.pathname,
+                          })
+                        }
+                      >
+                        Book a 45-min briefing
+                      </Link>
                     </div>
                     <div className="csuite-card-image-container">
                       <img
-                        src={activeTab.image}
-                        alt={`${activeTab.label} Visualisation`}
+                        src={activeRole.image}
+                        alt={activeRole.imageAlt}
                         className="csuite-card-image"
+                        width={960}
+                        height={805}
                         loading="lazy"
+                        decoding="async"
                       />
                     </div>
                   </div>
@@ -482,26 +253,20 @@ const CSuite = () => {
               </AnimatePresence>
             </div>
 
-            {/* Crawler & AI Accessible Role Fallback for all 5 C-Suite roles */}
+            {/* Crawler & AI accessible fallback for all five roles */}
             <div className="seo-crawler-fallback" aria-hidden="true">
               <h3>Spaces365 by executive role</h3>
-              {leaderTabs.map((tab) => (
-                <article key={tab.id}>
-                  <h4>{tab.label}: {tab.header}</h4>
-                  <div>
-                    <h5>Challenge</h5>
-                    <ul>
-                      {tab.challenge.map((c, i) => (
-                        <li key={i}>{c}</li>
-                      ))}
-                    </ul>
-                    <h5>Solution</h5>
-                    <ul>
-                      {tab.solution.map((s, i) => (
-                        <li key={i}>{s}</li>
-                      ))}
-                    </ul>
-                  </div>
+              {CSUITE_ROLES.map((role) => (
+                <article key={role.id}>
+                  <h4>
+                    {role.label}: {role.line}
+                  </h4>
+                  <ul>
+                    {role.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                  <a href={`/c-suite/${role.id}`}>Spaces365 for {role.label}s</a>
                 </article>
               ))}
             </div>
@@ -611,65 +376,6 @@ const CSuite = () => {
               </div>
             </div>
 
-            <div className="csuite-cause-effect-footer">
-              <div className="csuite-cause-effect-footer-item">
-                <ShieldCheck size={16} strokeWidth={2} className="csuite-cause-effect-footer-icon" />
-                <span>Enterprise-Grade CAD Compliance</span>
-              </div>
-              <span className="csuite-cause-effect-footer-divider">|</span>
-              <div className="csuite-cause-effect-footer-item">
-                <Lock size={16} strokeWidth={2} className="csuite-cause-effect-footer-icon" />
-                <span>Real-time Revision Tracking Verified</span>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Spaces365 - One Platform. Six Powerful Capabilities Section */}
-      <section className="csuite-capabilities-section">
-        <Container>
-          <div className="csuite-capabilities-header">
-            <h2 className="csuite-capabilities-title text-center">
-              Spaces365 — one platform. Six powerful capabilities.
-            </h2>
-            <p className="csuite-capabilities-subtitle text-center">
-              One connected workflow. Every stakeholder, every step.
-            </p>
-          </div>
-
-          <div className="csuite-capabilities-outer-box">
-            <div className="csuite-capabilities-grid">
-              {spacesCapabilities.map((cap) => (
-                <div key={cap.step} className="csuite-capability-col-wrapper">
-                  <div className="csuite-capability-step-header">
-                    <span
-                      className="csuite-capability-step-badge"
-                      style={{
-                        borderColor: cap.color,
-                        color: cap.color,
-                      }}
-                    >
-                      {cap.step}
-                    </span>
-                  </div>
-                  <div className="csuite-capability-card">
-                    <h3 className="csuite-capability-title">{cap.title}</h3>
-                    <p
-                      className="csuite-capability-tagline"
-                      style={{ color: cap.color }}
-                    >
-                      {cap.tagline}
-                    </p>
-                    <ul className="csuite-capability-list">
-                      {cap.items.map((item, idx) => (
-                        <li key={idx}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </Container>
       </section>
@@ -687,7 +393,7 @@ const CSuite = () => {
             <Button
               type="button"
               varient="primary"
-              url="/book-demo"
+              url={`/book-demo?role=${activeRole.id}`}
               className="csuite-cta__btn"
             >
               Book a 45-min briefing

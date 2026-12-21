@@ -1,0 +1,99 @@
+/* ==========================================================================
+   ProofBlock — "What your pilot will measure" (shared by Use Cases + Platform)
+   ========================================================================== */
+.proof-block {
+  background: var(--c-mist);
+  border: 1px solid var(--c-border);
+  border-radius: 24px;
+  padding: clamp(28px, 4vw, 56px);
+}
+
+.proof-block__header {
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+
+.proof-block__title {
+  margin: 0 0 10px;
+  font-size: var(--fs-headline);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--c-navy);
+}
+
+.proof-block__subtitle {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--c-graphite);
+}
+
+.proof-block__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.proof-block__card {
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  padding: 26px 24px;
+  box-shadow: var(--global-shadow-card);
+}
+
+.proof-block__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: var(--c-mist);
+  border: 1px solid var(--c-border);
+  color: var(--c-navy);
+}
+
+.proof-block__card-title {
+  margin: 0 0 10px;
+  font-size: var(--fs-subhead);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  color: var(--c-navy);
+}
+
+.proof-block__card-measure {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--c-graphite);
+}
+
+.proof-block__card-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-graphite);
+}
+
+.proof-block__nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .proof-block__grid {
+    grid-template-columns: 1fr;
+  }
+}

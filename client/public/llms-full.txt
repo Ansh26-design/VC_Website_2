@@ -17,9 +17,9 @@ Traditional lighting specification relies on 2D specification cut sheets, flat p
 Spaces365 fundamentally transforms this process:
 1. **Sell the Lit Space, Not the Spec Sheet:** Manufacturers deliver interactive 3D digital twins where clients experience fixtures placed in context with true-to-life photometric distribution, real-time correlated color temperature (CCT) tuning (2700K to 6500K), and dimming.
 2. **Win Bids Before RFP Close:** Lighting representatives present interactive 3D spaces during the initial bid phase, enabling decision-makers to approve fixtures on the spot.
-3. **Get Approvals in Days, Not Weeks:** Approvals and stakeholder sign-offs that previously took weeks of back-and-forth revisions are secured in days through shared interactive 3D sessions, eliminating revision rounds.
-4. **Eliminate Physical Mock-Up Costs:** Digital twins eliminate the need to manufacture, crate, and ship physical luminaires for temporary on-site evaluation.
-5. **Protect Margins Against Value Engineering:** Certified photometric parity with AGi32, Radiance, and Autodesk Revit proves why the specified luminaire outperforms cheaper substitutions.
+3. **Get Approvals in Days, Not Weeks:** Approvals and stakeholder sign-offs that previously took weeks of back-and-forth revisions are secured in days through shared interactive 3D sessions, reducing revision rounds.
+4. **Cut Physical Mock-Up Costs:** Digital twins reduce the need to manufacture, crate, and ship physical luminaires for temporary on-site evaluation.
+5. **Protect Margins Against Value Engineering:** Photometry calculated from your IES data with Radiance (and checkable in AGi32) shows why the specified luminaire outperforms cheaper substitutions.
 
 ---
 
@@ -68,20 +68,20 @@ Spaces365 fundamentally transforms this process:
 - **Photorealistic Lighting Effects:** Real-time shadows, reflections, ambient occlusion, and direct/indirect throw.
 - **Comprehensive Lighting Types:** Cove, accent, task, and architectural downlighting simulation.
 
-### Feature 4: Collaboration3D (Multi-Stakeholder Consensus & Workflows)
+### Feature 4: Collaborate3D (Multi-Stakeholder Consensus & Workflows)
 - **Multi-Stakeholder Alignment:** Shared collaborative workspace connecting lighting reps, designers, architects, builders, and clients.
-- **Real-Time & Asynchronous Workflows:** Synchronized 3D sessions and annotated reviews eliminate endless email attachments and revision churn.
+- **Real-Time & Asynchronous Workflows:** Synchronized 3D sessions and annotated reviews reduce email attachments and revision churn.
 - **Faster Trade-Off Consensus:** Resolve design, budget, and photometric trade-offs collaboratively in the model.
 
-### Feature 5: Photometry (AGi32 & Radiance Calculation Parity)
-- **Engineering Calculations:** Rigorous photometric calculations mathematically verified against AGi32 and Radiance industry software.
-- **Compliance & Verification:** Full adherence to Illuminating Engineering Society (IES), American Lighting Association (ALA), and Commission Internationale de l'Éclairage (CIE) standards.
+### Feature 5: Photometry (Radiance calculations from your IES data, checkable in AGi32)
+- **Engineering Calculations:** Calculated from your IES data with Radiance; you can check the same scene in AGi32.
+- **Standards-Based Inputs:** Uses standard IES (LM-63) and EULUMDAT photometric files, so results can be reviewed against Illuminating Engineering Society (IES) and Commission Internationale de l'Éclairage (CIE) practice.
 - **Lux Heat Maps & Isolines:** Verify horizontal and vertical illuminance levels, cutoff angles, and beam spreads visually and quantitatively.
 
 ### Feature 6: Approvals (Interactive Photorealistic Walkthroughs & Sign-Offs)
 - **Interactive Photorealistic Walkthroughs (3D Gaussian Splatting):** High-efficiency spatial radiance field walkthroughs running at 60fps in standard web browsers, with photorealistic reflections, glass refractions, and subtle light gradients.
 - **Studio-Grade Visual Assets:** High-definition 4K images and cinematic fly-through videos for client presentations.
-- **Accelerated Client Sign-Off:** Provides a definitive, verified lit-space visual record that secures owner preference, closes bids, and locks in milestone billing.
+- **Accelerated Client Sign-Off:** Provides a shared lit-space visual record that secures owner preference, closes bids, and locks in milestone billing.
 
 ---
 
@@ -115,7 +115,7 @@ Spaces365 supports industry standards including Autodesk Revit (.rvt), IFC, OBJ,
 In Spaces365, 3D Gaussian Splatting enables "interactive photorealistic walkthroughs." Instead of static renderings or heavy polygon meshes, splats represent the room and light fields using millions of 3D Gaussians, allowing real-time 60fps walkthroughs with photorealistic reflections, glass refractions, and subtle light gradients on standard laptops and mobile devices.
 
 ### How does Spaces365 help win lighting bids before RFP close?
-By providing a turnkey digital twin of the proposed space during initial bid presentations, decision-makers can see the exact aesthetic and photometric outcome immediately. This clarity eliminates ambiguity and secures owner preference before competitors submit revision proposals.
+By providing a turnkey digital twin of the proposed space during initial bid presentations, decision-makers can see the exact aesthetic and photometric outcome immediately. This clarity reduces ambiguity and helps secure owner preference before competitors submit revision proposals.
 
 ### Can spaces be created without existing CAD or Revit models?
 Yes. Spaces365 features AI-driven Photo-to-Space reconstruction. Users can capture photos of an existing room or space, and VisCommerce's AI reconstruction pipeline reconstructs the 3D geometry and surface textures without requiring CAD drawings.

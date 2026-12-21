@@ -420,3 +420,75 @@
     line-height: 1.5;
   }
 }
+
+/* ==========================================================================
+   Hero loading slides: two lit renders, slow zoom + crossfade, until the
+   splat is ready. The base image is always opaque, so the crossfade never
+   dips to a dark frame. Cycle = 14s (7s per image).
+   ========================================================================== */
+.splat-hero-slides {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  transition: opacity 0.45s ease 0.5s, visibility 0s linear 0.95s;
+}
+
+.splat-hero-slides.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splat-hero-slides__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.splat-hero-slides__img--base {
+  transform-origin: 45% 40%;
+  animation: splat-hero-base 14s linear infinite;
+}
+
+.splat-hero-slides__img--top {
+  opacity: 0;
+  transform-origin: 60% 55%;
+  animation: splat-hero-top 14s linear infinite;
+}
+
+/* Base: zooms in while shown, resets unseen while the top image covers it */
+@keyframes splat-hero-base {
+  0% { transform: scale(1.01); }
+  50% { transform: scale(1.07); }
+  58% { transform: scale(1.08); }
+  59% { transform: scale(1); }
+  92% { transform: scale(1); }
+  100% { transform: scale(1.01); }
+}
+
+/* Top: hidden for the first half, fades in, zooms, fades back out */
+@keyframes splat-hero-top {
+  0%, 48% { opacity: 0; transform: scale(1); }
+  58% { opacity: 1; transform: scale(1.015); }
+  90% { opacity: 1; transform: scale(1.07); }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+
+.splat-hero-slides.is-hidden .splat-hero-slides__img {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splat-hero-slides__img--base {
+    animation: none;
+  }
+
+  .splat-hero-slides__img--top {
+    display: none;
+  }
+}

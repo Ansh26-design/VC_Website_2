@@ -170,12 +170,12 @@ const CAPABILITIES: CapabilityItem[] = [
   },
   {
     id: 'collab',
-    name: 'Collaboration3D',
+    name: 'Collaborate3D',
     img: ASSETS_URL.WHITE_PAPER_IMG_5,
     caption:
       'Multi-user 3D sessions where owners, designers, reps and approvers review the same lit space together.',
     body:
-      'Lighting decisions involve many stakeholders — city engineers and councils, builders and homebuyers, facility directors and CFOs. Collaboration3D brings them into shared multi-user 3D sessions, in real time or asynchronously, with role-based permissions and version history so consensus forms quickly.',
+      'Lighting decisions involve many stakeholders — city engineers and councils, builders and homebuyers, facility directors and CFOs. Collaborate3D brings them into shared multi-user 3D sessions, in real time or asynchronously, with role-based permissions and version history so consensus forms quickly.',
     businessImpact:
       'Replaces sequential review loops with a single shared session, compressing approval cycles and reducing exposure to value engineering.',
     tags: [
@@ -190,13 +190,13 @@ const CAPABILITIES: CapabilityItem[] = [
     name: 'Photometry',
     img: ASSETS_URL.WHITE_PAPER_IMG_6,
     caption:
-      'Calculation parity with AGi32 and Radiance and compatibility with Autodesk Revit workflows, for standards-grade confidence.',
+      'Calculated from your IES data with Radiance; you can check the same scene in AGi32. Works with Autodesk Revit (IFC) workflows.',
     body:
-      'Because the luminaire twins carry real IES data and the photometric engine is built for calculation parity with AGi32 and Radiance — with compatibility for Autodesk Revit workflows — the walkthrough a buyer approves is an engineering artifact, not a marketing illustration. VisCommerce states that its Radiance lighting calculations typically finish in minutes, complete with illuminance heat maps and glare analysis.',
+      'Because the luminaire twins carry real IES data and lighting is calculated from that IES data with Radiance — and you can check the same scene in AGi32 — the walkthrough a buyer approves is grounded in engineering data, not a marketing illustration. VisCommerce states that its Radiance lighting calculations typically finish in minutes, complete with illuminance heat maps and glare analysis.',
     businessImpact:
-      'Compliance is proven inside the same visual twin the buyer approves — eliminating separate desktop re-modelling and keeping the visual consistent with the compliance package.',
+      'Compliance is checked inside the same visual twin the buyer approves — reducing separate desktop re-modelling and keeping the visual consistent with the compliance package.',
     tags: [
-      'AGi32 and Radiance calculation parity',
+      'Radiance calculations, checkable in AGi32',
       'Autodesk Revit workflow compatibility',
       'Radiance calculations in minutes',
       'Illuminance heat maps and glare analysis',
@@ -230,7 +230,7 @@ const MATRIX_DATA: Record<string, Record<string, number>> = {
 const MATRIX_NOTES: Record<string, string> = {
   win: 'Respond to RFPs with the buyer’s own corridor, floor plan or office lit by your products before the RFP closes. Space, Catalog3D, Design and Photometry turn a paper bid into an interactive proof.',
   approve:
-    'Replace sequential review rounds across councils, architects, builders and finance with shared Collaboration3D sessions and interactive photorealistic walkthroughs in Approvals.',
+    'Replace sequential review rounds across councils, architects, builders and finance with shared Collaborate3D sessions and interactive photorealistic walkthroughs in Approvals.',
   value:
     'Show light levels, glare, color temperature and energy outcomes while the decision is still open — replacing costly physical mock-ups and preventing post-install change orders.',
 };
@@ -258,8 +258,8 @@ const TECH_STACK: [string, string, string][] = [
   ],
   [
     'Lighting simulation',
-    'Radiance & AGi32 parity',
-    'Industry-accepted physically based lighting simulation with AGi32 calculation parity and Autodesk Revit workflow compatibility.',
+    'Radiance, checkable in AGi32',
+    'Industry-accepted physically based lighting simulation from your IES data; you can check the same scene in AGi32. Works with Autodesk Revit workflows.',
   ],
   [
     'Photorealism',
@@ -309,7 +309,7 @@ const ADOPTION_PHASES = [
     tasks: [
       'Digitize the catalog into photometrically accurate Catalog3D twins',
       'Reconstruct the project spaces (VisCommerce can build the twins for you)',
-      'Validate AGi32 and Radiance calculation parity',
+      'Check Radiance results against the same scene in AGi32',
     ],
   },
   {
@@ -317,7 +317,7 @@ const ADOPTION_PHASES = [
     title: 'Sell with it',
     tasks: [
       'Use the twins in live bids, design-center appointments and owner reviews',
-      'Run multi-stakeholder approvals in Collaboration3D sessions',
+      'Run multi-stakeholder approvals in Collaborate3D sessions',
       'Deliver interactive photorealistic walkthroughs for sign-off',
     ],
   },
@@ -668,7 +668,7 @@ const WhitepaperPage: React.FC = () => {
                   luminaires are ordered, reducing substitutions and returns.
                 </li>
                 <li>
-                  <b>Open standards.</b> The platform stands on glTF, Radiance, AGi32 parity, React
+                  <b>Open standards.</b> The platform stands on glTF, Radiance (checkable in AGi32), React
                   and three.js — so your 3D catalog remains your asset.
                 </li>
               </ul>
@@ -798,7 +798,7 @@ const WhitepaperPage: React.FC = () => {
                       Photometry is re-modelled separately in desktop tools after the design is set.
                     </td>
                     <td>
-                      Radiance-based analysis with AGi32 parity runs inside the same model, with
+                      Radiance-based analysis runs inside the same model (checkable in AGi32), with
                       heat maps and glare.
                     </td>
                   </tr>
@@ -839,8 +839,8 @@ const WhitepaperPage: React.FC = () => {
                 Spaces365 combines six capabilities into one continuous workflow that runs in the
                 browser.
                 <Ref n={1} /> Because the luminaire twins carry real IES data and the photometric
-                engine is built for parity with AGi32 and Radiance, the walkthrough a buyer approves
-                is an engineering artifact, not a marketing illustration. VisCommerce states that
+                lighting is calculated from that data with Radiance (and checkable in AGi32), the walkthrough
+                a buyer approves is grounded in engineering data, not a marketing illustration. VisCommerce states that
                 its Radiance lighting calculations typically finish in minutes.
                 <Ref n={1} />
               </p>
@@ -1094,9 +1094,9 @@ const WhitepaperPage: React.FC = () => {
                   </li>
                   <li>
                     <div>
-                      <b>Engineering parity</b>
+                      <b>Checkable engineering</b>
                       <span>
-                        AGi32 and Radiance calculation parity keeps the visual walkthrough
+                        Radiance calculations from your IES data, checkable in AGi32, keep the visual walkthrough
                         consistent with the compliance package.
                       </span>
                     </div>
@@ -1431,7 +1431,7 @@ const WhitepaperPage: React.FC = () => {
                     <div>
                       <b>Portfolio templates</b>
                       <span>
-                        Approve a standard design once in Collaboration3D and roll it across sites.
+                        Approve a standard design once in Collaborate3D and roll it across sites.
                       </span>
                     </div>
                   </li>
@@ -1828,7 +1828,7 @@ const WhitepaperPage: React.FC = () => {
               <div className="wp-pillar-card">
                 <h4>Credible numbers</h4>
                 <p>
-                  Photometry comes from Radiance with AGi32 parity, and photorealism from 3D
+                  Photometry is calculated with Radiance (checkable in AGi32), and photorealism comes from 3D
                   Gaussian splatting, Blender and Cycles — engines lighting professionals already
                   trust.
                 </p>
@@ -1948,7 +1948,7 @@ const WhitepaperPage: React.FC = () => {
               <div className="wp-cta-text">
                 <h2>See your own products in a lit digital twin</h2>
                 <p>
-                  Book a 45-minute executive briefing. We will walk through street lighting,
+                  Book a 45-min briefing. We will walk through street lighting,
                   residential new construction and commercial retrofit end to end, and discuss a
                   90-day pilot scoped to your portfolio.
                 </p>

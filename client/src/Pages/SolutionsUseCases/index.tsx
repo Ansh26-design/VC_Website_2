@@ -10,8 +10,9 @@ import {
   CheckCircleOutlined,
   RedeemOutlined,
 } from '@mui/icons-material';
-import { Zap, ShieldCheck, TrendingUp, CheckCircle2, PackageCheck } from 'lucide-react';
+import { Zap, ShieldCheck, TrendingUp, PackageCheck } from 'lucide-react';
 import Container from '../../Components/UI/Container';
+import ProofBlock from '../../Components/ProofBlock/ProofBlock';
 import Button from '../../Components/UI/Button/Button';
 import { ASSETS_URL } from '../../Common/constants';
 import type { RootState } from '../../Redux/Store';
@@ -89,17 +90,17 @@ const businessCaseCards = [
   {
     number: '02',
     title: 'Close faster',
-    description: 'Approval in 2 days instead of 28.',
-    metric: '28 → 2',
-    metricLabel: 'APPROVAL DAYS',
+    description: 'Approvals in days, not weeks.',
+    metric: 'Days, not weeks',
+    metricLabel: 'PROPOSAL TO SIGN-OFF',
     icon: <Zap size={18} />,
   },
   {
     number: '03',
     title: 'Spend less',
-    description: 'No physical samples or mock-ups.',
-    metric: 'Zero',
-    metricLabel: 'PHYSICAL SAMPLES',
+    description: 'Fewer physical samples and mock-ups to make and ship.',
+    metric: 'Fewer',
+    metricLabel: 'SAMPLES AND MOCK-UPS',
     icon: <PackageCheck size={18} />,
   },
   {
@@ -158,9 +159,9 @@ const revenueImpactCards: RevenueImpactCard[] = [
   {
     number: '06',
     badgeTheme: 'purple',
-    title: 'Photometrically accurate, every time',
+    title: 'Photometry you can check',
     description:
-      "Native AGi32 and Revit compliance means what's rendered is what gets built.",
+      'Calculated from your IES data with Radiance; you can check the same scene in AGi32.',
   },
 ];
 
@@ -188,7 +189,7 @@ const retrofitWorkflowSteps: WorkflowStep[] = [
     title: 'Design',
     description: 'Create an efficient retrofit plan balancing cost, quality, and style.',
     position: 'top',
-    desktopLeft: '38%',
+    desktopLeft: '37.5%',
     desktopTop: '10%',
     icon: <NoteAltOutlined />,
   },
@@ -244,7 +245,7 @@ const solutions: Solution[] = [
         benefits: [
           'Closes enterprise deals faster.',
           'Increases AOV via premium upsells.',
-          'Eliminates costly post-order returns.',
+          'Reduces costly post-order returns.',
         ],
         features: [
           'Instant AI 3D twins.',
@@ -859,173 +860,8 @@ const SolutionsUseCases = () => {
               </div>
             </motion.section>
 
-            {/* Why It Matters / Spec Sheet to Closed Deal Section */}
-            <motion.section
-              className="solutions-why-matters-section"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.45 }}
-            >
-              <header className="solutions-why-matters-header">
-                <span className="solutions-why-matters-badge">WHY IT MATTERS</span>
-                <h2 className="solutions-why-matters-title">
-                  Every spec sheet becomes a closed deal, faster.
-                </h2>
-                <p className="solutions-why-matters-subtitle">
-                  Spaces365 replaces static catalogs and slow approval cycles with interactive 3D
-                  digital twins. Your reps win bids before the RFP closes, buyers configure fixtures
-                  themselves, and specification-to-installation match is exact — because what buyers
-                  see is what gets built.
-                </p>
-              </header>
-
-              <div className="solutions-why-matters-grid">
-                {/* Card 1: Faster bids */}
-                <div className="solutions-why-matters-card">
-                  <div className="solutions-why-matters-card__head">
-                    <div className="solutions-why-matters-card__icon">
-                      <Zap size={20} />
-                    </div>
-                    <span className="solutions-why-matters-card__metric">METRIC: 10X SPEED</span>
-                  </div>
-
-                  <div className="solutions-why-matters-preview solutions-why-matters-preview--timeline">
-                    <div className="solutions-why-matters-preview__head">
-                      <span className="solutions-why-matters-preview__title">RFP Timeline</span>
-                      <span className="solutions-why-matters-preview__badge">Saved 8 Days</span>
-                    </div>
-                    <div className="solutions-why-matters-timeline__row">
-                      <span className="solutions-why-matters-timeline__label">Legacy</span>
-                      <div className="solutions-why-matters-timeline__bar solutions-why-matters-timeline__bar--legacy">
-                        <span>14 Days Approval Cycle</span>
-                      </div>
-                    </div>
-                    <div className="solutions-why-matters-timeline__row">
-                      <span className="solutions-why-matters-timeline__label solutions-why-matters-timeline__label--active">
-                        Spaces365
-                      </span>
-                      <div className="solutions-why-matters-timeline__bar solutions-why-matters-timeline__bar--digital">
-                        <div className="solutions-why-matters-timeline__bar-fill" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="solutions-why-matters-card__body">
-                    <h3 className="solutions-why-matters-card__title">Faster bids</h3>
-                    <p className="solutions-why-matters-card__desc">
-                      Interactive twins let buyers decide at the point of contact, not weeks later.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Card 2: Fewer returns */}
-                <div className="solutions-why-matters-card">
-                  <div className="solutions-why-matters-card__head">
-                    <div className="solutions-why-matters-card__icon">
-                      <ShieldCheck size={20} />
-                    </div>
-                    <span className="solutions-why-matters-card__metric">METRIC: 99.9% MATCH</span>
-                  </div>
-
-                  <div className="solutions-why-matters-preview solutions-why-matters-preview--match">
-                    <div className="solutions-why-matters-match__diagram" aria-hidden="true">
-                      <svg
-                        width="48"
-                        height="48"
-                        viewBox="0 0 48 48"
-                        fill="none"
-                      >
-                        <rect
-                          x="7"
-                          y="11"
-                          width="24"
-                          height="24"
-                          rx="4"
-                          transform="rotate(-15 7 11)"
-                          stroke="#5B6475"
-                          strokeWidth="1.5"
-                          strokeDasharray="3 3"
-                        />
-                        <rect
-                          x="14"
-                          y="10"
-                          width="24"
-                          height="24"
-                          rx="4"
-                          transform="rotate(12 14 10)"
-                          stroke="#14213D"
-                          strokeWidth="1.8"
-                        />
-                        <circle
-                          cx="27"
-                          cy="23"
-                          r="2.2"
-                          fill="#14213D"
-                        />
-                      </svg>
-                    </div>
-                    <div className="solutions-why-matters-match__content">
-                      <div className="solutions-why-matters-match__status">
-                        <CheckCircle2
-                          size={16}
-                          className="solutions-why-matters-match__check"
-                        />
-                        <span>Photometric Match</span>
-                      </div>
-                      <p className="solutions-why-matters-match__desc">
-                        1:1 Physical spec tolerance calculated automatically
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="solutions-why-matters-card__body">
-                    <h3 className="solutions-why-matters-card__title">Fewer returns</h3>
-                    <p className="solutions-why-matters-card__desc">
-                      Photometrically accurate renders eliminate mismatched expectations.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Card 3: Higher AOV */}
-                <div className="solutions-why-matters-card">
-                  <div className="solutions-why-matters-card__head">
-                    <div className="solutions-why-matters-card__icon">
-                      <TrendingUp size={20} />
-                    </div>
-                    <span className="solutions-why-matters-card__metric">METRIC: +38% SIZE</span>
-                  </div>
-
-                  <div className="solutions-why-matters-preview solutions-why-matters-preview--upsell">
-                    <div className="solutions-why-matters-preview__head">
-                      <span className="solutions-why-matters-preview__title">Upsell Analytics</span>
-                      <span className="solutions-why-matters-upsell__rate">+38% Avg Order</span>
-                    </div>
-                    <div className="solutions-why-matters-upsell__item solutions-why-matters-upsell__item--base">
-                      <div className="solutions-why-matters-upsell__item-name">
-                        <span className="solutions-why-matters-upsell__swatch solutions-why-matters-upsell__swatch--base" />
-                        <span>Base Luminaire</span>
-                      </div>
-                      <span className="solutions-why-matters-upsell__price">$450</span>
-                    </div>
-                    <div className="solutions-why-matters-upsell__item solutions-why-matters-upsell__item--highlight">
-                      <div className="solutions-why-matters-upsell__item-name">
-                        <span className="solutions-why-matters-upsell__swatch solutions-why-matters-upsell__swatch--highlight" />
-                        <span>Smart Control Module</span>
-                      </div>
-                      <span className="solutions-why-matters-upsell__price-highlight">+$180</span>
-                    </div>
-                  </div>
-
-                  <div className="solutions-why-matters-card__body">
-                    <h3 className="solutions-why-matters-card__title">Higher AOV</h3>
-                    <p className="solutions-why-matters-card__desc">
-                      Full catalog exploration, from laptop to showroom floor.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </motion.section>
+            {/* What the pilot measures (no unproven numbers) */}
+            <ProofBlock className="solutions-proof-block" />
 
             <section id='usecases' className="solutions-use-cases-grid-section">
               <div className="retrofit-workflow__header">

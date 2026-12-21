@@ -10,6 +10,7 @@ import type { RootState } from '../../Redux/Store';
 import { useDocumentMetadata } from '../../utils/useDocumentMetadata';
 import { ROUTES_METADATA } from '../../Common/routesMetadata';
 import GaussianSplatViewer from '../../Components/GaussianSplatViewer/GaussianSplatViewer';
+import YourToolsSection from './YourToolsSection';
 import { HiTrophy, HiBolt, HiBanknotes, HiShieldCheck } from 'react-icons/hi2';
 import './Home.css';
 
@@ -1518,7 +1519,7 @@ const faqGroups: FaqGroup[] = [
       },
       {
         id: 'faq-street-outdoor',
-        question: 'Can we see the energy, maintenance and lifecycle cost impact of our street and outdoor lighting choices before we spend a single rupee on installation?',
+        question: 'Can we see the energy, maintenance and lifecycle cost impact of our street and outdoor lighting choices before you spend a single dollar on installation?',
         answer:
           'Yes. You can compare luminaire options side by side for the same road or site, with projected energy consumption, number of fixtures needed, and long-term maintenance impact. Leadership sees which design delivers the required light levels at the lowest total cost, so budgets are approved on evidence rather than estimates, and over-specification or costly rework is avoided.',
       },
@@ -3355,6 +3356,8 @@ const Home = () => {
       <BusinessCaseSection />
       <ExteriorLightingSection />
       <SpacesFeaturesSection />
+      {/* Final position is set in Change 5 (block 5) */}
+      <YourToolsSection />
       {/* <ProblemSection /> */}
       {/* <IndustryUseCases /> */}
       <UseCasesInteractiveSection />

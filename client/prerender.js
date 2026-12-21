@@ -69,6 +69,18 @@ for (const route of routes) {
     () => `<meta name="twitter:description" content="${meta.description}" />`
   );
 
+  // 6b. Replace social preview image when the route has its own (e.g. /c-suite/<role>)
+  if (meta.image) {
+    pageHtml = pageHtml.replace(
+      /<meta\s+property="og:image"\s+content=".*?"\s*\/?>/is,
+      () => `<meta property="og:image" content="${meta.image}" />`
+    );
+    pageHtml = pageHtml.replace(
+      /<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/is,
+      () => `<meta name="twitter:image" content="${meta.image}" />`
+    );
+  }
+
   // 7. Inject Route Schema if available
   if (meta.schema && route !== '/') {
     const schemaTag = `<script type="application/ld+json" id="route-schema-jsonld">\n${JSON.stringify(meta.schema, null, 2)}\n  </script>`;

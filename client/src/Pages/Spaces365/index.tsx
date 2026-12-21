@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useSelector } from 'react-redux';
 import { FileText, Sparkles, Sun } from 'lucide-react';
 import Container from '../../Components/UI/Container';
+import ProofBlock from '../../Components/ProofBlock/ProofBlock';
 import { ASSETS_URL } from '../../Common/constants';
 import type { RootState } from '../../Redux/Store';
 import { useDocumentMetadata } from '../../utils/useDocumentMetadata';
@@ -166,8 +167,8 @@ const introSlides: IntroSlide[] = [
     ],
     benefits: [
       {
-        title: 'Verified accuracy on every project',
-        description: 'Bids backed by hard data, not estimates.',
+        title: 'Photometry you can check',
+        description: 'Calculated from your IES data with Radiance; you can check the same scene in AGi32.',
       },
       {
         title: 'Faster sign-off',
@@ -197,7 +198,7 @@ const introSlides: IntroSlide[] = [
       },
       {
         title: 'Faster client sign-off',
-        description: 'Instant visual clarity means faster deployment, zero physical shoot cost.',
+        description: 'Instant visual clarity means faster deployment and fewer physical shoots.',
       },
     ],
     media: [{ src: ASSETS_URL.SPACES365_APPROVALS_IMG, type: 'image' }],
@@ -308,39 +309,31 @@ type ImpactCategory = {
   image: string;
 };
 
-/** "Business case in 60 seconds" cards. meter = share of the bar filled (0-100). */
+/** "Business case in 60 seconds" cards. No result numbers until a pilot measures them. */
 const businessCaseCards = [
   {
     value: 'Pre-RFP',
     unit: '',
     title: 'Win more projects',
     description: 'Buyers see your light in their own space before they decide.',
-    meter: 100,
-    meterLabel: 'Shown before the RFP closes',
   },
   {
-    value: '2',
-    unit: 'days, not 28',
+    value: 'Days',
+    unit: 'not weeks',
     title: 'Close faster',
     description: 'One shared 3D view replaces email loops and sample shipping.',
-    meter: 7,
-    meterLabel: '2 days compared with 28',
   },
   {
-    value: '~0',
-    unit: 'cost per unit',
+    value: 'Fewer',
+    unit: 'samples to ship',
     title: 'Spend less',
     description: 'No physical samples, trial poles or mock-ups to make and ship.',
-    meter: 3,
-    meterLabel: 'Near-zero cost per unit',
   },
   {
     value: 'Pre-install',
     unit: '',
     title: 'Reduce risk',
     description: 'Glare, light spill and compliance are checked before installation.',
-    meter: 100,
-    meterLabel: 'Checked before installation',
   },
 ];
 
@@ -389,12 +382,12 @@ const comparisonRows: ComparisonRow[] = [
   {
     metric: 'Mockup Approval',
     physical: '3 - 4 Weeks delay',
-    digital: '2 - 3 Days instant',
+    digital: 'Days, not weeks',
   },
   {
     metric: 'Unit Production Cost',
     physical: 'Recurring raw material costs',
-    digital: 'Near-zero marginal cost',
+    digital: 'No physical unit to build or ship',
   },
   {
     metric: 'Design Iterations',
@@ -404,7 +397,7 @@ const comparisonRows: ComparisonRow[] = [
   {
     metric: 'RFP Responsiveness',
     physical: 'Highly limited by logistics',
-    digital: 'Same-day response',
+    digital: 'Answer from the twin, no shipping',
   },
   {
     metric: 'Street test installation',
@@ -455,7 +448,7 @@ const architectureWebItems: ArchitectureItem[] = [
   },
   {
     id: 'spaces365-collaboration3d',
-    title: 'Collaboration3D',
+    title: 'Collaborate3D',
     pdf: 'https://d3t7cnf9sa42u5.cloudfront.net/websiteAssets/resource_page/innovations/collaboration3d.pdf',
     pdfMobile:
       'https://d3t7cnf9sa42u5.cloudfront.net/websiteAssets/resource_page/innovations/collaboration3d_mobile.pdf',
@@ -504,7 +497,7 @@ const Sidebar = ({ active, onNavigate, open, onClose, isCollapsed, onToggleColla
       >
         ‹
       </button>
-      <h2 className="spaces365-sidebar__title">Space365</h2>
+      <h2 className="spaces365-sidebar__title">Spaces365</h2>
       <ul className="spaces365-sidebar__list">
         {sidebarLinks.map((link) => (
           <li
@@ -595,7 +588,7 @@ const Spaces365 = () => {
             });
             setSidebarOpen((open) => !open);
           }}
-          aria-label="Open Space365 menu"
+          aria-label="Open Spaces365 menu"
           aria-expanded={sidebarOpen}
         >
           <img
@@ -925,13 +918,6 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                       </p>
                       <h3 className="s365-bc__card-title">{card.title}</h3>
                       <p className="s365-bc__card-desc">{card.description}</p>
-                      <div
-                        className="s365-bc__meter"
-                        role="img"
-                        aria-label={card.meterLabel}
-                      >
-                        <span className="s365-bc__meter-fill" style={{ width: `${card.meter}%` }} />
-                      </div>
                     </article>
                   ))}
                 </div>
@@ -1108,7 +1094,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
             >
               <header className="spaces365-efficiency__header">
                 <span className="spaces365-efficiency__eyebrow">
-                  UNMATCHED OPERATIONAL EFFICIENCY
+                  OPERATIONAL EFFICIENCY
                 </span>
                 <h2 className="spaces365-efficiency__title">
                   What Spaces365 changes for your bottom line
@@ -1120,7 +1106,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
               </header>
 
               <motion.div
-                className="spaces365-efficiency__grid"
+                className="spaces365-efficiency__grid spaces365-efficiency__grid--single"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
@@ -1147,54 +1133,9 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                   </div>
                 </div>
 
-                {/* Specification Cycle Time Card */}
-                <div className="spaces365-efficiency__cycle-card">
-                  <div className="spaces365-efficiency__cycle-head">
-                    <span className="spaces365-efficiency__cycle-badge">
-                      SPECIFICATION CYCLE TIME
-                    </span>
-                    <h3 className="spaces365-efficiency__cycle-title">Sample-to-approval delay</h3>
-                  </div>
-
-                  <div className="spaces365-efficiency__cycle-bars">
-                    <div className="spaces365-efficiency__bar-group">
-                      <div className="spaces365-efficiency__bar-labels">
-                        <span className="spaces365-efficiency__bar-name">Legacy Physical Box</span>
-                        <span className="spaces365-efficiency__bar-val spaces365-efficiency__bar-val--legacy">
-                          28 Days
-                        </span>
-                      </div>
-                      <div className="spaces365-efficiency__bar-track">
-                        <div
-                          className="spaces365-efficiency__bar-fill spaces365-efficiency__bar-fill--legacy"
-                          style={{ width: '92%' }}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="spaces365-efficiency__bar-group">
-                      <div className="spaces365-efficiency__bar-labels">
-                        <span className="spaces365-efficiency__bar-name">
-                          Spaces365 Digital Twin
-                        </span>
-                        <span className="spaces365-efficiency__bar-val spaces365-efficiency__bar-val--digital">
-                          2 Days
-                        </span>
-                      </div>
-                      <div className="spaces365-efficiency__bar-track">
-                        <div
-                          className="spaces365-efficiency__bar-fill spaces365-efficiency__bar-fill--digital"
-                          style={{ width: '8%' }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="spaces365-efficiency__footnote">
-                    * Based on comparative client data from top tier architectural luminaire specifications.
-                  </p>
-                </div>
               </motion.div>
+
+              <ProofBlock className="spaces365-proof-block" />
             </section>
 
             {/* Architecture */}

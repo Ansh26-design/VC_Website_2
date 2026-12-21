@@ -10,6 +10,29 @@ const DESKTOP_SPLAT_URL =
 const MOBILE_SPLAT_URL =
   `/splat-viewer/?content=${encodeURIComponent(ASSETS_URL.HERO_SPLAT_MOBILE_CONTENT)}&settings=${encodeURIComponent(ASSETS_URL.HERO_SPLAT_SETTINGS)}&collision=${encodeURIComponent(ASSETS_URL.HERO_SPLAT_MOBILE_COLLISION)}`;
 
+/**
+ * Landing-page hero: two finished, lit renders play as a slow zoom + crossfade
+ * while the splat streams in (instead of a loading screen). Once the splat is
+ * ready it fades in on top and the slides fade away.
+ */
+const HERO_SLIDES = ['/images/home/hero-designed-room.webp', '/images/home/hero-designed-room-2.webp'];
+
+const HeroSlides = ({ hidden }: { hidden: boolean }) => (
+  <div className={`splat-hero-slides${hidden ? ' is-hidden' : ''}`} aria-hidden>
+    {HERO_SLIDES.map((src, i) => (
+      <img
+        key={src}
+        className={`splat-hero-slides__img splat-hero-slides__img--${i === 0 ? 'base' : 'top'}`}
+        src={src}
+        alt=""
+        draggable={false}
+        fetchPriority={i === 0 ? 'high' : 'low'}
+        decoding="async"
+      />
+    ))}
+  </div>
+);
+
 const OVERLAY_MS = 3600;
 const PHASE_MS = 900;
 const REVEAL_MS = 2800;
@@ -46,7 +69,8 @@ export const GaussianSplatViewer: React.FC<GaussianSplatViewerProps> = ({
 }) => {
   const isCompactQuery = useMediaQuery('(max-width: 900px)');
   const isCompact = typeof window !== 'undefined' ? (window.innerWidth <= 900 || isCompactQuery) : isCompactQuery;
-  const isSplit = variant === 'hero' && !isCompact;
+  const isHero = variant === 'hero';
+  const isSplit = isHero && !isCompact;
   const containerRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [inView, setInView] = useState(false);
@@ -235,14 +259,7 @@ export const GaussianSplatViewer: React.FC<GaussianSplatViewerProps> = ({
             <ArrowRight size={18} strokeWidth={2.6} />
           </div>
           <div className="splat-compare__pane splat-compare__pane--splat">
-            <img
-              className="gaussian-splat-viewer__placeholder"
-              src={placeholderUrl}
-              alt=""
-              aria-hidden
-              draggable={false}
-              decoding="async"
-            />
+            <HeroSlides hidden={revealActive} />
             {showIframe && (
               <iframe
                 key={splatUrl}
@@ -254,12 +271,6 @@ export const GaussianSplatViewer: React.FC<GaussianSplatViewerProps> = ({
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
               />
-            )}
-            {(!showIframe || !splatReady) && (
-              <div className="splat-loader" aria-live="polite" aria-busy="true">
-                <Loader2 className="splat-loader__spinner" size={28} strokeWidth={2} aria-hidden />
-                <p className="splat-loader__text">Designing your space with Spaces365</p>
-              </div>
             )}
             {splatReady && (
               <span className="splat-transition__scene-label splat-transition__scene-label--splat">
@@ -297,17 +308,23 @@ export const GaussianSplatViewer: React.FC<GaussianSplatViewerProps> = ({
   return (
     <div className="gaussian-splat-viewer" ref={containerRef}>
       <div className="gaussian-splat-viewer__empty">
-        <img
-          className="gaussian-splat-viewer__placeholder"
-          src={placeholderUrl}
-          alt=""
-          aria-hidden
-          draggable={false}
-          fetchPriority="high"
-          decoding="async"
-        />
-        <span className="splat-transition__scene-label splat-transition__scene-label--empty">Empty Room</span>
-        {(!showIframe || !splatReady) && (
+        {isHero ? (
+          <HeroSlides hidden={revealSettled} />
+        ) : (
+          <img
+            className="gaussian-splat-viewer__placeholder"
+            src={placeholderUrl}
+            alt=""
+            aria-hidden
+            draggable={false}
+            fetchPriority="high"
+            decoding="async"
+          />
+        )}
+        {!isHero && (
+          <span className="splat-transition__scene-label splat-transition__scene-label--empty">Empty Room</span>
+        )}
+        {!isHero && (!showIframe || !splatReady) && (
           <div className="splat-loader" aria-live="polite" aria-busy="true">
             <Loader2 className="splat-loader__spinner" size={28} strokeWidth={2} aria-hidden />
             <p className="splat-loader__text">Designing your space with Spaces365</p>

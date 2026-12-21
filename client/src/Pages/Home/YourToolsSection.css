@@ -1,0 +1,480 @@
+/* ==========================================================================
+   Home — "Your tools" (v2, visual-first)
+   Left: the tools specifiers already own (static, greyscale).
+   Right: one real Spaces365 render with the four things it adds.
+   ========================================================================== */
+.your-tools {
+  background: var(--c-mist);
+  padding: 128px 0;
+  margin: 0 0 clamp(72px, 8vw, 100px);
+}
+
+.your-tools__header {
+  max-width: 1200px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.your-tools__eyebrow {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-graphite);
+}
+
+.your-tools__title {
+  margin: 0;
+  font-size: var(--fs-display);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  color: var(--c-navy);
+}
+
+.your-tools__title-line {
+  display: block;
+}
+
+/* Line 2: the one Filament Red accent in this section */
+.your-tools__title-line--accent {
+  color: var(--c-red);
+}
+
+/* ---- grid: cols 1–4 | col 5 | cols 6–12 ---- */
+.your-tools__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(56px, 1fr) minmax(0, 7fr);
+  grid-template-areas: 'today plus adds';
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.your-tools__today { grid-area: today; }
+.your-tools__plus { grid-area: plus; }
+.your-tools__adds { grid-area: adds; }
+
+.your-tools__label {
+  margin: 0 0 20px;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-graphite);
+}
+
+.your-tools__label--adds {
+  color: var(--c-navy);
+}
+
+/* ---- left: fanned pile of "today" tiles ---- */
+.your-tools__stack {
+  position: relative;
+  /* height follows width, so the fanned tiles never spill onto the bullets */
+  aspect-ratio: 1 / 0.95;
+  max-width: 400px;
+  margin-bottom: 28px;
+  filter: grayscale(1);
+  opacity: 0.78;
+}
+
+.your-tools__tile {
+  position: absolute;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--c-border);
+  box-shadow: 0 1px 2px rgba(20, 33, 61, 0.05), 0 10px 24px rgba(20, 33, 61, 0.08);
+  overflow: hidden;
+}
+
+.your-tools__tile svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.your-tools__tile--1 {
+  top: 2%;
+  left: 0;
+  width: 68%;
+  transform: rotate(-4deg);
+  z-index: 1;
+}
+
+.your-tools__tile--2 {
+  top: 10%;
+  left: 40%;
+  width: 40%;
+  transform: rotate(0deg);
+  z-index: 2;
+}
+
+.your-tools__tile--3 {
+  top: 45%;
+  left: 14%;
+  width: 62%;
+  transform: rotate(3deg);
+  z-index: 3;
+}
+
+.your-tools__today-list,
+.your-tools__adds-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.your-tools__today-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.your-tools__today-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--c-graphite);
+}
+
+.your-tools__today-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  margin-top: 4px;
+  color: var(--c-graphite);
+}
+
+/* ---- "+" connector with a faint dashed line through it ---- */
+.your-tools__plus {
+  position: relative;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+}
+
+.your-tools__plus::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed var(--c-border);
+}
+
+.your-tools__plus-circle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid var(--c-border);
+  box-shadow: var(--global-shadow-card);
+  color: var(--c-navy);
+}
+
+/* ---- right: hero card ---- */
+.your-tools__card {
+  border-radius: 24px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid var(--c-border);
+  box-shadow: 0 40px 80px -20px rgba(20, 33, 61, 0.25);
+}
+
+.your-tools__browser {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--c-border);
+  background: #FFFFFF;
+}
+
+.your-tools__dots {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.your-tools__dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c-border);
+}
+
+.your-tools__url {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--c-mist);
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+  color: var(--c-graphite);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.your-tools__export {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--c-border);
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--c-navy);
+  white-space: nowrap;
+}
+
+.your-tools__scene {
+  position: relative;
+  aspect-ratio: 1113 / 663;
+  background: #2A2F3A;
+}
+
+.your-tools__render {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Asset B — lights off: same frame, darker and cooler, fades out on enter */
+.your-tools__lights-off {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 20, 34, 0.62);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* ---- glass chips ---- */
+.your-tools__chips {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.your-tools__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 24px rgba(20, 33, 61, 0.18);
+  font-size: var(--fs-caption);
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--c-navy);
+  white-space: nowrap;
+}
+
+.your-tools__chip-short {
+  display: none;
+}
+
+/* D1 — chip + leader line + dot on the left island pendant */
+.your-tools__pin {
+  position: absolute;
+  /* dot sits on the arc floor lamp head (≈71% x, 42% y of the cropped frame) */
+  top: 42%;
+  right: 28.5%;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+}
+
+.your-tools__leader {
+  width: 34px;
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.your-tools__pin-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+}
+
+/* D3 — bottom left */
+.your-tools__chip--walk {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 8px 10px 8px 8px;
+  border-radius: 18px;
+}
+
+.your-tools__play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--c-navy);
+  color: #FFFFFF;
+  padding-left: 2px;
+}
+
+.your-tools__walk-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.your-tools__walk-meta {
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  color: var(--c-graphite);
+}
+
+.your-tools__frames {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 4px;
+}
+
+.your-tools__frames i {
+  width: 34px;
+  height: 24px;
+  border-radius: 5px;
+  background-image: url('/images/home/your-tools/living-room-night.webp');
+  background-size: 360% auto;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* ---- the four points as real text, 2 × 2 ---- */
+.your-tools__adds-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  margin-top: 28px;
+}
+
+.your-tools__adds-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--c-navy);
+}
+
+.your-tools__check {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--c-navy);
+  color: #FFFFFF;
+}
+
+/* ---- tablet: tighten the chips ---- */
+@media (max-width: 1100px) {
+  .your-tools__pin .your-tools__chip-long {
+    display: none;
+  }
+
+  .your-tools__pin .your-tools__chip-short {
+    display: inline;
+  }
+
+  .your-tools__url-path {
+    display: none;
+  }
+}
+
+/* ---- mobile: heading → hero → checks → "+" → today stack → bullets ---- */
+@media (max-width: 900px) {
+  .your-tools {
+    padding: 80px 0;
+  }
+
+  .your-tools__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'adds'
+      'plus'
+      'today';
+    row-gap: 28px;
+  }
+
+  .your-tools__plus {
+    height: 48px;
+  }
+
+  .your-tools__plus::before {
+    left: 20%;
+    right: 20%;
+  }
+
+  .your-tools__stack {
+    max-width: 380px;
+  }
+
+  .your-tools__adds-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .your-tools__chip {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  /* chips shrink to icon + short text and keep clear of the pendant */
+  .your-tools__walk-text .your-tools__chip-long,
+  .your-tools__frames {
+    display: none;
+  }
+
+  .your-tools__leader {
+    width: 14px;
+  }
+
+  .your-tools__chip--walk {
+    left: 10px;
+    bottom: 10px;
+  }
+
+  .your-tools__play {
+    width: 24px;
+    height: 24px;
+  }
+
+  .your-tools__export {
+    padding: 4px 10px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .your-tools__lights-off {
+    display: none;
+  }
+}

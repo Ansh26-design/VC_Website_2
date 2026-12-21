@@ -1,3 +1,5 @@
+import { CSUITE_ROLES } from './csuiteRoles';
+
 export interface RouteMeta {
   path: string;
   title: string;
@@ -81,8 +83,8 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
             'Space (CAD Grade & CAD Free: Reconstructed from pictures (AI))',
             'Catalog3D (High-fidelity 3D Luminaire Twins with IES & CCT Support)',
             'Design (Drag & Drop 3D Lighting Layout & Real-time Controls)',
-            'Collaboration3D (Multi-stakeholder Consensus & Real-time Workflows)',
-            'Photometry (AGi32 & Radiance Calculation Parity, Standards Compliance)',
+            'Collaborate3D (Multi-stakeholder Consensus & Real-time Workflows)',
+            'Photometry (Radiance calculations from your IES data, checkable in AGi32)',
             'Approvals (Interactive Photorealistic Walkthroughs & GPU Cloud Renders)',
           ],
         },
@@ -226,7 +228,7 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
     path: '/c-suite',
     title: 'C-Suite ROI Blueprint | Shorten Sales Cycles & Maximize Margins | VisCommerce',
     description:
-      'Executive guide for CEOs, CROs, CFOs, CMOs, and CIOs to shorten sales cycles through shared consensus, eliminate physical mock-up waste, defend pricing power, and scale digital showrooms.',
+      'Executive guide for CEOs, CROs, CFOs, CMOs, and CIOs to shorten sales cycles through shared consensus, reduce physical mock-up waste, defend pricing power, and scale digital showrooms.',
     keywords:
       'lighting C-suite ROI, lighting manufacturer margins, sales cycle compression, mock-up cost reduction, digital twin ROI, lighting spec win rate, VisCommerce',
     schema: {
@@ -234,7 +236,7 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
       '@type': 'Article',
       headline: 'C-Suite ROI Blueprint: Shorten Sales Cycles & Maximize Margins in Lighting',
       description:
-        'Executive guide for CEOs, CROs, CFOs, CMOs, and CIOs to shorten sales cycles through shared consensus and eliminate physical mock-up waste.',
+        'Executive guide for CEOs, CROs, CFOs, CMOs, and CIOs to shorten sales cycles through shared consensus and reduce physical mock-up waste.',
       author: {
         '@type': 'Organization',
         name: 'VisCommerce',
@@ -348,7 +350,7 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
     description:
       'How interactive 3D digital twins help US lighting companies win bids, obtain approvals and prove value before install across street lighting, residential new construction and commercial retrofit.',
     keywords:
-      'Spaces365 white paper, VisCommerce executive brief, street lighting digital twin, residential new construction lighting, commercial retrofit lighting, AGi32 Radiance parity, 3D Gaussian splatting',
+      'Spaces365 white paper, VisCommerce executive brief, street lighting digital twin, residential new construction lighting, commercial retrofit lighting, Radiance lighting calculation, AGi32 check, 3D Gaussian splatting',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'TechArticle',
@@ -401,18 +403,38 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
   },
   '/book-demo': {
     path: '/book-demo',
-    title: 'Book a 45-min briefing | Schedule a Spaces365 Consultation | VisCommerce',
+    title: 'Book a 45-min briefing | Spaces365 | VisCommerce',
     description:
-      'Schedule a 45-min briefing with our lighting solutions engineers. See your luminaire catalog transformed into interactive 3D digital twins and simulate photoreal IES lighting.',
+      'Book a 45-min briefing: see a fixture like yours lit in a real space, and leave with a written pilot scope. Pick a weekday time in your own time zone.',
     keywords:
-      'book a 45-min briefing, Spaces365 briefing, schedule lighting consultation, 3D commerce consultation, luminaire digital twin briefing, VisCommerce consultation',
+      'book a 45-min briefing, Spaces365 briefing, luminaire digital twin briefing, Proof Twin pilot, VisCommerce',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
       name: 'Book a 45-min briefing',
       description:
-        'Schedule a 45-min briefing and pilot session for your product catalog.',
+        'Book a 45-min briefing: a fixture like yours lit in a real space, and a written pilot scope.',
       url: 'https://viscommerce.com/book-demo',
     },
   },
 };
+
+// One route per C-Suite role (/c-suite/cro … /c-suite/cmo): same page, that tab
+// pre-selected, with its own title, description and OG image for link previews.
+for (const role of CSUITE_ROLES) {
+  const path = `/c-suite/${role.id}`;
+  ROUTES_METADATA[path] = {
+    path,
+    title: `For ${role.label}s: ${role.line} | VisCommerce`,
+    description: `${role.line} ${role.bullets[0]}`,
+    keywords: `Spaces365 for ${role.label}s, lighting manufacturer ${role.label}, luminaire digital twin, VisCommerce`,
+    image: role.ogImage,
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: `Spaces365 for ${role.label}s`,
+      description: role.line,
+      url: `https://viscommerce.com${path}`,
+    },
+  };
+}
