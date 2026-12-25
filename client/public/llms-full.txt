@@ -17,7 +17,7 @@ Traditional lighting specification relies on 2D specification cut sheets, flat p
 Spaces365 fundamentally transforms this process:
 1. **Sell the Lit Space, Not the Spec Sheet:** Manufacturers deliver interactive 3D digital twins where clients experience fixtures placed in context with true-to-life photometric distribution, real-time correlated color temperature (CCT) tuning (2700K to 6500K), and dimming.
 2. **Win Bids Before RFP Close:** Lighting representatives present interactive 3D spaces during the initial bid phase, enabling decision-makers to approve fixtures on the spot.
-3. **Get Approvals in Days, Not Weeks:** Approvals and stakeholder sign-offs that previously took weeks of back-and-forth revisions are secured in days through shared interactive 3D sessions, reducing revision rounds.
+3. **Get Faster Approvals:** Approvals and stakeholder sign-offs that previously took weeks of back-and-forth revisions are secured in days through shared interactive 3D sessions, reducing revision rounds.
 4. **Cut Physical Mock-Up Costs:** Digital twins reduce the need to manufacture, crate, and ship physical luminaires for temporary on-site evaluation.
 5. **Protect Margins Against Value Engineering:** Photometry calculated from your IES data with Radiance (and checkable in AGi32) shows why the specified luminaire outperforms cheaper substitutions.
 
@@ -133,4 +133,4 @@ Yes. Spaces365 features AI-driven Photo-to-Space reconstruction. Users can captu
 - **Executive Brief:** https://viscommerce.com/executive-brief
 - **Interactive 3D Demos:** https://viscommerce.com/demos
 - **Leadership Team:** https://viscommerce.com/team
-- **Book a 45-min briefing:** https://viscommerce.com/book-demo
+- **Book a 30-min briefing:** https://viscommerce.com/book-demo

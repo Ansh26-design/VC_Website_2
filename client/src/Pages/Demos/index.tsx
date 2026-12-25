@@ -63,7 +63,7 @@ const Demos = () => {
     <div className={`demos-page ${dark ? 'demos-page--dark' : 'demos-page--light'}`}>
       {/* Centered top heading */}
       <div className="demos-header">
-        <h1>Win more specs. Get approvals in days, not weeks.</h1>
+        <h1>Win more specs. Get faster approvals.</h1>
       </div>
 
       {/* Hero background image container */}

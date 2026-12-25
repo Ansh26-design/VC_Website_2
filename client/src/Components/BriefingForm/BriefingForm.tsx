@@ -46,7 +46,7 @@ const ENDPOINT = '/api/book-demo';
 const DAYS_SHOWN = 10;
 
 /**
- * The single "Book a 45-min briefing" form, shared by /book-demo and /pricing.
+ * The single "Book a 30-min briefing" form, shared by /book-demo and /pricing.
  * Weekdays only, times in the visitor's time zone, slot sent as UTC + tz name.
  */
 const BriefingForm = ({ source, idPrefix = source }: BriefingFormProps) => {
@@ -124,12 +124,18 @@ const BriefingForm = ({ source, idPrefix = source }: BriefingFormProps) => {
         throw new Error(`Unexpected status ${res.status}`);
       }
     } catch (error) {
-      toast.error('We could not send your request. Please try again in a moment.');
+      // The server also refuses BLOCKED_DATES (e.g. a stale tab left open over a holiday).
+      const blocked = axios.isAxiosError(error) && error.response?.data?.code === 'BLOCKED_DATE';
+      toast.error(
+        blocked
+          ? 'That day is not available. Please pick another weekday.'
+          : 'We could not send your request. Please try again in a moment.'
+      );
       logAnalyticsEvent('form_error', {
         form_id: formId,
         form_name: BRIEFING_ACTION,
         error_message: error instanceof Error ? error.message : String(error),
-        error_type: 'network_error',
+        error_type: blocked ? 'blocked_date' : 'network_error',
       });
     } finally {
       setIsLoading(false);

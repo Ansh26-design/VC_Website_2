@@ -11,7 +11,7 @@ const stakeholderAnswers = [
     role: 'CFO',
     question: 'What will it cost, when, and are there surprises?',
     answer:
-      'Investment is a one-time catalog build, an annual platform fee and optional render packs. Project cost and subscription are shown separately, the pilot fee is credited in full to roll-out, and founding customers receive a written price lock.',
+      'The Founding Pilot is $9,500: 25 SKUs, 1 project, 30 days. After that, investment is a one-time catalog build, an annual platform fee and optional render packs. Project cost and subscription are shown separately, the pilot fee is credited in full to roll-out when you sign within 90 days of the readout, and founding customers receive a written price lock.',
   },
   {
     role: 'CRO and VP Sales',

@@ -10,7 +10,10 @@ import type { RootState } from '../../Redux/Store';
 import { useDocumentMetadata } from '../../utils/useDocumentMetadata';
 import { ROUTES_METADATA } from '../../Common/routesMetadata';
 import GaussianSplatViewer from '../../Components/GaussianSplatViewer/GaussianSplatViewer';
-import YourToolsSection from './YourToolsSection';
+import Spaces365Problem from './Spaces365Problem';
+import Spaces365Solution from './Spaces365Solution';
+import Spaces365Why from './Spaces365Why';
+import Spaces365Plan from './Spaces365Plan';
 import { HiTrophy, HiBolt, HiBanknotes, HiShieldCheck } from 'react-icons/hi2';
 import './Home.css';
 
@@ -136,7 +139,7 @@ const whySlides: WhySlide[] = [
 
 const heroBullets = [
   { prefix: '', text: 'Win more specs' },
-  { prefix: '', text: 'Approvals in days, not weeks' },
+  { prefix: '', text: 'Faster approvals' },
   { prefix: '', text: 'Cut sample & mockup costs' },
 ];
 
@@ -289,11 +292,11 @@ const Hero = ({
               type="button"
               className="home-btn home-btn--primary"
               onClick={() => {
-                trackHomepageButtonClick('Book a 45-min briefing', 'hero', { destination: '/book-demo' });
+                trackHomepageButtonClick('Book a 30-min briefing', 'hero', { destination: '/book-demo' });
                 navigate('/book-demo');
               }}
             >
-              Book a 45-min briefing
+              Book a 30-min briefing
             </button>
             <button
               type="button"
@@ -348,32 +351,32 @@ type OutcomeSegmentTab = {
 
 const OUTCOMES_TABS: OutcomeSegmentTab[] = [
   {
-    id: 'street-outdoor',
-    tabLabel: 'Street & Outdoor',
-    badgePill: 'B2G',
-    badgeText: 'Win public-sector approvals',
-    heading: ['Every street. Every outdoor space.', 'Lit. Approved.'],
+    id: 'residential',
+    tabLabel: 'Residential',
+    badgePill: 'B2C',
+    badgeText: 'Sell to consumers',
+    heading: ['Sell the room, not the fixture.'],
     description:
       '',
-    thumbnail: ASSETS_URL.OUTCOMES_THUMB_1,
-    videoUrl: STREET_LIGHTING_VIDEO_URL,
-    explainerVideoUrl: STREET_LIGHTING_EXPLAINER_VIDEO_URL,
-    explainerVideoTitle: 'Street Lighting Explainer Video',
+    thumbnail: ASSETS_URL.OUTCOMES_THUMB_3,
+    videoUrl: RESIDENTIAL_OVERVIEW_VIDEO_URL,
+    explainerVideoUrl: HERO_EXPLAINER_VIDEO_URL,
+    explainerVideoTitle: 'Residential New Construction Explainer Video',
     items: [
       {
-        title: 'Specs a council can defend',
+        title: 'Higher conversion',
         description:
-          'Show your luminaires in real streetscapes and outdoor settings before the RFP closes.',
+          'Interactive 3D lets shoppers explore products in real-world context.',
       },
       {
-        title: 'Fewer objections',
+        title: 'Fewer returns',
         description:
-          'Visualize glare, light spill and color temperature before installation.',
+          'Accurate size, finish and lighting set the right expectations before purchase.',
       },
       {
-        title: 'Faster sign-off',
+        title: 'One asset, every channel',
         description:
-          'One shared view streamlines reviews across city, utility and DOT teams.',
+          'One 3D twin powers your website, retail, apps and AR.',
       },
     ],
   },
@@ -407,32 +410,32 @@ const OUTCOMES_TABS: OutcomeSegmentTab[] = [
     ],
   },
   {
-    id: 'residential',
-    tabLabel: 'Residential',
-    badgePill: 'B2C',
-    badgeText: 'Sell to consumers',
-    heading: ['Sell the room, not the fixture.'],
+    id: 'street-outdoor',
+    tabLabel: 'Street & Outdoor',
+    badgePill: 'B2G',
+    badgeText: 'Win public-sector approvals',
+    heading: ['Every street. Every outdoor space.', 'Lit. Approved.'],
     description:
       '',
-    thumbnail: ASSETS_URL.OUTCOMES_THUMB_3,
-    videoUrl: RESIDENTIAL_OVERVIEW_VIDEO_URL,
-    explainerVideoUrl: HERO_EXPLAINER_VIDEO_URL,
-    explainerVideoTitle: 'Residential New Construction Explainer Video',
+    thumbnail: ASSETS_URL.OUTCOMES_THUMB_1,
+    videoUrl: STREET_LIGHTING_VIDEO_URL,
+    explainerVideoUrl: STREET_LIGHTING_EXPLAINER_VIDEO_URL,
+    explainerVideoTitle: 'Street Lighting Explainer Video',
     items: [
       {
-        title: 'Higher conversion',
+        title: 'Specs a council can defend',
         description:
-          'Interactive 3D lets shoppers explore products in real-world context.',
+          'Show your luminaires in real streetscapes and outdoor settings before the RFP closes.',
       },
       {
-        title: 'Fewer returns',
+        title: 'Catch concerns earlier',
         description:
-          'Accurate size, finish and lighting set the right expectations before purchase.',
+          'Visualize glare, light spill and color temperature before installation.',
       },
       {
-        title: 'One asset, every channel',
+        title: 'Faster sign-off',
         description:
-          'One 3D twin powers your website, retail, apps and AR.',
+          'One shared view streamlines reviews across city, utility and DOT teams.',
       },
     ],
   },
@@ -511,7 +514,7 @@ export const OutcomesSection = ({
   onPlayVideo?: (url: string, title?: string) => void;
 }) => {
   const navigate = useNavigate();
-  const [activeId, setActiveId] = useState<OutcomeSegmentId>('street-outdoor');
+  const [activeId, setActiveId] = useState<OutcomeSegmentId>('residential');
   const [isPlaying, setIsPlaying] = useState(false);
 
   const activeTab = OUTCOMES_TABS.find((t) => t.id === activeId) || OUTCOMES_TABS[0];
@@ -531,7 +534,7 @@ export const OutcomesSection = ({
             One platform. Every lighting market segment.
           </h2>
           <p className="home-outcomes__subtitle">
-            Show buyers your luminaires in their own space, and close specifications faster.
+            Show buyers your luminaires in their own space, and help them decide sooner.
           </p>
         </div>
 
@@ -679,14 +682,14 @@ export const OutcomesSection = ({
                     className="home-outcomes__cta-btn"
                     onClick={() => {
                       trackHomepageButtonClick(
-                        `Book a 45-min briefing - Outcomes (${activeTab.id})`,
+                        `Book a 30-min briefing - Outcomes (${activeTab.id})`,
                         'outcomes',
                         { destination: '/book-demo' }
                       );
                       navigate('/book-demo');
                     }}
                   >
-                    Book a 45-min briefing
+                    Book a 30-min briefing
                   </button>
                 )}
               </div>
@@ -741,7 +744,7 @@ export const BusinessCaseSection = () => {
       <section className="home-business-case">
         <div className="home-business-case__panel">
           <div className="home-business-case__content">
-            <h2 className="home-business-case__title">The business case in 60 seconds</h2>
+            <h2 className="home-business-case__title">The business case</h2>
             <p className="home-business-case__lead">
               Be the manufacturer whose luminaires buyers can see, test and approve first.
             </p>
@@ -767,7 +770,7 @@ export const BusinessCaseSection = () => {
           </div>
           <div className="home-pilot-banner__copy">
             <p className="home-pilot-banner__headline">
-              Start with a 30-day Proof Twin on your own catalog.
+              Start with a 30-day Founding Pilot on your own catalog.
             </p>
             <p className="home-pilot-banner__subtext">
               The pilot fee is fully credited to your roll-out.
@@ -777,13 +780,13 @@ export const BusinessCaseSection = () => {
             type="button"
             className="home-pilot-banner__btn"
             onClick={() => {
-              trackHomepageButtonClick('Book a 45-min briefing - Pilot Banner', 'pilot_banner', {
+              trackHomepageButtonClick('Book a 30-min briefing - Pilot Banner', 'pilot_banner', {
                 destination: '/book-demo',
               });
               navigate('/book-demo');
             }}
           >
-            Book a 45-min briefing
+            Book a 30-min briefing
           </button>
         </div>
       </section>
@@ -854,14 +857,14 @@ export const ExteriorLightingSection = () => {
                   className="home-outcomes__cta-btn"
                   onClick={() => {
                     trackHomepageButtonClick(
-                      'Book a 45-min briefing - Exterior Lighting',
+                      'Book a 30-min briefing - Exterior Lighting',
                       'exterior_lighting',
                       { destination: '/book-demo' }
                     );
                     navigate('/book-demo');
                   }}
                 >
-                  Book a 45-min briefing
+                  Book a 30-min briefing
                 </button>
               </div>
             </div>
@@ -1741,10 +1744,10 @@ export const NewCtaBanner = () => {
             url="/book-demo"
             className="home-new-cta__btn"
             onClick={() => {
-              trackHomepageButtonClick('Book a 45-min briefing - CTA Banner', 'cta_banner', { destination: '/book-demo' });
+              trackHomepageButtonClick('Book a 30-min briefing - CTA Banner', 'cta_banner', { destination: '/book-demo' });
             }}
           >
-            Book a 45-min briefing
+            Book a 30-min briefing
           </Button>
         </div>
       </section>
@@ -1800,7 +1803,7 @@ const TrustAndStandardsSection = () => {
   const tabs = [
     { label: isMobile ? 'Standards' : 'Standards & Compliance', id: 'standards' },
     { label: isMobile ? 'Khronos' : 'Khronos 3D Demos', id: 'khronos' },
-    { label: isMobile ? 'Microsoft' : 'Microsoft Partner', id: 'microsoft' },
+    { label: isMobile ? 'Microsoft' : 'Microsoft for Startups', id: 'microsoft' },
   ];
 
   const handleTabClick = (index: number) => {
@@ -1827,7 +1830,7 @@ const TrustAndStandardsSection = () => {
       <div className="home-trust-sticky-wrapper">
         <Container>
           <div className="home-section__header home-trust-header">
-            <h2 className="home-section__title">Open standards. No <span style={{ whiteSpace: 'nowrap' }}>lock-in</span>. No risk to your roadmap.</h2>
+            <h2 className="home-section__title">Open standards. No <span style={{ whiteSpace: 'nowrap' }}>lock-in</span>. You own your twins.</h2>
           </div>
 
           <div className="home-trust-tabs-container">
@@ -1972,9 +1975,9 @@ const featureSlides: FeatureSlide[] = [
     id: 'experience-luminaires',
     number: '02',
     tabLabel: 'Catalog3D',
-    heading: 'Your catalog, as exact digital twins',
+    heading: 'Your catalog, as digital twins',
     description:
-      'Each product keeps its true shape, size, materials, and light output, so what buyers see is what they get.',
+      'Each twin is built from your product data: shape, size, materials and light output.',
     pills: ['3D digital twin', 'IES profiles', 'CCT support'],
     image: ASSETS_URL.FEATURES_IMG_2,
   },
@@ -2002,7 +2005,7 @@ const featureSlides: FeatureSlide[] = [
     id: 'photometry',
     number: '05',
     tabLabel: 'Photometry',
-    heading: 'Numbers that pass inspection',
+    heading: 'Calculations on industry-standard engines',
     description:
       'Calculations you can trust, built on industry-standard engines, with compliance checked as you design.',
     pills: ['AGi32', 'Radiance', 'Standards compliance'],
@@ -2461,7 +2464,7 @@ export const IndustryUseCases = () => {
                       <h4 className="home-use-case-card__metric-title">Faster turnaround</h4>
                     </div>
                     <span className="home-use-case-card__metric-subtitle">
-                      Approvals in days
+                      Faster approvals
                     </span>
                   </div>
 
@@ -2681,28 +2684,28 @@ const USE_CASE_COMBOS: Record<string, Omit<UseCaseComboContent, 'image'>> = {
     heading: 'Light the building before it is built.',
     description:
       "Specifiers place your luminaires in the architect's model, and the owner signs off the finished lighting before ceilings close.",
-    pills: ['Win the spec', 'Fewer change orders', 'Faster sign-off'],
+    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
   },
   'commercial_new_cad_outdoor': {
     status: 'READY FOR PILOT',
     heading: 'Light the facade before the first fixture ships.',
     description:
       'Preview night-time lighting for towers and plazas, and check illuminance and glare before a pole is ordered.',
-    pills: ['Win the spec', 'Fewer change orders', 'Faster sign-off'],
+    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
   },
   'commercial_new_no-cad_indoor': {
     status: 'READY FOR PILOT',
     heading: 'Light the building before it is built.',
     description:
       "Specifiers place your luminaires in the architect's model, and the owner signs off the finished lighting before ceilings close.",
-    pills: ['Win the spec', 'Fewer change orders', 'Faster sign-off'],
+    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
   },
   'commercial_new_no-cad_outdoor': {
     status: 'READY FOR PILOT',
     heading: 'Light the facade before the first fixture ships.',
     description:
       'Preview night-time lighting for towers and plazas, and check illuminance and glare before a pole is ordered.',
-    pills: ['Win the spec', 'Fewer change orders', 'Faster sign-off'],
+    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
   },
   'commercial_retrofit_cad_indoor': {
     status: 'READY FOR PILOT',
@@ -2737,28 +2740,28 @@ const USE_CASE_COMBOS: Record<string, Omit<UseCaseComboContent, 'image'>> = {
     heading: 'Let buyers choose their lighting before the walls close.',
     description:
       "Buyer, designer, analyst and builder agree on one plan from the builder's model.",
-    pills: ['Win the spec', 'Fewer change orders', 'Faster sign-off'],
+    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
   },
   'residential_new_cad_outdoor': {
     status: 'READY FOR PILOT',
     heading: 'Design the garden after dark, before it is planted.',
     description:
       'Paths, facades and trees previewed at night, with glare checked for neighbors.',
-    pills: ['Win the spec', 'Fewer change orders', 'Faster sign-off'],
+    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
   },
   'residential_new_no-cad_indoor': {
     status: 'DEMO-READY',
     heading: 'Let buyers choose their lighting before the walls close.',
     description:
       "Buyer, designer, analyst and builder agree on one plan from the builder's model.",
-    pills: ['Win the spec', 'Fewer change orders', 'Faster sign-off'],
+    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
   },
   'residential_new_no-cad_outdoor': {
     status: 'READY FOR PILOT',
     heading: 'Design the garden after dark, before it is planted.',
     description:
       'Paths, facades and trees previewed at night, with glare checked for neighbors.',
-    pills: ['Win the spec', 'Fewer change orders', 'Faster sign-off'],
+    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
   },
   'residential_retrofit_cad_indoor': {
     status: 'DEMO-READY',
@@ -2793,28 +2796,28 @@ const USE_CASE_COMBOS: Record<string, Omit<UseCaseComboContent, 'image'>> = {
     heading: 'Light the new street before the council votes.',
     description:
       'Load the road or site CAD or IFC, place poles and luminaires, and show city, utility and DOT the lit result before the RFP closes.',
-    pills: ['Win the spec', 'Fewer objections', 'Faster sign-off'],
+    pills: ['Win the spec', 'Catch concerns earlier', 'Faster sign-off'],
   },
   'street_new_no-cad_outdoor': {
     status: 'READY FOR PILOT',
     heading: 'No CAD? Rebuild the site from photos.',
     description:
       'Start from photos of the street or site. Place your luminaires and check glare, spill and uniformity before the project is drawn.',
-    pills: ['Win the spec', 'Fewer objections', 'Faster sign-off'],
+    pills: ['Win the spec', 'Catch concerns earlier', 'Faster sign-off'],
   },
   'street_retrofit_cad_outdoor': {
     status: 'READY FOR PILOT',
     heading: 'Show the street upgrade before the poles change.',
     description:
       'Load the existing road CAD, swap in your luminaires and compare coverage and uniformity with what is there today, before install.',
-    pills: ['Win the retrofit', 'Fewer objections', 'Faster sign-off'],
+    pills: ['Win the retrofit', 'Catch concerns earlier', 'Faster sign-off'],
   },
   'street_retrofit_no-cad_outdoor': {
     status: 'READY FOR PILOT',
     heading: 'Capture the street as it is. Light it as it could be.',
     description:
       'No drawings? Rebuild the existing street or site from photos and show the council your luminaire lit on it before they approve.',
-    pills: ['Win the retrofit', 'Fewer objections', 'Faster sign-off'],
+    pills: ['Win the retrofit', 'Catch concerns earlier', 'Faster sign-off'],
   },
 };
 
@@ -3078,7 +3081,7 @@ export const HowItWorksCatalogSection = () => {
           <span className="home-how-works__eyebrow">HOW IT WORKS</span>
           <h2 className="home-how-works__title">
             From product catalog to interactive 3D in{' '}
-            <span className="home-how-works__title-highlight">weeks, not months</span>
+            <span className="home-how-works__title-highlight">three steps</span>
           </h2>
         </div>
 
@@ -3348,16 +3351,17 @@ const Home = () => {
           setActiveVideo({ url, title: title || 'Spaces365 video' })
         }
       />
+      <Spaces365Problem />
+      <Spaces365Solution />
+      <Spaces365Why />
+      <Spaces365Plan />
       <OutcomesSection
         onPlayVideo={(url, title) =>
           setActiveVideo({ url, title: title || 'Spaces365 video' })
         }
       />
-      <BusinessCaseSection />
       <ExteriorLightingSection />
       <SpacesFeaturesSection />
-      {/* Final position is set in Change 5 (block 5) */}
-      <YourToolsSection />
       {/* <ProblemSection /> */}
       {/* <IndustryUseCases /> */}
       <UseCasesInteractiveSection />

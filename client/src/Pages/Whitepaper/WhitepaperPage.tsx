@@ -509,14 +509,14 @@ const WhitepaperPage: React.FC = () => {
   const [selectedOutcome, setSelectedOutcome] = useState<string>('win');
 
   // Value Model Calculator States (with range sliders matching original look & feel)
-  const [bids, setBids] = useState<number>(120);
-  const [avgVal, setAvgVal] = useState<number>(250000);
-  const [winRateLift, setWinRateLift] = useState<number>(3);
-  const [mockups, setMockups] = useState<number>(12);
-  const [mockCost, setMockCost] = useState<number>(8000);
-  const [mockShare, setMockShare] = useState<number>(50);
-  const [rounds, setRounds] = useState<number>(2);
-  const [roundCost, setRoundCost] = useState<number>(3500);
+  const [bids, setBids] = useState<number>(0);
+  const [avgVal, setAvgVal] = useState<number>(0);
+  const [winRateLift, setWinRateLift] = useState<number>(0);
+  const [mockups, setMockups] = useState<number>(0);
+  const [mockCost, setMockCost] = useState<number>(0);
+  const [mockShare, setMockShare] = useState<number>(0);
+  const [rounds, setRounds] = useState<number>(0);
+  const [roundCost, setRoundCost] = useState<number>(0);
 
   const calcResults = useMemo(() => {
     const rev = bids * avgVal * (winRateLift / 100);
@@ -1474,7 +1474,7 @@ const WhitepaperPage: React.FC = () => {
                     <td>Residential new construction</td>
                     <td>Builder design-center visualization partnership</td>
                     <td>Buyer selections locked faster</td>
-                    <td>Premium package attachment, fewer change orders</td>
+                    <td>Premium package attachment, catch changes earlier</td>
                   </tr>
                   <tr>
                     <td>Commercial retrofit</td>
@@ -1575,7 +1575,7 @@ const WhitepaperPage: React.FC = () => {
                   <input
                     id="wp-bids"
                     type="range"
-                    min={10}
+                    min={0}
                     max={1000}
                     step={10}
                     value={bids}
@@ -1591,7 +1591,7 @@ const WhitepaperPage: React.FC = () => {
                   <input
                     id="wp-avg"
                     type="range"
-                    min={10000}
+                    min={0}
                     max={1000000}
                     step={10000}
                     value={avgVal}
@@ -1642,7 +1642,7 @@ const WhitepaperPage: React.FC = () => {
                   <input
                     id="wp-mock-cost"
                     type="range"
-                    min={1000}
+                    min={0}
                     max={50000}
                     step={500}
                     value={mockCost}
@@ -1690,7 +1690,7 @@ const WhitepaperPage: React.FC = () => {
                   <input
                     id="wp-round-cost"
                     type="range"
-                    min={500}
+                    min={0}
                     max={15000}
                     step={250}
                     value={roundCost}
@@ -1948,14 +1948,14 @@ const WhitepaperPage: React.FC = () => {
               <div className="wp-cta-text">
                 <h2>See your own products in a lit digital twin</h2>
                 <p>
-                  Book a 45-min briefing. We will walk through street lighting,
+                  Book a 30-min briefing. We will walk through street lighting,
                   residential new construction and commercial retrofit end to end, and discuss a
                   90-day pilot scoped to your portfolio.
                 </p>
               </div>
               <div className="wp-cta-actions">
                 <Link to="/book-demo" className="wp-btn wp-primary wp-cta-btn">
-                  Book a 45-min briefing
+                  Book a 30-min briefing
                 </Link>
               </div>
             </div>

@@ -125,7 +125,7 @@ export const Nav = () => {
                 });
               }}
             >
-              Book a 45-min briefing
+              Book a 30-min briefing
             </Link>
             {/* <ThemeToggle /> */}
           </div>

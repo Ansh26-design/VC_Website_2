@@ -1,6 +1,7 @@
 import express, { Request, Response } from "express";
 import { sendBookADemoMail_Template, sendPricingInquiryMail_Template } from "./mailer";
 import { insertData, insertPricingInquiryData } from "./services";
+import { isBlockedBookingDate } from "./blockedDates";
 const router = express.Router();
 
 router.get("/api", (req: Request, res: Response) => {
@@ -48,6 +49,14 @@ router.post("/api/book-demo", async (req: Request, res: Response) => {
       console.error("Error handling pricing request at book-demo fallback:", err);
       return res.status(200).send({ message: "Request received." });
     }
+  }
+
+  // Holidays (Dec 25, Jan 1) are never bookable, even if a request skips the form.
+  if (isBlockedBookingDate(date)) {
+    return res.status(400).send({
+      code: "BLOCKED_DATE",
+      message: "That day is not available for a briefing. Please pick another weekday.",
+    });
   }
 
   try {

@@ -24,7 +24,7 @@ export const PricingBriefingSection: React.FC = () => (
         {/* Left Column: Heading, Description, 3-Step Vertical Stepper */}
         <div className="pricing-briefing-left">
           <h2 className="pricing-briefing-title">
-            Book a <span style={{ whiteSpace: 'nowrap' }}>45-min</span> briefing
+            Book a <span style={{ whiteSpace: 'nowrap' }}>30-min</span> briefing
           </h2>
 
           <p className="pricing-briefing-desc">

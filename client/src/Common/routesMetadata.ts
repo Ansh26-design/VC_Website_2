@@ -269,7 +269,7 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
     path: '/pricing',
     title: 'Pricing | Priced to Your Catalog. Proven Before You Scale | Spaces365 | VisCommerce',
     description:
-      'Spaces365 turns your lighting catalog into approved, specifiable lit spaces. See how investment is built, five stages from Proof Twin to Global Enterprise, and 100% Founding Pilot credit.',
+      'Spaces365 turns your lighting catalog into approved, specifiable lit spaces. See how investment is built, four stages from Founding Pilot to Global Enterprise, and 100% Founding Pilot credit.',
     keywords:
       'Spaces365 pricing, lighting catalog digitization pricing, Founding Pilot credit, Proof Twin, SKU band pricing, enterprise lighting SaaS, VisCommerce',
     schema: {
@@ -279,7 +279,7 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
           '@type': 'Service',
           name: 'Spaces365 Enterprise Catalog Digitization & Pricing',
           description:
-            'Priced to your catalog across five clear stages from Proof Twin (1–3 hero SKUs) and Founding Pilot (25–100 SKUs, 100% credited to roll-out) to Global Enterprise (1,000+ SKUs).',
+            'Priced to your catalog across four clear stages from Founding Pilot ($9,500, 25 SKUs, 1 project, 30 days, 100% credited to roll-out) to Global Enterprise (1,000+ SKUs).',
           url: 'https://viscommerce.com/pricing',
           provider: {
             '@type': 'Organization',
@@ -304,7 +304,7 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
               name: 'What will it cost, when, and are there surprises?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Investment is a one-time catalog build, an annual platform fee and optional render packs. Project cost and subscription are shown separately, the pilot fee is credited in full to roll-out, and founding customers receive a written price lock.'
+                text: 'The Founding Pilot is $9,500: 25 SKUs, 1 project, 30 days. After that, investment is a one-time catalog build, an annual platform fee and optional render packs. Project cost and subscription are shown separately, the pilot fee is credited in full to roll-out when you sign within 90 days of the readout, and founding customers receive a written price lock.'
               }
             },
             {
@@ -403,17 +403,17 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
   },
   '/book-demo': {
     path: '/book-demo',
-    title: 'Book a 45-min briefing | Spaces365 | VisCommerce',
+    title: 'Book a 30-min briefing | Spaces365 | VisCommerce',
     description:
-      'Book a 45-min briefing: see a fixture like yours lit in a real space, and leave with a written pilot scope. Pick a weekday time in your own time zone.',
+      'Book a 30-min briefing: see a fixture like yours lit in a real space, and leave with a written pilot scope. Pick a weekday time in your own time zone.',
     keywords:
-      'book a 45-min briefing, Spaces365 briefing, luminaire digital twin briefing, Proof Twin pilot, VisCommerce',
+      'book a 30-min briefing, Spaces365 briefing, luminaire digital twin briefing, Founding Pilot, VisCommerce',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
-      name: 'Book a 45-min briefing',
+      name: 'Book a 30-min briefing',
       description:
-        'Book a 45-min briefing: a fixture like yours lit in a real space, and a written pilot scope.',
+        'Book a 30-min briefing: a fixture like yours lit in a real space, and a written pilot scope.',
       url: 'https://viscommerce.com/book-demo',
     },
   },

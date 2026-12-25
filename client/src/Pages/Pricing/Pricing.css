@@ -17,8 +17,8 @@
   --pr-text-secondary: #5B6475;
   --pr-text-muted: #5B6475;
   --pr-text-placeholder: #5B6475;
-  --pr-text-on-stage-active: #14213D;
-  --pr-text-on-stage-active-sub: #14213D;
+  --pr-text-on-stage-active: #FFFFFF;
+  --pr-text-on-stage-active-sub: #C9CFDC;
 
   --pr-accent: #D33828;
   --pr-accent-hover: var(--c-red-hover);
@@ -296,7 +296,7 @@
 }
 
 /* ==========================================================================
-   2. Five Stages Section
+   2. Four Stages Section
    ========================================================================== */
 .pricing-stages-section {
   padding: 3.5rem 0 4.75rem;
@@ -323,7 +323,7 @@
 
 @media (min-width: 960px) {
   .pricing-stages-tabs {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 0.95rem;
   }
 }
@@ -781,7 +781,7 @@
 }
 
 /* ==========================================================================
-   6. Book a 45-min briefing section (form is the shared BriefingForm)
+   6. Book a 30-min briefing section (form is the shared BriefingForm)
    ========================================================================== */
 .pricing-briefing-section {
   padding: 3.5rem 0 6.5rem;

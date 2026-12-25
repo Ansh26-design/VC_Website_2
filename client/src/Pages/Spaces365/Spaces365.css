@@ -91,7 +91,7 @@
   margin-bottom: clamp(72px, 8vw, 100px);
 }
 
-/* Business case in 60 seconds — plain Mist panel */
+/* Business case — plain Mist panel */
 .s365-bc {
   position: relative;
   overflow: hidden;
@@ -1326,7 +1326,7 @@
   grid-template-columns: 1fr;
 }
 
-/* ProofBlock sits under the comparison table */
+/* PilotSegments sits under the comparison table */
 .spaces365-proof-block {
   margin-top: 32px;
 }

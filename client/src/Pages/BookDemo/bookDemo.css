@@ -1,6 +1,6 @@
 /* ==========================================================================
-   /book-demo — "Book a 45-min briefing"
-   Left: what happens in the 45 minutes + host. Right: form + weekday slots.
+   /book-demo — "Book a 30-min briefing"
+   Left: what happens in the 30 minutes + host. Right: form + weekday slots.
    ========================================================================== */
 .book-demo {
   background: var(--c-mist);

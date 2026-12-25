@@ -1,0 +1,364 @@
+/* ==========================================================================
+   PilotSegments — pilot plan per market segment (Spaces365 + Use Cases pages)
+   All rules are scoped to .pilot-seg. Layout responds to the component's own
+   width (container query), so it stacks cleanly next to a sidebar too.
+   ========================================================================== */
+.pilot-seg {
+  container-type: inline-size;
+  container-name: pilot-seg;
+  background: var(--c-mist);
+  border: 1px solid var(--c-border);
+  border-radius: 24px;
+  padding: clamp(24px, 4vw, 56px);
+  color: var(--c-navy);
+  text-align: left;
+}
+
+/* Segment colors: tint (fill), edge (border), accent (decoration only, never text) */
+.pilot-seg [data-seg='residential'] {
+  --ps-tint: #FEF1E7;
+  --ps-edge: #FAE0CC;
+  --ps-accent: #E8955E;
+}
+
+.pilot-seg [data-seg='commercial'] {
+  --ps-tint: #FAF3E8;
+  --ps-edge: #EFE3D0;
+  --ps-accent: #C9A25E;
+}
+
+.pilot-seg [data-seg='street'] {
+  --ps-tint: #E3ECF8;
+  --ps-edge: #C9D8EE;
+  --ps-accent: #6F8FC4;
+}
+
+/* Header */
+.pilot-seg .pilot-seg__header {
+  max-width: 720px;
+  margin: 0 0 28px;
+}
+
+.pilot-seg .pilot-seg__kicker {
+  margin: 0 0 10px;
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-red);
+}
+
+.pilot-seg .pilot-seg__title {
+  margin: 0 0 10px;
+  font-size: var(--fs-headline);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--c-navy);
+}
+
+.pilot-seg .pilot-seg__intro {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--c-graphite);
+}
+
+/* Tabs (three segment cards) */
+.pilot-seg .pilot-seg__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 18px;
+}
+
+.pilot-seg .pilot-seg__tab {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 20px;
+  text-align: left;
+  font: inherit;
+  color: var(--c-navy);
+  background: #FFFFFF;
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  box-shadow: var(--global-shadow-card);
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.pilot-seg .pilot-seg__tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--ps-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.pilot-seg .pilot-seg__tab:hover {
+  border-color: var(--ps-edge);
+  transform: translateY(-2px);
+}
+
+.pilot-seg .pilot-seg__tab:focus-visible {
+  outline: 2px solid var(--c-navy);
+  outline-offset: 3px;
+}
+
+.pilot-seg .pilot-seg__tab.is-active {
+  background: var(--ps-tint);
+  border-color: var(--ps-edge);
+  box-shadow: 0 2px 4px rgba(20, 33, 61, 0.05), 0 12px 28px rgba(20, 33, 61, 0.09);
+}
+
+.pilot-seg .pilot-seg__tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.pilot-seg .pilot-seg__tab-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--ps-tint);
+  border: 1px solid var(--ps-edge);
+  color: var(--c-navy);
+  transition: background-color 0.3s ease;
+}
+
+.pilot-seg .pilot-seg__tab.is-active .pilot-seg__tab-icon {
+  background: #FFFFFF;
+}
+
+.pilot-seg .pilot-seg__tab-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pilot-seg .pilot-seg__tab-title {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--c-navy);
+}
+
+.pilot-seg .pilot-seg__tab-who {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--c-graphite);
+}
+
+/* Panel — takes the selected segment's color */
+.pilot-seg .pilot-seg__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  padding: clamp(22px, 3.2vw, 40px);
+  border: 1px solid var(--ps-edge);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--ps-accent) 18%, transparent) 0%, transparent 45%),
+    linear-gradient(135deg, var(--ps-tint) 0%, #FFFFFF 90%);
+  box-shadow: var(--global-shadow-card);
+  animation: pilot-seg-in 0.45s ease both;
+}
+
+.pilot-seg .pilot-seg__panel[hidden] {
+  display: none;
+}
+
+.pilot-seg .pilot-seg__panel:focus-visible {
+  outline: 2px solid var(--c-navy);
+  outline-offset: 3px;
+}
+
+@keyframes pilot-seg-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pilot-seg .pilot-seg__headline {
+  margin: 0 0 22px;
+  font-size: var(--fs-subhead);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--c-navy);
+}
+
+.pilot-seg .pilot-seg__label {
+  margin: 0 0 12px;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-graphite);
+}
+
+.pilot-seg .pilot-seg__measures,
+.pilot-seg .pilot-seg__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pilot-seg .pilot-seg__measure-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--ps-edge);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--c-navy);
+}
+
+.pilot-seg .pilot-seg__check {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid var(--ps-edge);
+  color: var(--c-navy);
+}
+
+/* Steps — vertical timeline with week ranges */
+.pilot-seg .pilot-seg__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 0 22px 28px;
+}
+
+.pilot-seg .pilot-seg__step:last-child {
+  padding-bottom: 0;
+}
+
+.pilot-seg .pilot-seg__step::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ps-accent);
+  box-shadow: 0 0 0 4px #FFFFFF;
+}
+
+.pilot-seg .pilot-seg__step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 22px;
+  bottom: 2px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--ps-edge);
+}
+
+.pilot-seg .pilot-seg__weeks {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--ps-edge);
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--c-navy);
+  white-space: nowrap;
+}
+
+.pilot-seg .pilot-seg__step-title {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--c-navy);
+}
+
+.pilot-seg .pilot-seg__step-text {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--c-graphite);
+}
+
+/* Footnote */
+.pilot-seg .pilot-seg__footnote {
+  margin: 18px 0 0;
+  max-width: 860px;
+  font-size: var(--fs-caption);
+  line-height: 1.6;
+  color: var(--c-graphite);
+}
+
+.pilot-seg .pilot-seg__nowrap {
+  white-space: nowrap;
+}
+
+/* Narrow container (e.g. next to a sidebar, tablet, phone): stack */
+@container pilot-seg (max-width: 860px) {
+  .pilot-seg .pilot-seg__tabs {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pilot-seg .pilot-seg__tab {
+    padding: 16px;
+    align-items: center;
+  }
+
+  .pilot-seg .pilot-seg__panel {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pilot-seg .pilot-seg__tab,
+  .pilot-seg .pilot-seg__tab::after,
+  .pilot-seg .pilot-seg__tab-icon {
+    transition: none;
+  }
+
+  .pilot-seg .pilot-seg__tab:hover {
+    transform: none;
+  }
+
+  .pilot-seg .pilot-seg__panel {
+    animation: none;
+  }
+}

@@ -40,7 +40,7 @@ Tracks user scroll progress on any page at key depth intervals:
 
 ## 3. Form Funnel Tracking
 
-The **Book a 45-min briefing** consultation form (`/book-demo`) features dedicated, sequential funnel tracking to analyze form engagement.
+The **Book a 30-min briefing** consultation form (`/book-demo`) features dedicated, sequential funnel tracking to analyze form engagement.
 
 - **Form Identifier**: `book_demo_form`
 - **Destination**: `/api/book-demo`
@@ -84,11 +84,11 @@ Here is the full directory of custom button/action clicks tracked across the app
 - **Desktop Navigation** (`nav.tsx`):
   - `nav_logo` (`navigation`): Click on main logo home redirect.
   - `nav_item_[item_name]` (`navigation`): Top header nav items (`nav_item_spaces365`, `nav_item_use_cases`, etc.).
-  - `nav_book_demo` (`cta`): Clicks on the main header "Book a 45-min briefing" button.
+  - `nav_book_demo` (`cta`): Clicks on the main header "Book a 30-min briefing" button.
 - **Mobile Navigation** (`mobilenav.tsx`):
   - `mobile_nav_logo` (`navigation`): Click on mobile header logo.
   - `mobile_nav_[item_name]` (`navigation`): Clicks on links in the mobile menu overlay.
-  - `mobile_nav_book_demo` (`cta`): Clicks on the mobile "Book a 45-min briefing" link button.
+  - `mobile_nav_book_demo` (`cta`): Clicks on the mobile "Book a 30-min briefing" link button.
   - `mobile_hamburger_open` / `mobile_hamburger_close` (`utility`): Clicks on mobile menu overlay trigger.
 
 ### B. Common Layout Elements
@@ -104,7 +104,7 @@ Here is the full directory of custom button/action clicks tracked across the app
 
 ### C. Home Page & Slider
 - **Home Main CTA Clicks** (`Home/index.tsx`):
-  - Clicks on Hero Book a 45-min briefing, Hero Video play, Khronos Video play, and Banner Book a 45-min briefing CTA.
+  - Clicks on Hero Book a 30-min briefing, Hero Video play, Khronos Video play, and Banner Book a 30-min briefing CTA.
 - **Before/After Image Slider** (`BeforeAfterSlider.tsx`):
   - `slider_drag_start` (`engagement_control`): Fires once when a user begins dragging the division line.
 

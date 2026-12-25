@@ -17,7 +17,7 @@ const PricePage: React.FC = () => {
       {/* 1. Hero Section & Investment Structure Card */}
       <PricingHero />
 
-      {/* 2. Five Interactive Roll-Out Stages */}
+      {/* 2. Four Interactive Roll-Out Stages */}
       <PricingStages />
 
       {/* 3. Five Investment Drivers & Summary Cards */}
@@ -29,7 +29,7 @@ const PricePage: React.FC = () => {
       {/* 5. Stakeholder Q&A Grid */}
       <PricingStakeholderFAQ />
 
-      {/* 6. Book a 45-min briefing (shared form) */}
+      {/* 6. Book a 30-min briefing (shared form) */}
       <PricingBriefingSection />
     </main>
   );

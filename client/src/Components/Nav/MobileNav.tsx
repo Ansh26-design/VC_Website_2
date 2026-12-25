@@ -121,7 +121,7 @@ const MobileNav = () => {
             onClick={() => handleNavClick('/book-demo', 'book_demo', 'cta')}
             style={{ textDecoration: 'none', display: 'block' }}
           >
-            Book a 45-min briefing
+            Book a 30-min briefing
           </Link>
         </div>
 

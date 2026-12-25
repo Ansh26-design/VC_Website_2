@@ -5,7 +5,7 @@
 ## Core Value Proposition
 
 - **Win More Specs & Fast Approvals:** Win bids before RFP close by showing clients and owners their exact lit space in interactive 3D, rather than relying on flat 2D cut sheets and static PDFs.
-- **Approvals in Days, Not Weeks:** Compress bid approvals and stakeholder sign-offs from weeks down to days, reducing revision rounds before the RFP closes.
+- **Faster Approvals:** Compress bid approvals and stakeholder sign-offs from weeks down to days, reducing revision rounds before the RFP closes.
 - **Less Mock-Up Waste:** Reduce physical prototype manufacturing, crate shipping, and on-site mock-up costs with digital twins built from your IES data.
 - **Protect Gross Margins:** Prevent value-engineering substitutions by showing photometric performance inside the design model: calculated from your IES data with Radiance, and checkable in AGi32.
 
@@ -19,7 +19,7 @@
 - [Executive Brief](https://viscommerce.com/executive-brief): Executive brief outlining the paradigm shift: "Sell the Lit Room, Not the Spec Sheet" through Revit and AGi32-compliant digital twin workflows.
 - [Interactive 3D Demos](https://viscommerce.com/demos): Hands-on demonstrations across in-browser WebGL/WebGPU (Launch Web Demo), Native desktop apps (Windows and macOS), and Mobile AR (Android APK and iOS AR).
 - [About VisCommerce Team](https://viscommerce.com/team): Information on company leadership (Founder & CEO Ramakrishna Tumuluri, 3D Commerce pioneer), developers, designers, quality assurance, sales, and enterprise technology.
-- [Book a 45-min briefing](https://viscommerce.com/book-demo): See a fixture like yours lit in a real space, and leave with a written pilot scope.
+- [Book a 30-min briefing](https://viscommerce.com/book-demo): See a fixture like yours lit in a real space, and leave with a written pilot scope.
 
 ## Technical Specifications & Standards
 

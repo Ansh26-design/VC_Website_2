@@ -53,7 +53,7 @@ export const PricingHero: React.FC = () => {
               onClick={handleScrollToBriefing}
               className="pricing-cta-btn"
             >
-              Book a 45-min briefing
+              Book a 30-min briefing
             </button>
           </div>
 

@@ -1,0 +1,36 @@
+:root{--fs-headline:clamp(1.4rem,1.1vw + 1rem,1.75rem);--fs-display:clamp(1.75rem,1.6vw + 1.1rem,2.375rem)}
+.s365{margin-bottom:clamp(72px,8vw,112px);color:var(--c-navy)}
+.s365 *{box-sizing:border-box}
+.s365-card:hover{transform:translateY(-4px);box-shadow:var(--global-shadow-hover)}
+.s365-champagne{background:linear-gradient(160deg,#f6ebd9,#fbf6ec)}
+.s365-moon{background:linear-gradient(160deg,#e3ecf8,#f3f7fc)}
+.s365-sage{background:linear-gradient(160deg,#e2f1e8,#f2f9f5)}
+.s365-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.s365-card{display:flex;flex-direction:column;border-radius:28px;padding:36px 32px 28px;border:1px solid #14213d0d;transition:transform .25s,box-shadow .25s}
+.s365-icon{width:56px;height:56px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 20px #14213d14;margin-bottom:40px;color:var(--c-navy)}
+.s365-icon svg{width:26px;height:26px;fill:currentColor}
+.s365-card h3{font-size:1.2rem;font-weight:700;letter-spacing:-.015em;line-height:1.25;margin:0 0 12px;color:var(--c-navy)}
+.s365-card p{font-size:1rem;line-height:1.65;margin:0;color:var(--c-graphite)}
+.s365-track{margin-top:auto;padding-top:28px}
+.s365-track div{border-top:1px solid #14213d1a;padding-top:16px;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c-graphite)}
+.s365-track b{display:block;margin-top:6px;font-size:.93rem;letter-spacing:0;text-transform:none;color:var(--c-navy)}
+.s365-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;border:1px solid var(--c-border);border-radius:24px;overflow:hidden;background:#fff}
+.s365-q div{padding:24px 30px;border-left:1px solid var(--c-border)}
+.s365-q div:first-child{border-left:0}
+.s365-q small{display:block;font-size:.85rem;font-weight:600;color:var(--c-graphite)}
+.s365-q b{display:block;font-size:1.1rem;font-weight:700;margin-top:4px}
+.s365-q .is-us{background:var(--c-navy);color:#fff}
+.s365-q .is-us small{color:#c9cfdc}
+.s365-q .is-us b{color:var(--c-gold)}
+@media(max-width:1000px){
+.s365-three,.s365-q{grid-template-columns:minmax(0,1fr)}
+.s365-q div{border-left:0;border-top:1px solid var(--c-border)}
+.s365-q div:first-child{border-top:0}
+}
+@media(max-width:600px){
+.s365-icon{margin-bottom:24px}
+}
+.s365 .home-outcomes__title em{font-style:normal;color:var(--c-red)}
+@media(prefers-reduced-motion:reduce){
+.s365-card{transition:none}
+}

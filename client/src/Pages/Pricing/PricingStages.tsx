@@ -14,28 +14,18 @@ interface StageItem {
 
 const stages: StageItem[] = [
   {
-    id: 'proof-twin',
-    stageLabel: 'Stage 1',
-    name: 'Proof Twin',
-    skuRange: '1–3 hero SKUs',
-    scope: '1–3 hero SKUs',
-    timeline: '5–7 business days',
-    terms: 'Complimentary for qualified top-25 accounts with an executive sponsor',
-    leadsTo: 'A first lit space of your own fixture, ready to review.',
-  },
-  {
     id: 'founding-pilot',
-    stageLabel: 'Stage 2',
+    stageLabel: 'Stage 1',
     name: 'Founding Pilot',
-    skuRange: '25–100 SKUs',
-    scope: '25–100 SKUs with bounded spaces and render pack',
-    timeline: '3–5 weeks',
-    terms: 'Fixed pilot fee, 100% credited to roll-out when signed within 90 days of readout',
-    leadsTo: 'KPI readout with your executive sponsor and a clear roll-out case.',
+    skuRange: '25 SKUs',
+    scope: '$9,500 · 25 SKUs · 1 project · 30 days',
+    timeline: '30 days',
+    terms: '$9,500 pilot fee, 100% credited to roll-out when signed within 90 days of readout. KPIs and an executive sponsor are agreed before kickoff.',
+    leadsTo: 'Your Proof Twin, and a KPI readout with your executive sponsor and a clear roll-out case.',
   },
   {
     id: 'core-catalog',
-    stageLabel: 'Stage 3',
+    stageLabel: 'Stage 2',
     name: 'Core Catalog',
     skuRange: '100–400 SKUs',
     scope: '100–400 SKUs across primary fixture families',
@@ -45,7 +35,7 @@ const stages: StageItem[] = [
   },
   {
     id: 'full-brand',
-    stageLabel: 'Stage 4',
+    stageLabel: 'Stage 3',
     name: 'Full Brand',
     skuRange: '400–1,000 SKUs',
     scope: '400–1,000 SKUs across your complete brand portfolio',
@@ -55,7 +45,7 @@ const stages: StageItem[] = [
   },
   {
     id: 'global-enterprise',
-    stageLabel: 'Stage 5',
+    stageLabel: 'Stage 4',
     name: 'Global Enterprise',
     skuRange: '1,000+ SKUs',
     scope: '1,000+ SKUs, multi-brand catalogs and bespoke spaces',
@@ -84,7 +74,7 @@ export const PricingStages: React.FC = () => {
       <div className="pricing-container">
         <div className="pricing-section-head">
           <h2 className="pricing-heading">
-            <span className="pricing-accent-text">Five stages,</span> from first
+            <span className="pricing-accent-text">Four stages,</span> from first
             proof to global roll-out
           </h2>
           <p className="pricing-subheading">
@@ -94,7 +84,7 @@ export const PricingStages: React.FC = () => {
           </p>
         </div>
 
-        {/* 5 Stage Selector Cards */}
+        {/* 4 Stage Selector Cards */}
         <div
           className="pricing-stages-tabs"
           role="tablist"

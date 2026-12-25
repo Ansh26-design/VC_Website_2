@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useSelector } from 'react-redux';
 import { FileText, Sparkles, Sun } from 'lucide-react';
 import Container from '../../Components/UI/Container';
-import ProofBlock from '../../Components/ProofBlock/ProofBlock';
+import PilotSegments from '../../Components/PilotSegments/PilotSegments';
 import { ASSETS_URL } from '../../Common/constants';
 import type { RootState } from '../../Redux/Store';
 import { useDocumentMetadata } from '../../utils/useDocumentMetadata';
@@ -309,7 +309,7 @@ type ImpactCategory = {
   image: string;
 };
 
-/** "Business case in 60 seconds" cards. No result numbers until a pilot measures them. */
+/** "Business case" cards. No result numbers until a pilot measures them. */
 const businessCaseCards = [
   {
     value: 'Pre-RFP',
@@ -351,7 +351,7 @@ const impactCategories: ImpactCategory[] = [
     title: 'Commercial',
     description:
       'Continuous linear slot runs, standard office troffers, and functional high-bay arrays, complete with robust Revit profiles.',
-    points: ['Win the spec', 'Fewer change orders', 'Faster sign-off'],
+    points: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
     image: ASSETS_URL.SPACES365_IMPACT_COMMERCIAL,
   },
   {
@@ -381,8 +381,8 @@ type ComparisonRow = {
 const comparisonRows: ComparisonRow[] = [
   {
     metric: 'Mockup Approval',
-    physical: '3 - 4 Weeks delay',
-    digital: 'Days, not weeks',
+    physical: 'Shipping and waiting',
+    digital: 'One shared digital review',
   },
   {
     metric: 'Unit Production Cost',
@@ -657,7 +657,7 @@ const Spaces365 = () => {
             >
               <header className="spaces365-hero">
                 <h1 className="spaces365-hero__title">
-                  Spaces365: Win the spec. Get approval in days, not weeks.
+                  Spaces365: Win the spec. Get faster approvals.
                 </h1>
                 <p className="spaces365-hero__subtitle">
                   Win competitive lighting deals in B2B, B2C and B2G, and carry each one from first spec 
@@ -850,7 +850,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                       Rapid digital asset production
                     </h3>
                     <p className="spaces365-reconstruction__feature-desc">
-                      No more waiting for factory tooling or overseas shipping loops. Submit files and receive high-fidelity, photometrically accurate digital twins within 48 hours to secure specifications.
+                      No more waiting for factory tooling or overseas shipping loops. Submit files and receive high-fidelity, photometrically accurate digital twins built from your product files to secure specifications.
                     </p>
                   </div>
 
@@ -901,7 +901,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
               <div className="s365-bc">
                 <header className="s365-bc__header">
                   <h2 className="s365-bc__title">
-                    The business case in 60 seconds
+                    The business case
                     <span className="s365-bc__badge">New</span>
                   </h2>
                   <p className="s365-bc__subtitle">
@@ -1027,7 +1027,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                   <div className="spaces365-impact__banner-highlights">
                     <div className="spaces365-impact__banner-highlight">
                       <h4 className="spaces365-impact__banner-highlight-title">
-                        Fewer objections
+                        Catch concerns earlier
                       </h4>
                       <p className="spaces365-impact__banner-highlight-desc">
                         Check glare and light spill before install
@@ -1135,7 +1135,7 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
 
               </motion.div>
 
-              <ProofBlock className="spaces365-proof-block" />
+              <PilotSegments className="spaces365-proof-block" />
             </section>
 
             {/* Architecture */}

@@ -12,7 +12,7 @@ import {
 } from '@mui/icons-material';
 import { Zap, ShieldCheck, TrendingUp, PackageCheck } from 'lucide-react';
 import Container from '../../Components/UI/Container';
-import ProofBlock from '../../Components/ProofBlock/ProofBlock';
+import PilotSegments from '../../Components/PilotSegments/PilotSegments';
 import Button from '../../Components/UI/Button/Button';
 import { ASSETS_URL } from '../../Common/constants';
 import type { RootState } from '../../Redux/Store';
@@ -90,8 +90,8 @@ const businessCaseCards = [
   {
     number: '02',
     title: 'Close faster',
-    description: 'Approvals in days, not weeks.',
-    metric: 'Days, not weeks',
+    description: 'Faster approvals.',
+    metric: 'Faster approvals',
     metricLabel: 'PROPOSAL TO SIGN-OFF',
     icon: <Zap size={18} />,
   },
@@ -755,7 +755,7 @@ const SolutionsUseCases = () => {
                   url="/book-demo"
                   className="solutions-use-cases-hero__cta"
                 >
-                  Book a 45-min briefing
+                  Book a 30-min briefing
                 </Button>
               </div>
               <div className="solutions-use-cases-hero__media">
@@ -779,7 +779,7 @@ const SolutionsUseCases = () => {
                   <span aria-hidden="true">◷</span> FOR LIGHTING LEADERS
                 </span>
                 <h2 className="solutions-business-case-title">
-                  The business case in <span>30 seconds</span>
+                  The business case
                 </h2>
                 <p className="solutions-business-case-subtitle">
                   What Spaces365 changes for your revenue, cost and risk.
@@ -860,8 +860,8 @@ const SolutionsUseCases = () => {
               </div>
             </motion.section>
 
-            {/* What the pilot measures (no unproven numbers) */}
-            <ProofBlock className="solutions-proof-block" />
+            {/* Pilot plan by segment (no unproven numbers) */}
+            <PilotSegments className="solutions-proof-block" />
 
             <section id='usecases' className="solutions-use-cases-grid-section">
               <div className="retrofit-workflow__header">
@@ -946,7 +946,7 @@ const SolutionsUseCases = () => {
                     <p className="solutions-street-card__label">What you gain:</p>
                     <div className="solutions-street-card__gains">
                       <div className="solutions-street-card__gain-item">
-                        <h3 className="solutions-street-card__gain-title">Fewer objections</h3>
+                        <h3 className="solutions-street-card__gain-title">Catch concerns earlier</h3>
                         <p className="solutions-street-card__gain-desc">
                           Check glare and light spill before install
                         </p>
@@ -1135,7 +1135,7 @@ const SolutionsUseCases = () => {
                   url="/book-demo"
                   className="solutions-use-cases-cta__btn"
                 >
-                  Book a 45-min briefing
+                  Book a 30-min briefing
                 </Button>
               </div>
             </section>
