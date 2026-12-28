@@ -346,17 +346,17 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
   },
   '/executive-brief': {
     path: '/executive-brief',
-    title: 'Spaces365 lighting white paper | Sell the light, not the spec sheet | VisCommerce',
+    title: 'Executive Brief | Sell the light, not the spec sheet | Spaces365 | VisCommerce',
     description:
-      'How interactive 3D digital twins help US lighting companies win bids, obtain approvals and prove value before install across street lighting, residential new construction and commercial retrofit.',
+      'How lighting companies help home builders show buyers their lighting before it is installed: win more specs, get faster approvals and cut sample & mockup costs. Led by residential new construction, then commercial retrofit and street & outdoor lighting.',
     keywords:
-      'Spaces365 white paper, VisCommerce executive brief, street lighting digital twin, residential new construction lighting, commercial retrofit lighting, Radiance lighting calculation, AGi32 check, 3D Gaussian splatting',
+      'VisCommerce executive brief, residential new construction lighting, home builder lighting, design center lighting upgrades, commercial retrofit lighting, street and outdoor lighting, Spaces365, lighting digital twin, Radiance, AGi32',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'TechArticle',
-      headline: 'Sell the light, not the spec sheet: Spaces365 lighting white paper',
+      headline: 'Sell the light, not the spec sheet',
       description:
-        'How interactive 3D digital twins help US lighting companies win bids, compress approvals and prove value before a single fixture is installed.',
+        'How lighting companies help home builders show buyers their lighting before it is installed: win more specs, get faster approvals and cut sample & mockup costs. Led by residential new construction, then commercial retrofit and street & outdoor lighting.',
       author: {
         '@type': 'Organization',
         name: 'VisCommerce',
