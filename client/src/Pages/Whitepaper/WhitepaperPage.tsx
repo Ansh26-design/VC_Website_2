@@ -657,11 +657,11 @@ const WhitepaperPage: React.FC = () => {
           </h2>
           <p className="xb-intro">Start with one or two model homes and the SKUs you want builders to see.</p>
           <div className="xb-grid xb-grid--3">
-            <Card k="Step 1 · 30 min" title="Briefing" pill="Is there a fit?">
+            <Card k="Step 1 · 30 min" title="Demo session" pill="Is there a fit?">
               <p>A sample lit space and your questions.</p>
             </Card>
             <Card k="Step 2 · 30 days" title="Founding Pilot" pill="Are the agreed KPIs met?">
-              <p>25 SKUs · 1 project. You receive your Proof Twin. Fee agreed before kickoff.</p>
+              <p>25 SKUs · 1 project. You receive your Proof Twin. $9,500.</p>
             </Card>
             <Card k="Step 3" title="Roll-out" pill="Fee credited">
               <p>Pilot fee credited in full when you sign within 90 days of the pilot readout.</p>
@@ -702,12 +702,12 @@ const WhitepaperPage: React.FC = () => {
                 The first supplier to show the finished space <span className="xb-red">sets the terms.</span>
               </h2>
               <p>
-                Book a 30-min briefing. We’ll start with residential new construction and your products, then cover commercial retrofit and street &amp; outdoor lighting.
+                Book a 30-min demo. We’ll start with residential new construction and your products, then cover commercial retrofit and street &amp; outdoor lighting.
               </p>
               {/* "Download the PDF brief" is hidden until a PDF of this brief exists. */}
               <div className="xb-buttons">
                 <Link to="/book-demo" className="xb-btn">
-                  Book a 30-min briefing →
+                  Book a 30-min demo →
                 </Link>
               </div>
               <p className="xb-fine">Built exclusively for the lighting industry · Patented technology, further applications pending</p>

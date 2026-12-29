@@ -129,7 +129,7 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
               name: 'How much does it cost?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Contact us for current plans by SKUs and spaces.'
+                text: 'The Founding Pilot is $9,500 for 25 SKUs, 1 project and 30 days. It is credited in full to roll-out when you sign within 90 days of the read-out. Roll-out is priced by SKUs and spaces. See the Pricing page.'
               }
             },
             {
@@ -403,17 +403,17 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
   },
   '/book-demo': {
     path: '/book-demo',
-    title: 'Book a 30-min briefing | Spaces365 | VisCommerce',
+    title: 'Book a 30-min demo | Spaces365 | VisCommerce',
     description:
-      'Book a 30-min briefing: see a fixture like yours lit in a real space, and leave with a written pilot scope. Pick a weekday time in your own time zone.',
+      'Book a 30-min demo: see a fixture like yours lit in a real space, and leave with a written pilot scope. Pick a weekday time in your own time zone.',
     keywords:
-      'book a 30-min briefing, Spaces365 briefing, luminaire digital twin briefing, Founding Pilot, VisCommerce',
+      'book a 30-min demo, Spaces365 demo, luminaire digital twin demo, Founding Pilot, VisCommerce',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
-      name: 'Book a 30-min briefing',
+      name: 'Book a 30-min demo',
       description:
-        'Book a 30-min briefing: a fixture like yours lit in a real space, and a written pilot scope.',
+        'Book a 30-min demo: a fixture like yours lit in a real space, and a written pilot scope.',
       url: 'https://viscommerce.com/book-demo',
     },
   },

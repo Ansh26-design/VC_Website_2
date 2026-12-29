@@ -50,7 +50,7 @@ const SEGMENTS: Segment[] = [
         text: 'We build the lit model homes from your IES data and product files.',
       },
       {
-        weeks: 'Weeks 4–5',
+        weeks: 'Week 4',
         title: 'Run and read out',
         text: 'Your team uses them with live buyers, and we report against the targets.',
       },
@@ -79,7 +79,7 @@ const SEGMENTS: Segment[] = [
         text: 'We twin the existing spaces and light them with your fixtures.',
       },
       {
-        weeks: 'Weeks 4–5',
+        weeks: 'Week 4',
         title: 'Run and read out',
         text: 'Your reps present them to owners, and we report against the targets.',
       },
@@ -108,7 +108,7 @@ const SEGMENTS: Segment[] = [
         text: 'We build the night scenes from your IES data, poles and spacing.',
       },
       {
-        weeks: 'Weeks 4–5',
+        weeks: 'Week 4',
         title: 'Run and read out',
         text: 'Your team reviews them with the city or site owner, and we report against the targets.',
       },

@@ -19,7 +19,7 @@
 - [Executive Brief](https://viscommerce.com/executive-brief): "Sell the light, not the spec sheet." How lighting companies help home builders show buyers their lighting before it is installed: win more specs, get faster approvals and cut sample & mockup costs. Led by residential new construction, then commercial retrofit and street & outdoor lighting.
 - [Interactive 3D Demos](https://viscommerce.com/demos): Hands-on demonstrations across in-browser WebGL/WebGPU (Launch Web Demo), Native desktop apps (Windows and macOS), and Mobile AR (Android APK and iOS AR).
 - [About VisCommerce Team](https://viscommerce.com/team): Information on company leadership (Founder & CEO Ramakrishna Tumuluri, 3D Commerce pioneer), developers, designers, quality assurance, sales, and enterprise technology.
-- [Book a 30-min briefing](https://viscommerce.com/book-demo): See a fixture like yours lit in a real space, and leave with a written pilot scope.
+- [Book a 30-min demo](https://viscommerce.com/book-demo): See a fixture like yours lit in a real space, and leave with a written pilot scope.
 
 ## Technical Specifications & Standards
 

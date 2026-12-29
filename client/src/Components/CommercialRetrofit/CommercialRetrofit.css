@@ -1,0 +1,22 @@
+/* Commercial retrofit tab in the home hero: same split-compare look and sizing as the residential view. */
+.commercial-retrofit .splat-compare__pane video,
+.commercial-retrofit .splat-compare__pane img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  /* stacked: photo, arrow pointing down, video; both cards keep 604 / 426 */
+  .commercial-retrofit.gaussian-splat-viewer--split { aspect-ratio: auto; border: 0; }
+  .commercial-retrofit .splat-compare {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 14px;
+  }
+  .commercial-retrofit .splat-compare__pane { aspect-ratio: 604 / 426; height: auto; }
+  .commercial-retrofit .splat-compare__arrow { justify-self: center; }
+  .commercial-retrofit .splat-compare__arrow svg { transform: rotate(90deg); }
+}

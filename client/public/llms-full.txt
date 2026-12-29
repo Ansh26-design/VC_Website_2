@@ -133,4 +133,4 @@ Yes. Spaces365 features AI-driven Photo-to-Space reconstruction. Users can captu
 - **Executive Brief:** https://viscommerce.com/executive-brief
 - **Interactive 3D Demos:** https://viscommerce.com/demos
 - **Leadership Team:** https://viscommerce.com/team
-- **Book a 30-min briefing:** https://viscommerce.com/book-demo
+- **Book a 30-min demo:** https://viscommerce.com/book-demo

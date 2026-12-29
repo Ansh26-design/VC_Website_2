@@ -234,7 +234,7 @@ const CSuite = () => {
                           })
                         }
                       >
-                        Book a 30-min briefing
+                        Book a 30-min demo
                       </Link>
                     </div>
                     <div className="csuite-card-image-container">
@@ -396,7 +396,7 @@ const CSuite = () => {
               url={`/book-demo?role=${activeRole.id}`}
               className="csuite-cta__btn"
             >
-              Book a 30-min briefing
+              Book a 30-min demo
             </Button>
           </div>
         </section>

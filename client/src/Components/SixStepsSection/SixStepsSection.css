@@ -1,0 +1,346 @@
+/* ==========================================================================
+   Six steps from an empty room to a signed-off lighting plan.
+   Moved from the home page (was .home-features); used on /spaces365-platform.
+   ========================================================================== */
+.six-steps {
+  container-type: inline-size;
+  container-name: six-steps;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.six-steps__header {
+  text-align: center;
+  margin-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.six-steps__title {
+  text-align: center;
+  font-size: var(--fs-headline);
+  font-weight: 700;
+  color: var(--global-text-main);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.six-steps__card {
+  width: 100%;
+  background: #F4F6FA;
+  border: 1.5px solid #E3E7EF;
+  border-radius: 26px;
+  padding: 40px 56px;
+  box-shadow:
+    0 2px 5px rgba(20, 33, 61, 0.06),
+    0 10px 20px rgba(20, 33, 61, 0.05),
+    0 24px 32px rgba(20, 33, 61, 0.03);
+  box-sizing: border-box;
+}
+
+.home--dark .six-steps__card {
+  background: #14213D;
+  border-color: #14213D;
+  box-shadow:
+    0 2px 5px rgba(20, 33, 61, 0.4),
+    0 10px 20px rgba(20, 33, 61, 0.35),
+    0 24px 32px rgba(20, 33, 61, 0.25);
+}
+
+.six-steps__layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.six-steps__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 18px;
+  padding-left: 24px;
+}
+
+.six-steps__tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  border-left: 2.5px solid transparent;
+  background: transparent;
+  color: #5B6475;
+  font-size: 0.88rem;
+  font-weight: 500;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.home--dark .six-steps__tab {
+  color: #5B6475;
+}
+
+.six-steps__tab:hover:not(.is-active) {
+  background: rgba(20, 33, 61, 0.03);
+  color: #14213D;
+}
+
+.home--dark .six-steps__tab:hover:not(.is-active) {
+  background: rgba(255, 255, 255, 0.05);
+  color: #FFFFFF;
+}
+
+.six-steps__tab.is-active {
+  background: #FFFFFF;
+  border-color: #E3E7EF;
+  border-left: 2.5px solid var(--c-gold);
+  color: #14213D;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(20, 33, 61, 0.04);
+}
+
+.home--dark .six-steps__tab.is-active {
+  background: #14213D;
+  border-color: #14213D;
+  border-left: 2.5px solid #D33828;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(20, 33, 61, 0.3);
+}
+
+.six-steps__tab-icon {
+  color: var(--c-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.home--dark .six-steps__tab-icon {
+  color: #D33828;
+}
+
+.six-steps__tab-label {
+  line-height: 1.2;
+}
+
+.six-steps__panel {
+  background: #FFFFFF;
+  border: 1px solid #E3E7EF;
+  border-radius: 16px;
+  padding: 32px 36px;
+  min-height: 520px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.home--dark .six-steps__panel {
+  background: #14213D;
+  border-color: #14213D;
+}
+
+.six-steps__panel-inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.six-steps__panel-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.six-steps__panel-heading {
+  font-family: var(--font-sans);
+  font-size: var(--fs-subhead);
+  font-weight: 600;
+  color: #14213D;
+  line-height: 1.3;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.home--dark .six-steps__panel-heading {
+  color: #F4F6FA;
+}
+
+.six-steps__panel-desc {
+  font-size: var(--fs-body);
+  color: #5B6475;
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+
+.home--dark .six-steps__panel-desc {
+  color: #5B6475;
+}
+
+.six-steps__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.six-steps__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid #E3E7EF;
+  background: #FFFFFF;
+  color: #5B6475;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.home--dark .six-steps__pill {
+  background: #14213D;
+  border-color: #14213D;
+  color: #E3E7EF;
+}
+
+.six-steps__panel-media {
+  width: 100%;
+}
+
+/* Double column layout for Space tab */
+.six-steps__double-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+  width: 100%;
+}
+
+.six-steps__double-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.six-steps__double-img-wrap {
+  width: 100%;
+  aspect-ratio: 1.52;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #F4F6FA;
+}
+
+.home--dark .six-steps__double-img-wrap {
+  background-color: #14213D;
+}
+
+.six-steps__double-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.six-steps__bullets {
+  list-style: none;
+  padding: 0 0 0 4px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.six-steps__bullet-item {
+  position: relative;
+  padding-left: 14px;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.45;
+  color: #14213D;
+}
+
+.home--dark .six-steps__bullet-item {
+  color: #E3E7EF;
+}
+
+.six-steps__bullet-item::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: currentColor;
+}
+
+/* Single image layout for tabs 2-6 */
+.six-steps__single-img-wrap {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.six-steps__single-img {
+  width: auto;
+  max-width: 100%;
+  max-height: 400px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  display: block;
+}
+
+/* Responsive styles */
+/* Stack when the section itself is narrow (e.g. next to the Spaces365 sidebar), not only on small screens. */
+@container six-steps (max-width: 860px) {
+  .six-steps__card {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+
+  .six-steps__layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* Tabs wrap onto extra rows so every label stays fully visible */
+  .six-steps__sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    overflow: visible;
+    padding: 0 0 6px;
+    gap: 8px;
+  }
+
+  .six-steps__tab {
+    width: auto;
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 10px 14px;
+    white-space: nowrap;
+  }
+
+  .six-steps__panel {
+    padding: 24px 20px;
+    min-height: 0;
+  }
+
+  .six-steps__double-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

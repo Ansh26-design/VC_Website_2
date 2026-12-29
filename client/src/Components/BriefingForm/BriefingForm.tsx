@@ -46,7 +46,7 @@ const ENDPOINT = '/api/book-demo';
 const DAYS_SHOWN = 10;
 
 /**
- * The single "Book a 30-min briefing" form, shared by /book-demo and /pricing.
+ * The single "Book a 30-min demo" form, shared by /book-demo and /pricing.
  * Weekdays only, times in the visitor's time zone, slot sent as UTC + tz name.
  */
 const BriefingForm = ({ source, idPrefix = source }: BriefingFormProps) => {

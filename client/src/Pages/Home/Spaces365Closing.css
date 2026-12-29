@@ -1,0 +1,213 @@
+/* Home closing section (See a fixture like yours, lit in a real space.) — the lighting tour.
+   Class names must stay as they are: src/utils/lighting-tour.js looks them up. */
+.closing, .closing * { box-sizing: border-box; min-width: 0; }
+.closing {
+  background: #fdeee6;
+  color: #13213c;
+  font: 400 17px/1.6 "Plus Jakarta Sans", system-ui, sans-serif;
+  padding-block: clamp(64px, 8vw, 116px);
+}
+.closing-in {
+  width: min(1240px, 100% - 40px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 44px 64px;
+  align-items: center;
+}
+.closing h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 42px);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  color: inherit; /* keep #13213c: the site sets a colour on every heading */
+}
+.closing ul { list-style: none; margin: 26px 0 32px; padding: 0; display: grid; gap: 10px; }
+.closing li { display: flex; gap: 16px; }
+.closing li b { flex: 0 0 68px; font-weight: 700; }
+.closing button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+.closing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 12px;
+  background: #d43829;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -10px #d4382999;
+  transition: background .2s;
+}
+.closing-btn:hover { background: #b92c1f; color: #fff; }
+.closing-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 30px;
+  background: #c9a27a;
+  box-shadow: 0 44px 70px -44px #3a2412aa;
+  transform: translateZ(0);
+}
+.closing .closing-room, .closing .closing-close {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 720px;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.closing .closing-close { opacity: 0; -webkit-mask-composite: source-in; mask-composite: intersect; }
+.closing-caption {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  max-width: calc(100% - 96px);
+  padding: 13px 20px 14px;
+  border-radius: 18px;
+  background: #fffffff0;
+  opacity: 0;
+  translate: 0 10px;
+  transition: opacity .16s, translate .16s;
+}
+.closing-caption.is-on { opacity: 1; translate: 0 0; }
+.closing-caption b { display: block; font-size: 19px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+.closing-caption span { display: block; font-size: 15px; line-height: 1.4; color: #566079; }
+.closing .closing-toggle {
+  position: absolute;
+  right: 16px;
+  bottom: 18px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #101b3799;
+  display: grid;
+  place-items: center;
+}
+.closing-toggle svg { width: 15px; fill: #fff; }
+.closing-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.closing .closing-tabs button {
+  position: relative;
+  min-height: 48px;
+  padding: 0;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  color: #5b647b;
+  border-top: 2px solid #101b3722;
+  transition: color .4s;
+}
+.closing .closing-tabs button[aria-pressed="true"] { color: #13213c; }
+.closing-tabs i { position: absolute; left: 0; top: -2px; height: 2px; width: 0; background: #d43829; }
+.closing :focus-visible { outline: 3px solid #2f6fde; outline-offset: 3px; }
+@media (max-width: 860px) { .closing-in { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .closing-frame { aspect-ratio: 4 / 3; border-radius: 24px; }
+  .closing-caption { left: 12px; bottom: 12px; padding: 10px 15px; }
+  .closing-caption b { font-size: 17px; }
+  .closing-caption span { display: none; }
+  .closing .closing-toggle { right: 12px; bottom: 12px; }
+  .closing-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Task lighting: picture-light glow ----------
+   Sits in the task close-up's own 1280x720 space. The component copies that picture's
+   transform and opacity onto this layer, so the glow stays on the light while zooming.
+   Positions below are the picture light in tour-task.jpg (bar from 357,125 to 559,151). */
+.closing .closing-task-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 720px;
+  transform-origin: 0 0;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.closing-task-glow > span {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  transition: opacity .86s ease .11s;
+}
+/* light falling from the bar onto the top of the painting */
+.closing-task-glow__wash {
+  left: 250px;
+  top: 128px;
+  width: 395px;
+  height: 240px;
+  filter: blur(16px); /* blur the clipped cone, so its edges stay soft like real light */
+}
+.closing-task-glow__wash i {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(112px 13px, 306px 37px, 392px 236px, 4px 214px);
+  background: linear-gradient(180deg, rgba(255, 214, 155, .55) 0%, rgba(255, 198, 125, .24) 36%, rgba(255, 182, 105, 0) 74%);
+}
+/* warm hotspot just under the light */
+.closing-task-glow__spot {
+  left: 330px;
+  top: 128px;
+  width: 270px;
+  height: 120px;
+  background: radial-gradient(ellipse 50% 50% at 50% 40%, rgba(255, 232, 186, .75) 0%, rgba(255, 205, 140, .32) 45%, rgba(255, 190, 120, 0) 72%);
+}
+/* the LED line itself */
+.closing-task-glow__bar {
+  left: 356px;
+  top: 137px;
+  width: 204px;
+  height: 4px;
+  border-radius: 2px;
+  transform: rotate(7.5deg);
+  background: linear-gradient(90deg, rgba(255, 244, 214, 0) 0%, #fff4d6 8%, #fffaf0 50%, #fff4d6 92%, rgba(255, 244, 214, 0) 100%);
+  box-shadow: 0 0 6px 2px rgba(255, 222, 160, .9), 0 4px 18px 6px rgba(255, 190, 110, .55);
+  overflow: hidden;
+  transition-duration: .39s;
+  transition-delay: 0s;
+}
+/* one soft sweep of light along the bar when it switches on */
+.closing-task-glow__bar::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: -30%;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  opacity: 0;
+}
+.closing-task-glow.is-lit > span { opacity: 1; }
+.closing-task-glow.is-lit .closing-task-glow__wash,
+.closing-task-glow.is-lit .closing-task-glow__spot {
+  animation: closing-task-breathe 3s ease-in-out 1s infinite alternate;
+}
+.closing-task-glow.is-lit .closing-task-glow__bar::after {
+  animation: closing-task-sweep 1.14s ease-in-out .36s 1 both;
+}
+@keyframes closing-task-breathe {
+  from { opacity: 1; }
+  to { opacity: .8; }
+}
+@keyframes closing-task-sweep {
+  0% { left: -30%; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .closing-task-glow > span { transition: none; }
+  .closing-task-glow.is-lit .closing-task-glow__wash,
+  .closing-task-glow.is-lit .closing-task-glow__spot,
+  .closing-task-glow.is-lit .closing-task-glow__bar::after { animation: none; }
+}

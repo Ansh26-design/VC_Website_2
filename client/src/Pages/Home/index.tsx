@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, TouchEvent, Fragment, type ReactNode } from 'react';
-import { AnimatePresence, motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
+import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import Container from '../../Components/UI/Container';
@@ -10,10 +10,11 @@ import type { RootState } from '../../Redux/Store';
 import { useDocumentMetadata } from '../../utils/useDocumentMetadata';
 import { ROUTES_METADATA } from '../../Common/routesMetadata';
 import GaussianSplatViewer from '../../Components/GaussianSplatViewer/GaussianSplatViewer';
-import Spaces365Problem from './Spaces365Problem';
-import Spaces365Solution from './Spaces365Solution';
-import Spaces365Why from './Spaces365Why';
-import Spaces365Plan from './Spaces365Plan';
+import Spaces365Outcomes from './Spaces365Outcomes';
+import CommercialRetrofit from '../../Components/CommercialRetrofit/CommercialRetrofit';
+import Spaces365WhyFilm from './Spaces365WhyFilm';
+import Spaces365Pilot from './Spaces365Pilot';
+import Spaces365Closing from './Spaces365Closing';
 import { HiTrophy, HiBolt, HiBanknotes, HiShieldCheck } from 'react-icons/hi2';
 import './Home.css';
 
@@ -258,16 +259,36 @@ const Hero = ({
   onPlayVideo: (url: string, title?: string) => void;
 }) => {
   const navigate = useNavigate();
+  const [heroTab, setHeroTab] = useState<'residential' | 'commercial'>('residential');
 
   return (
     <Container>
       <section className="home-hero">
         <div className="home-hero__media">
-          <GaussianSplatViewer variant="hero" />
+          <div className="home-hero__tabs" role="tablist" aria-label="Project type">
+            {(['residential', 'commercial'] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={heroTab === tab}
+                className={`home-hero__tab${heroTab === tab ? ' is-active' : ''}`}
+                onClick={() => setHeroTab(tab)}
+              >
+                {tab === 'residential' ? 'Residential' : 'Commercial'}
+              </button>
+            ))}
+          </div>
+          <div className="home-hero__view" hidden={heroTab !== 'residential'}>
+            <GaussianSplatViewer variant="hero" />
+          </div>
+          <div className="home-hero__view" hidden={heroTab !== 'commercial'}>
+            <CommercialRetrofit active={heroTab === 'commercial'} />
+          </div>
         </div>
         <div className="home-hero__text">
           <h1 className="home-hero__title">
-            Your luminaires, <span className="home-hero__title-accent">lit</span> in your
+            Your luminaires, <span className="home-hero__title-accent">lit</span> in your{" "}
             <br />
             customer&apos;s space.
           </h1>
@@ -292,21 +313,22 @@ const Hero = ({
               type="button"
               className="home-btn home-btn--primary"
               onClick={() => {
-                trackHomepageButtonClick('Book a 30-min briefing', 'hero', { destination: '/book-demo' });
+                trackHomepageButtonClick('Book a 30-min demo', 'hero', { destination: '/book-demo' });
                 navigate('/book-demo');
               }}
             >
-              Book a 30-min briefing
+              Book a 30-min demo
             </button>
             <button
               type="button"
-              className="home-btn home-btn--primary"
+              className="home-hero__video"
               onClick={() => {
                 trackHomepageButtonClick('Watch a 2-min overview', 'hero');
                 onPlayVideo(HERO_OVERVIEW_VIDEO_URL, 'Watch a 2-min overview');
               }}
             >
-              Watch a 2-min overview
+              <span className="home-hero__video-play" aria-hidden="true">▶</span>
+              <span>Watch a 2-min overview</span>
             </button>
             {/* <button
               type="button"
@@ -358,7 +380,7 @@ const OUTCOMES_TABS: OutcomeSegmentTab[] = [
     heading: ['Sell the room, not the fixture.'],
     description:
       '',
-    thumbnail: ASSETS_URL.OUTCOMES_THUMB_3,
+    thumbnail: '/images/home/outcomes-residential.jpg',
     videoUrl: RESIDENTIAL_OVERVIEW_VIDEO_URL,
     explainerVideoUrl: HERO_EXPLAINER_VIDEO_URL,
     explainerVideoTitle: 'Residential New Construction Explainer Video',
@@ -529,9 +551,8 @@ export const OutcomesSection = ({
     <Container>
       <section className="home-outcomes">
         <div className="home-outcomes__header">
-          <span className="home-outcomes__eyebrow">OUTCOMES</span>
           <h2 className="home-outcomes__title">
-            One platform. Every lighting market segment.
+            Three lighting markets. One way to win them.
           </h2>
           <p className="home-outcomes__subtitle">
             Show buyers your luminaires in their own space, and help them decide sooner.
@@ -682,14 +703,14 @@ export const OutcomesSection = ({
                     className="home-outcomes__cta-btn"
                     onClick={() => {
                       trackHomepageButtonClick(
-                        `Book a 30-min briefing - Outcomes (${activeTab.id})`,
+                        `Book a 30-min demo - Outcomes (${activeTab.id})`,
                         'outcomes',
                         { destination: '/book-demo' }
                       );
                       navigate('/book-demo');
                     }}
                   >
-                    Book a 30-min briefing
+                    Book a 30-min demo
                   </button>
                 )}
               </div>
@@ -773,20 +794,20 @@ export const BusinessCaseSection = () => {
               Start with a 30-day Founding Pilot on your own catalog.
             </p>
             <p className="home-pilot-banner__subtext">
-              The pilot fee is fully credited to your roll-out.
+              The pilot fee is 100% credited to roll-out when you sign within 90 days of the read-out.
             </p>
           </div>
           <button
             type="button"
             className="home-pilot-banner__btn"
             onClick={() => {
-              trackHomepageButtonClick('Book a 30-min briefing - Pilot Banner', 'pilot_banner', {
+              trackHomepageButtonClick('Book a 30-min demo - Pilot Banner', 'pilot_banner', {
                 destination: '/book-demo',
               });
               navigate('/book-demo');
             }}
           >
-            Book a 30-min briefing
+            Book a 30-min demo
           </button>
         </div>
       </section>
@@ -857,14 +878,14 @@ export const ExteriorLightingSection = () => {
                   className="home-outcomes__cta-btn"
                   onClick={() => {
                     trackHomepageButtonClick(
-                      'Book a 30-min briefing - Exterior Lighting',
+                      'Book a 30-min demo - Exterior Lighting',
                       'exterior_lighting',
                       { destination: '/book-demo' }
                     );
                     navigate('/book-demo');
                   }}
                 >
-                  Book a 30-min briefing
+                  Book a 30-min demo
                 </button>
               </div>
             </div>
@@ -1471,7 +1492,7 @@ const faqGroups: FaqGroup[] = [
         answer: (
           <>
             Your own products become photometrically accurate 3D models in a real project space.
-            The pilot fee is credited in full to roll-out. See the{' '}
+            The Founding Pilot is $9,500 for 25 SKUs, 1 project and 30 days. The fee is credited in full to roll-out when you sign within 90 days of the read-out. See the{' '}
             <Link
               to="/pricing"
               className="home-faq__card-link"
@@ -1512,7 +1533,21 @@ const faqGroups: FaqGroup[] = [
       {
         id: 'faq-cost-general',
         question: 'How much does it cost?',
-        answer: 'Contact us for current plans by SKUs and spaces.',
+        answer: (
+          <>
+            The Founding Pilot is $9,500 for 25 SKUs, 1 project and 30 days. It is credited in full to roll-out when you sign within 90 days of the read-out. Roll-out is priced by SKUs and spaces. See the{' '}
+            <Link
+              to="/pricing"
+              className="home-faq__card-link"
+              onClick={() =>
+                trackHomepageButtonClick('Pricing page - FAQ cost', 'faq', { destination: '/pricing' })
+              }
+            >
+              Pricing page
+            </Link>
+            .
+          </>
+        ),
       },
       {
         id: 'faq-security',
@@ -1744,10 +1779,10 @@ export const NewCtaBanner = () => {
             url="/book-demo"
             className="home-new-cta__btn"
             onClick={() => {
-              trackHomepageButtonClick('Book a 30-min briefing - CTA Banner', 'cta_banner', { destination: '/book-demo' });
+              trackHomepageButtonClick('Book a 30-min demo - CTA Banner', 'cta_banner', { destination: '/book-demo' });
             }}
           >
-            Book a 30-min briefing
+            Book a 30-min demo
           </Button>
         </div>
       </section>
@@ -1926,381 +1961,6 @@ const VideoModal = ({
         </div>
       </div>
     </div>
-  );
-};
-
-/* ----------------------------------------------------------------------------
- * Spaces365 Features Slider
- * ------------------------------------------------------------------------- */
-
-interface FeatureSlide {
-  id: string;
-  number: string;
-  tabLabel: string;
-  heading: string;
-  description: string;
-  pills: string[];
-  isDouble?: boolean;
-  leftMedia?: {
-    image: string;
-    points: string[];
-  };
-  rightMedia?: {
-    image: string;
-    points: string[];
-  };
-  image?: string;
-}
-
-const featureSlides: FeatureSlide[] = [
-  {
-    id: 'develop-space',
-    number: '01',
-    tabLabel: 'Space',
-    heading: 'Your space, built to scale',
-    description:
-      'Start from photos or CAD files and get a true-to-size 3D space your buyers can actually walk through.',
-    pills: ['AI reconstruction', 'CAD grade', 'BIM / IFC support'],
-    isDouble: true,
-    leftMedia: {
-      image: ASSETS_URL.FEATURES_IMG_1,
-      points: ['No CAD required', 'Street & Outdoor, Residential, Commercial etc.'],
-    },
-    rightMedia: {
-      image: ASSETS_URL.FEATURES_IMG_1_5,
-      points: ['CAD grade', 'From CAD (BIM, IFC etc.)'],
-    },
-  },
-  {
-    id: 'experience-luminaires',
-    number: '02',
-    tabLabel: 'Catalog3D',
-    heading: 'Your catalog, as digital twins',
-    description:
-      'Each twin is built from your product data: shape, size, materials and light output.',
-    pills: ['3D digital twin', 'IES profiles', 'CCT support'],
-    image: ASSETS_URL.FEATURES_IMG_2,
-  },
-  {
-    id: 'lighting-design',
-    number: '03',
-    tabLabel: 'Design',
-    heading: 'Place light where it belongs',
-    description:
-      'Drag luminaires into the room, then move, rotate, and tune them with realistic shadows and reflections.',
-    pills: ['Drag and drop', 'Realistic shadows', 'Cove, accent, and task'],
-    image: ASSETS_URL.FEATURES_IMG_3,
-  },
-  {
-    id: 'collaborate3d',
-    number: '04',
-    tabLabel: 'Collaborate3D',
-    heading: 'Everyone in the same scene',
-    description:
-      'Designers, buyers, and owners review the same 3D space, live or on their own time, and settle trade-offs faster.',
-    pills: ['Multi-stakeholder', 'Real-time', 'Asynchronous'],
-    image: ASSETS_URL.FEATURES_IMG_4,
-  },
-  {
-    id: 'photometry',
-    number: '05',
-    tabLabel: 'Photometry',
-    heading: 'Calculations on industry-standard engines',
-    description:
-      'Calculations you can trust, built on industry-standard engines, with compliance checked as you design.',
-    pills: ['AGi32', 'Radiance', 'Standards compliance'],
-    image: ASSETS_URL.FEATURES_IMG_5,
-  },
-  {
-    id: 'approvals',
-    number: '06',
-    tabLabel: 'Approvals',
-    heading: 'From render to signature',
-    description:
-      'Share photorealistic images, video, and interactive walkthroughs that clients can approve in one step.',
-    pills: ['Photoreal images and video', 'Walkthroughs', 'Sign-offs'],
-    image: ASSETS_URL.FEATURES_IMG_6,
-  },
-];
-
-const FeatureTabIcon = ({ id }: { id: string }) => {
-  switch (id) {
-    case 'develop-space':
-      return (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-          <polyline points="12 2.27 12 12 20.73 16.96" />
-          <line x1="12" y1="12" x2="3.27" y2="16.96" />
-        </svg>
-      );
-    case 'experience-luminaires':
-      return (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-          <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-          <line x1="12" y1="22.08" x2="12" y2="12" />
-        </svg>
-      );
-    case 'lighting-design':
-      return (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <polyline points="5 9 2 12 5 15" />
-          <polyline points="9 5 12 2 15 5" />
-          <polyline points="15 19 12 22 9 19" />
-          <polyline points="19 9 22 12 19 15" />
-          <line x1="2" y1="12" x2="22" y2="12" />
-          <line x1="12" y1="2" x2="12" y2="22" />
-        </svg>
-      );
-    case 'collaborate3d':
-      return (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-          <circle cx="9" cy="7" r="4" />
-          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-        </svg>
-      );
-    case 'photometry':
-      return (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 15m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-          <path d="M13.45 13.55L15.5 9.5" />
-          <path d="M6.4 20a9 9 0 1 1 11.2 0Z" />
-        </svg>
-      );
-    case 'approvals':
-    default:
-      return (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M4 20h16" />
-          <path d="M6 16c1.5-4 3-8 4.5-8s1 4.5 2.5 4.5 2-2.5 3-2.5 1 2 2.5 2" />
-        </svg>
-      );
-  }
-};
-
-const SpacesFeaturesSection = () => {
-  const [index, setIndex] = useState(0);
-
-  const activeCard = featureSlides[index];
-
-  return (
-    <Container>
-      <section className="home-features">
-        <div className="home-features__header">
-          <h2 className="home-features__title">
-            Six steps from an empty room to
-            <br />a signed-off lighting plan.
-          </h2>
-        </div>
-
-        <div className="home-features__card">
-          <div className="home-features__layout">
-            {/* Left Sidebar Tabs */}
-            <div
-              className="home-features__sidebar"
-              role="tablist"
-              aria-label="Spaces365 steps"
-            >
-              {featureSlides.map((slide, tabIdx) => {
-                const isActive = tabIdx === index;
-                return (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    className={`home-features__tab${isActive ? ' is-active' : ''}`}
-                    onClick={() => {
-                      setIndex(tabIdx);
-                      trackHomepageButtonClick(
-                        `Features Tab - ${slide.tabLabel}`,
-                        'features_section'
-                      );
-                    }}
-                  >
-                    <span className="home-features__tab-icon">
-                      <FeatureTabIcon id={slide.id} />
-                    </span>
-                    <span className="home-features__tab-label">{slide.tabLabel}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Right Content Panel */}
-            <div className="home-features__panel" role="tabpanel">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeCard.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2, ease: 'easeOut' }}
-                  className="home-features__panel-inner"
-                >
-                  <div className="home-features__panel-top">
-                    <h3 className="home-features__panel-heading">
-                      {activeCard.heading}
-                    </h3>
-                    <p className="home-features__panel-desc">
-                      {activeCard.description}
-                    </p>
-                    <div className="home-features__pills">
-                      {activeCard.pills.map((pill) => (
-                        <span key={pill} className="home-features__pill">
-                          {pill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="home-features__panel-media">
-                    {activeCard.isDouble ? (
-                      <div className="home-features__double-grid">
-                        <div className="home-features__double-col">
-                          <div className="home-features__double-img-wrap">
-                            <img
-                              src={activeCard.leftMedia?.image}
-                              alt={`${activeCard.tabLabel} - AI reconstruction`}
-                              className="home-features__double-img"
-                              loading="eager"
-                            />
-                          </div>
-                          <ul className="home-features__bullets">
-                            {activeCard.leftMedia?.points.map((pt, i) => (
-                              <li key={i} className="home-features__bullet-item">
-                                {pt}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div className="home-features__double-col">
-                          <div className="home-features__double-img-wrap">
-                            <img
-                              src={activeCard.rightMedia?.image}
-                              alt={`${activeCard.tabLabel} - CAD import`}
-                              className="home-features__double-img"
-                              loading="eager"
-                            />
-                          </div>
-                          <ul className="home-features__bullets">
-                            {activeCard.rightMedia?.points.map((pt, i) => (
-                              <li key={i} className="home-features__bullet-item">
-                                {pt}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                    ) : (
-                      <div
-                        className={`home-features__single-img-wrap home-features__single-img-wrap--${activeCard.id}`}
-                      >
-                        <img
-                          src={activeCard.image}
-                          alt={activeCard.heading}
-                          className="home-features__single-img"
-                          loading="eager"
-                        />
-                      </div>
-                    )}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
-
-        {/* Crawler & AI Accessible Feature List */}
-        <div className="seo-crawler-fallback" aria-hidden="true">
-          <h3>Six steps from an empty room to a signed-off lighting plan</h3>
-          <ul>
-            {featureSlides.map((slide) => (
-              <li key={slide.id}>
-                <h4>
-                  {slide.number} {slide.tabLabel} — {slide.heading}
-                </h4>
-                <p>{slide.description}</p>
-                <ul>
-                  {slide.pills.map((pill) => (
-                    <li key={pill}>{pill}</li>
-                  ))}
-                  {slide.leftMedia?.points.map((pt, i) => (
-                    <li key={`l-${i}`}>{pt}</li>
-                  ))}
-                  {slide.rightMedia?.points.map((pt, i) => (
-                    <li key={`r-${i}`}>{pt}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </Container>
   );
 };
 
@@ -2647,384 +2307,6 @@ export const IndustryUseCases = () => {
 };
 
 /* ----------------------------------------------------------------------------
- * Interactive Use Cases Section (Light every space, your way)
- * ------------------------------------------------------------------------- */
-
-type UseCaseProject = 'commercial' | 'residential' | 'street';
-type UseCaseStage = 'new' | 'retrofit';
-type UseCaseDrawings = 'cad' | 'no-cad';
-type UseCaseSetting = 'indoor' | 'outdoor';
-
-type UseCaseComboContent = {
-  status: string;
-  heading: string;
-  description: string;
-  pills: string[];
-  image: string;
-};
-
-const USE_CASE_IMAGES: Record<`${UseCaseProject}_${UseCaseStage}_${UseCaseDrawings}`, string> = {
-  'commercial_new_cad': ASSETS_URL.USECASE_COMMERCIAL_NEW_CAD,
-  'commercial_new_no-cad': ASSETS_URL.USECASE_COMMERCIAL_NEW_NO_CAD,
-  'commercial_retrofit_cad': ASSETS_URL.USECASE_COMMERCIAL_RETROFIT_CAD,
-  'commercial_retrofit_no-cad': ASSETS_URL.USECASE_COMMERCIAL_RETROFIT_NO_CAD,
-  'residential_new_cad': ASSETS_URL.USECASE_RESIDENTIAL_NEW_CAD,
-  'residential_new_no-cad': ASSETS_URL.USECASE_RESIDENTIAL_NEW_NO_CAD,
-  'residential_retrofit_cad': ASSETS_URL.USECASE_RESIDENTIAL_RETROFIT_CAD,
-  'residential_retrofit_no-cad': ASSETS_URL.USECASE_RESIDENTIAL_RETROFIT_NO_CAD,
-  'street_new_cad': ASSETS_URL.USECASE_STREET_NEW_CAD,
-  'street_new_no-cad': ASSETS_URL.USECASE_STREET_NEW_NO_CAD,
-  'street_retrofit_cad': ASSETS_URL.USECASE_STREET_RETROFIT_CAD,
-  'street_retrofit_no-cad': ASSETS_URL.USECASE_STREET_RETROFIT_NO_CAD,
-};
-
-const USE_CASE_COMBOS: Record<string, Omit<UseCaseComboContent, 'image'>> = {
-  'commercial_new_cad_indoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Light the building before it is built.',
-    description:
-      "Specifiers place your luminaires in the architect's model, and the owner signs off the finished lighting before ceilings close.",
-    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
-  },
-  'commercial_new_cad_outdoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Light the facade before the first fixture ships.',
-    description:
-      'Preview night-time lighting for towers and plazas, and check illuminance and glare before a pole is ordered.',
-    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
-  },
-  'commercial_new_no-cad_indoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Light the building before it is built.',
-    description:
-      "Specifiers place your luminaires in the architect's model, and the owner signs off the finished lighting before ceilings close.",
-    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
-  },
-  'commercial_new_no-cad_outdoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Light the facade before the first fixture ships.',
-    description:
-      'Preview night-time lighting for towers and plazas, and check illuminance and glare before a pole is ordered.',
-    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
-  },
-  'commercial_retrofit_cad_indoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Show the upgrade without a site survey.',
-    description:
-      'Facility owners see the new lighting in the room they already occupy, with the standards checked.',
-    pills: ['Quicker start', 'Clear before/after', 'Fewer surprises'],
-  },
-  'commercial_retrofit_cad_outdoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Prove the retrofit before the lift arrives.',
-    description:
-      'Replace harsh legacy fixtures on screen first. Owners compare before and after at night.',
-    pills: ['Quicker start', 'Clear before/after', 'Fewer surprises'],
-  },
-  'commercial_retrofit_no-cad_indoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Show the upgrade without a site survey.',
-    description:
-      'Facility owners see the new lighting in the room they already occupy, with the standards checked.',
-    pills: ['Quicker start', 'Clear before/after', 'Fewer surprises'],
-  },
-  'commercial_retrofit_no-cad_outdoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Prove the retrofit before the lift arrives.',
-    description:
-      'Replace harsh legacy fixtures on screen first. Owners compare before and after at night.',
-    pills: ['Quicker start', 'Clear before/after', 'Fewer surprises'],
-  },
-  'residential_new_cad_indoor': {
-    status: 'DEMO-READY',
-    heading: 'Let buyers choose their lighting before the walls close.',
-    description:
-      "Buyer, designer, analyst and builder agree on one plan from the builder's model.",
-    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
-  },
-  'residential_new_cad_outdoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Design the garden after dark, before it is planted.',
-    description:
-      'Paths, facades and trees previewed at night, with glare checked for neighbors.',
-    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
-  },
-  'residential_new_no-cad_indoor': {
-    status: 'DEMO-READY',
-    heading: 'Let buyers choose their lighting before the walls close.',
-    description:
-      "Buyer, designer, analyst and builder agree on one plan from the builder's model.",
-    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
-  },
-  'residential_new_no-cad_outdoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Design the garden after dark, before it is planted.',
-    description:
-      'Paths, facades and trees previewed at night, with glare checked for neighbors.',
-    pills: ['Win the spec', 'Catch changes earlier', 'Faster sign-off'],
-  },
-  'residential_retrofit_cad_indoor': {
-    status: 'DEMO-READY',
-    heading: 'Show homeowners the new light in their own room.',
-    description:
-      'Layered scenes replace flat ceiling light, previewed room by room before anything is installed.',
-    pills: ['Quicker start', 'Clear before/after', 'Fewer surprises'],
-  },
-  'residential_retrofit_cad_outdoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Refresh the exterior without guesswork.',
-    description:
-      'Compare existing and proposed lighting on the home itself, and approve with the family.',
-    pills: ['Quicker start', 'Clear before/after', 'Fewer surprises'],
-  },
-  'residential_retrofit_no-cad_indoor': {
-    status: 'DEMO-READY',
-    heading: 'Show homeowners the new light in their own room.',
-    description:
-      'Layered scenes replace flat ceiling light, previewed room by room before anything is installed.',
-    pills: ['Quicker start', 'Clear before/after', 'Fewer surprises'],
-  },
-  'residential_retrofit_no-cad_outdoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Refresh the exterior without guesswork.',
-    description:
-      'Compare existing and proposed lighting on the home itself, and approve with the family.',
-    pills: ['Quicker start', 'Clear before/after', 'Fewer surprises'],
-  },
-  'street_new_cad_outdoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Light the new street before the council votes.',
-    description:
-      'Load the road or site CAD or IFC, place poles and luminaires, and show city, utility and DOT the lit result before the RFP closes.',
-    pills: ['Win the spec', 'Catch concerns earlier', 'Faster sign-off'],
-  },
-  'street_new_no-cad_outdoor': {
-    status: 'READY FOR PILOT',
-    heading: 'No CAD? Rebuild the site from photos.',
-    description:
-      'Start from photos of the street or site. Place your luminaires and check glare, spill and uniformity before the project is drawn.',
-    pills: ['Win the spec', 'Catch concerns earlier', 'Faster sign-off'],
-  },
-  'street_retrofit_cad_outdoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Show the street upgrade before the poles change.',
-    description:
-      'Load the existing road CAD, swap in your luminaires and compare coverage and uniformity with what is there today, before install.',
-    pills: ['Win the retrofit', 'Catch concerns earlier', 'Faster sign-off'],
-  },
-  'street_retrofit_no-cad_outdoor': {
-    status: 'READY FOR PILOT',
-    heading: 'Capture the street as it is. Light it as it could be.',
-    description:
-      'No drawings? Rebuild the existing street or site from photos and show the council your luminaire lit on it before they approve.',
-    pills: ['Win the retrofit', 'Catch concerns earlier', 'Faster sign-off'],
-  },
-};
-
-export const UseCasesInteractiveSection = () => {
-  const [project, setProject] = useState<UseCaseProject>('commercial');
-  const [stage, setStage] = useState<UseCaseStage>('new');
-  const [drawings, setDrawings] = useState<UseCaseDrawings>('cad');
-  const [setting, setSetting] = useState<UseCaseSetting>('indoor');
-
-  const effectiveSetting: UseCaseSetting = project === 'street' ? 'outdoor' : setting;
-
-  const handleProjectChange = (nextProject: UseCaseProject) => {
-    setProject(nextProject);
-    if (nextProject === 'street') {
-      setSetting('outdoor');
-    }
-    trackHomepageButtonClick(`UseCase Project: ${nextProject}`, 'use_cases_interactive');
-  };
-
-  const comboKey = `${project}_${stage}_${drawings}_${effectiveSetting}`;
-  const imageKey = `${project}_${stage}_${drawings}` as const;
-
-  const comboText =
-    USE_CASE_COMBOS[comboKey] || USE_CASE_COMBOS['commercial_new_cad_indoor'];
-  const currentImage = USE_CASE_IMAGES[imageKey];
-
-  return (
-    <Container>
-      <section className="home-uc-interactive">
-        <div className="home-uc-interactive__top-header">
-          <h2 className="home-uc-interactive__top-title">
-            Light every space, your way
-          </h2>
-          <p className="home-uc-interactive__top-subtitle">
-            Pick a slice of the wheel to see how Spaces365
-            <br />
-            works for that project.
-          </p>
-        </div>
-
-        <div className="home-uc-interactive__card" data-segment={project}>
-          <div className="home-uc-interactive__intro">
-            <span className="home-uc-interactive__eyebrow">USE CASES</span>
-            <h3 className="home-uc-interactive__title">
-              Every project in your pipeline. One workflow.
-            </h3>
-            <p className="home-uc-interactive__subtitle">
-              Commercial or residential, new build or retrofit, with drawings or without,
-              indoors or out. Spaces365 adapts how a space is captured. Everything after
-              that stays the same.
-            </p>
-          </div>
-
-          <div className="home-uc-interactive__filters">
-            {/* PROJECT */}
-            <div className="home-uc-interactive__filter-group">
-              <span className="home-uc-interactive__filter-label">PROJECT</span>
-              <div className="home-uc-interactive__segmented" role="group" aria-label="Project type">
-                <button
-                  type="button"
-                  className={`home-uc-interactive__seg-btn ${project === 'commercial' ? 'is-active' : ''}`}
-                  onClick={() => handleProjectChange('commercial')}
-                >
-                  Commercial
-                </button>
-                <button
-                  type="button"
-                  className={`home-uc-interactive__seg-btn ${project === 'residential' ? 'is-active' : ''}`}
-                  onClick={() => handleProjectChange('residential')}
-                >
-                  Residential
-                </button>
-                <button
-                  type="button"
-                  className={`home-uc-interactive__seg-btn ${project === 'street' ? 'is-active' : ''}`}
-                  onClick={() => handleProjectChange('street')}
-                >
-                  Street &amp; Outdoor
-                </button>
-              </div>
-            </div>
-
-            {/* STAGE */}
-            <div className="home-uc-interactive__filter-group">
-              <span className="home-uc-interactive__filter-label">STAGE</span>
-              <div className="home-uc-interactive__segmented" role="group" aria-label="Project stage">
-                <button
-                  type="button"
-                  className={`home-uc-interactive__seg-btn ${stage === 'new' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setStage('new');
-                    trackHomepageButtonClick('UseCase Stage: new', 'use_cases_interactive');
-                  }}
-                >
-                  New construction
-                </button>
-                <button
-                  type="button"
-                  className={`home-uc-interactive__seg-btn ${stage === 'retrofit' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setStage('retrofit');
-                    trackHomepageButtonClick('UseCase Stage: retrofit', 'use_cases_interactive');
-                  }}
-                >
-                  Retrofit
-                </button>
-              </div>
-            </div>
-
-            {/* DRAWINGS */}
-            <div className="home-uc-interactive__filter-group">
-              <span className="home-uc-interactive__filter-label">DRAWINGS</span>
-              <div className="home-uc-interactive__segmented" role="group" aria-label="Drawings availability">
-                <button
-                  type="button"
-                  className={`home-uc-interactive__seg-btn ${drawings === 'cad' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setDrawings('cad');
-                    trackHomepageButtonClick('UseCase Drawings: cad', 'use_cases_interactive');
-                  }}
-                >
-                  CAD
-                </button>
-                <button
-                  type="button"
-                  className={`home-uc-interactive__seg-btn ${drawings === 'no-cad' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setDrawings('no-cad');
-                    trackHomepageButtonClick('UseCase Drawings: no-cad', 'use_cases_interactive');
-                  }}
-                >
-                  No CAD
-                </button>
-              </div>
-            </div>
-
-            {/* SETTING */}
-            <div className="home-uc-interactive__filter-group">
-              <span className="home-uc-interactive__filter-label">SETTING</span>
-              <div className="home-uc-interactive__segmented" role="group" aria-label="Project setting">
-                <button
-                  type="button"
-                  disabled={project === 'street'}
-                  className={`home-uc-interactive__seg-btn ${effectiveSetting === 'indoor' ? 'is-active' : ''} ${project === 'street' ? 'is-disabled' : ''}`}
-                  onClick={() => {
-                    if (project !== 'street') {
-                      setSetting('indoor');
-                      trackHomepageButtonClick('UseCase Setting: indoor', 'use_cases_interactive');
-                    }
-                  }}
-                >
-                  Indoor
-                </button>
-                <button
-                  type="button"
-                  className={`home-uc-interactive__seg-btn ${effectiveSetting === 'outdoor' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setSetting('outdoor');
-                    trackHomepageButtonClick('UseCase Setting: outdoor', 'use_cases_interactive');
-                  }}
-                >
-                  Outdoor
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div className="home-uc-interactive__body">
-            <div className="home-uc-interactive__media">
-              <img
-                key={currentImage}
-                src={currentImage}
-                alt={comboText.heading}
-                className="home-uc-interactive__img"
-              />
-            </div>
-
-            <div className="home-uc-interactive__content">
-              <div className="home-uc-interactive__status">
-                <span
-                  className={`home-uc-interactive__status-dot ${
-                    comboText.status === 'DEMO-READY'
-                      ? 'home-uc-interactive__status-dot--filled'
-                      : ''
-                  }`}
-                  aria-hidden="true"
-                />
-                <span>{comboText.status}</span>
-              </div>
-              <h4 className="home-uc-interactive__heading">{comboText.heading}</h4>
-              <p className="home-uc-interactive__desc">{comboText.description}</p>
-              <div className="home-uc-interactive__pills">
-                {comboText.pills.map((pill) => (
-                  <span key={pill} className="home-uc-interactive__pill">
-                    {pill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </Container>
-  );
-};
-
-/* ----------------------------------------------------------------------------
  * How It Works Section (Catalog to Interactive 3D)
  * ------------------------------------------------------------------------- */
 
@@ -3322,13 +2604,6 @@ const Home = () => {
     ASSETS_URL.HOW_IT_WORKS_IMG_3,
     ASSETS_URL.SEC4_IMG_1,
     ASSETS_URL.SEC4_IMG_2,
-    ASSETS_URL.FEATURES_IMG_1,
-    ASSETS_URL.FEATURES_IMG_1_5,
-    ASSETS_URL.FEATURES_IMG_2,
-    ASSETS_URL.FEATURES_IMG_3,
-    ASSETS_URL.FEATURES_IMG_4,
-    ASSETS_URL.FEATURES_IMG_5,
-    ASSETS_URL.FEATURES_IMG_6,
     ASSETS_URL.SOLUTIONS_FOOTER,
     ASSETS_URL.USECASE_COMMERCIAL_NEW_CAD,
     ASSETS_URL.USECASE_COMMERCIAL_NEW_NO_CAD,
@@ -3351,22 +2626,18 @@ const Home = () => {
           setActiveVideo({ url, title: title || 'Spaces365 video' })
         }
       />
-      <Spaces365Problem />
-      <Spaces365Solution />
-      <Spaces365Why />
-      <Spaces365Plan />
+      <Spaces365Outcomes />
+      <Spaces365WhyFilm />
       <OutcomesSection
         onPlayVideo={(url, title) =>
           setActiveVideo({ url, title: title || 'Spaces365 video' })
         }
       />
-      <ExteriorLightingSection />
-      <SpacesFeaturesSection />
+      <Spaces365Pilot />
       {/* <ProblemSection /> */}
       {/* <IndustryUseCases /> */}
-      <UseCasesInteractiveSection />
-      <HowItWorksCatalogSection />
       <HomeFaqSection />
+      <Spaces365Closing />
       {/* <NewCtaBanner /> */}
       <TrustAndStandardsSection />
       {activeVideo && (

@@ -8,7 +8,7 @@ const briefingSteps = [
   },
   {
     step: 2,
-    text: 'We confirm your briefing time and prepare a first view of your SKU band.',
+    text: 'We confirm your demo session time and prepare a first view of your SKU band.',
   },
   {
     step: 3,
@@ -16,7 +16,7 @@ const briefingSteps = [
   },
 ];
 
-/** Pricing page briefing: same form, fields, labels and submit label as /book-demo. */
+/** Pricing page demo session: same form, fields, labels and submit label as /book-demo. */
 export const PricingBriefingSection: React.FC = () => (
   <section id="executive-briefing" className="pricing-briefing-section">
     <div className="pricing-container">
@@ -24,7 +24,7 @@ export const PricingBriefingSection: React.FC = () => (
         {/* Left Column: Heading, Description, 3-Step Vertical Stepper */}
         <div className="pricing-briefing-left">
           <h2 className="pricing-briefing-title">
-            Book a <span style={{ whiteSpace: 'nowrap' }}>30-min</span> briefing
+            Book a 30-min demo
           </h2>
 
           <p className="pricing-briefing-desc">

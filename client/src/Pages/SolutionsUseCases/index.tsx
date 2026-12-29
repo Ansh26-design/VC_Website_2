@@ -755,7 +755,7 @@ const SolutionsUseCases = () => {
                   url="/book-demo"
                   className="solutions-use-cases-hero__cta"
                 >
-                  Book a 30-min briefing
+                  Book a 30-min demo
                 </Button>
               </div>
               <div className="solutions-use-cases-hero__media">
@@ -1135,7 +1135,7 @@ const SolutionsUseCases = () => {
                   url="/book-demo"
                   className="solutions-use-cases-cta__btn"
                 >
-                  Book a 30-min briefing
+                  Book a 30-min demo
                 </Button>
               </div>
             </section>

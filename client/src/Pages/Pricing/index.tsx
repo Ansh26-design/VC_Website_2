@@ -29,7 +29,7 @@ const PricePage: React.FC = () => {
       {/* 5. Stakeholder Q&A Grid */}
       <PricingStakeholderFAQ />
 
-      {/* 6. Book a 30-min briefing (shared form) */}
+      {/* 6. Book a 30-min demo (shared form) */}
       <PricingBriefingSection />
     </main>
   );

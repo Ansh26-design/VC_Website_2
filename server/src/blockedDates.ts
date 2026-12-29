@@ -1,5 +1,5 @@
 /**
- * Days that can never be booked for a briefing, in any year, as "MM-DD".
+ * Days that can never be booked for a demo session, in any year, as "MM-DD".
  * Same list as BLOCKED_DATES in client/src/Components/BriefingForm/briefingSlots.ts:
  * add new holidays to both.
  */

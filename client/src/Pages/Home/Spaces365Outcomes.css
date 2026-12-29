@@ -1,0 +1,106 @@
+/* Home "Outcomes" (Win the spec. Keep the margin.) — directly below the hero. */
+.outcomes, .outcomes * { box-sizing: border-box; min-width: 0; }
+.outcomes {
+  background: #fff;
+  color: #13213c;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  padding-block: clamp(64px, 8vw, 116px);
+}
+.outcomes-in { width: min(1240px, 100% - 40px); margin-inline: auto; }
+.outcomes h2 {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  color: inherit; /* keep #13213c: the site sets a colour on every heading */
+}
+.outcomes-grid {
+  list-style: none;
+  padding: 0;
+  margin: clamp(40px, 4.6vw, 64px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+.outcomes-grid > li {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 34px;
+  background: linear-gradient(165deg, #f6ead8, #fbf5ea);
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s;
+}
+.outcomes-grid > .o-approvals { background: linear-gradient(165deg, #e2ebf8, #f1f5fc); }
+.outcomes-grid > .o-samples { background: linear-gradient(165deg, #e0f0e5, #f2f8f4); }
+.outcomes-grid > li:hover { transform: translateY(-6px); box-shadow: 0 34px 54px -30px #101b3766; }
+.o-text { padding: 26px 16px 24px; }
+.outcomes h3 { margin: 0 0 8px; font-size: clamp(21px, 1.65vw, 24px); line-height: 1.2; font-weight: 700; letter-spacing: -.03em; color: inherit; }
+.outcomes p { margin: 0; font-size: 18px; line-height: 1.5; color: #46506a; text-wrap: balance; }
+
+/* pictures */
+.o-pic { position: relative; overflow: hidden; aspect-ratio: 1 / .86; border-radius: 24px; background: #e6e6e2; isolation: isolate; }
+.o-pic img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.o-pic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #13213c14; pointer-events: none; }
+
+/* 1. the fixture lights up and stays in the spec from design to build */
+.o-bar {
+  position: absolute; left: 14px; right: 14px; bottom: 14px;
+  display: flex; justify-content: space-between;
+  padding: 8px 15px 8px 9px; border-radius: 99px; background: #fffffff2;
+}
+.o-bar i { position: absolute; left: 24px; right: 60px; top: 50%; height: 2px; margin-top: -1px; background: #d9dee8; }
+.o-bar i::after { content: ""; position: absolute; inset: 0; background: #1f7a54; transform-origin: 0 0; }
+.o-bar span { position: relative; display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; background: #fff; padding-right: 7px; }
+.o-bar span:last-child { padding: 0 0 0 1px; }
+.o-bar span::before {
+  content: ""; width: 22px; height: 22px; flex: none; border-radius: 50%;
+  background: #1f7a54 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain;
+}
+
+/* 2. the dark room lights up: see the o-light animation below */
+
+/* 3. a drawing becomes the finished fixture, with nothing shipped */
+.o-line { position: absolute; top: 0; bottom: 0; left: 100%; width: 2px; background: #e0a24a; box-shadow: 0 0 22px 5px #f0b86099; opacity: 0; }
+.o-tag { position: absolute; left: 14px; bottom: 14px; display: grid; border-radius: 99px; background: #fffffff2; font-size: 14px; font-weight: 600; }
+.o-tag span { grid-area: 1 / 1; padding: 8px 15px; white-space: nowrap; }
+.o-tag span:first-child { opacity: 0; }
+
+/* the scenes play once when the section comes into view, and again on hover */
+@media (prefers-reduced-motion: no-preference) {
+  .o-wait .o-bar i::after { transform: scaleX(0); }
+  .o-wait .o-bar span::before { transform: scale(.55); filter: grayscale(1) brightness(1.7); }
+  .o-wait.o-approvals img { filter: brightness(.3) saturate(.5); }
+  .o-wait .o-lit { opacity: 0; }
+  .o-wait .o-twin { clip-path: inset(0 100% 0 0); }
+  .o-wait .o-tag span:first-child { opacity: 1; }
+  .o-wait .o-tag span:last-child { opacity: 0; }
+
+  .o-play .o-pic img { animation: o-drift 7s cubic-bezier(.2, .6, .2, 1) both; }
+  .o-play .o-pic .o-lit { animation: o-drift 7s cubic-bezier(.2, .6, .2, 1) both, o-show 2.4s .6s cubic-bezier(.45, 0, .2, 1) both; }
+  .o-play .o-bar i::after { animation: o-grow 2.4s .5s cubic-bezier(.6, 0, .3, 1) both; }
+  .o-play .o-bar span::before { animation: o-tick .5s cubic-bezier(.2, 1.5, .4, 1) both; }
+  .o-play .o-bar span:nth-of-type(1)::before { animation-delay: .4s; }
+  .o-play .o-bar span:nth-of-type(2)::before { animation-delay: 1.5s; }
+  .o-play .o-bar span:nth-of-type(3)::before { animation-delay: 2.7s; }
+  .o-play.o-approvals .o-pic img { animation: o-light 3s .5s cubic-bezier(.45, 0, .2, 1) both; }
+  .o-play.o-samples .o-pic img { animation: none; }
+  .o-play.o-samples .o-pic .o-twin { animation: o-wipe 2.6s .9s cubic-bezier(.6, 0, .3, 1) both; }
+  .o-play .o-line { animation: o-line 2.6s .9s cubic-bezier(.6, 0, .3, 1) both; }
+  .o-play .o-tag span:first-child { animation: o-hide .5s 2.3s both; }
+  .o-play .o-tag span:last-child { animation: o-show .5s 2.5s both; }
+}
+@keyframes o-drift { from { transform: scale(1.09); } to { transform: none; } }
+@keyframes o-grow { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes o-tick { from { transform: scale(.55); filter: grayscale(1) brightness(1.7); } to { transform: none; filter: none; } }
+@keyframes o-light { from { filter: brightness(.3) saturate(.5); } to { filter: none; } }
+@keyframes o-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes o-line { 0% { left: 0; opacity: 0; } 8%, 88% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes o-hide { from { opacity: 1; } to { opacity: 0; } }
+@keyframes o-show { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 940px) {
+  .outcomes-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; width: min(520px, 100%); margin-inline: auto; }
+}

@@ -1,10 +1,10 @@
 /**
- * Helpers for the "Book a 30-min briefing" slot picker.
+ * Helpers for the "Book a 30-min demo" slot picker.
  * Everything is computed in the visitor's own time zone; the chosen slot is
  * sent to the backend as an ISO/UTC string plus the visitor's IANA tz name.
  */
 
-export const BRIEFING_ACTION = 'Book a 30-min briefing';
+export const BRIEFING_ACTION = 'Book a 30-min demo';
 
 export const ROLE_OPTIONS = ['CEO', 'CRO / VP Sales', 'CFO', 'CIO / IT', 'CMO / Marketing', 'Other'];
 export const SKU_RANGE_OPTIONS = ['1–100', '100–400', '400–1,000', '1,000+', 'Not sure yet'];

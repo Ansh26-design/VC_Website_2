@@ -4,6 +4,8 @@ import { useSelector } from 'react-redux';
 import { FileText, Sparkles, Sun } from 'lucide-react';
 import Container from '../../Components/UI/Container';
 import PilotSegments from '../../Components/PilotSegments/PilotSegments';
+import SixStepsSection from '../../Components/SixStepsSection/SixStepsSection';
+import UseCasesExplorer from '../../Components/UseCasesExplorer/UseCasesExplorer';
 import { ASSETS_URL } from '../../Common/constants';
 import type { RootState } from '../../Redux/Store';
 import { useDocumentMetadata } from '../../utils/useDocumentMetadata';
@@ -39,6 +41,8 @@ type ReferenceLink = {
 
 const sidebarLinks = [
   { label: 'Introduction', target: 'introduction' },
+  { label: 'Six steps', target: 'six-steps' },
+  { label: 'Use cases', target: 'use-cases' },
   { label: 'Reconstruction', target: 'reconstruction' },
   { label: 'Business case', target: 'business-case' },
   { label: 'Onboarding', target: 'onboarding' },
@@ -772,6 +776,32 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                   </motion.div>
                 </AnimatePresence>
               </div>
+            </section>
+
+            {/* Six steps (moved from the home page) */}
+            <section id="six-steps" className="spaces365-section spaces365-six-steps">
+              <SixStepsSection
+                onSelect={(tabLabel) =>
+                  logAnalyticsEvent('button_click', {
+                    button_name: `spaces365_six_steps_tab_${tabLabel}`,
+                    button_type: 'engagement_control',
+                    page_path: window.location.pathname,
+                  })
+                }
+              />
+            </section>
+
+            {/* Use cases: Light every space, your way (moved from the home page) */}
+            <section id="use-cases" className="spaces365-section spaces365-use-cases">
+              <UseCasesExplorer
+                onTrack={(label) =>
+                  logAnalyticsEvent('button_click', {
+                    button_name: `spaces365_use_cases_${label}`,
+                    button_type: 'engagement_control',
+                    page_path: window.location.pathname,
+                  })
+                }
+              />
             </section>
 
             {/* Reconstruction */}

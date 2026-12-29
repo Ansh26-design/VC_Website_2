@@ -7,7 +7,7 @@ import './bookDemo.css';
 
 const AGENDA = [
   { minutes: 15, text: 'A fixture like yours, lit in a real space' },
-  { minutes: 10, text: 'Choose 1–3 SKUs for your free Proof Twin' },
+  { minutes: 10, text: 'Agree the pilot scope and next step' },
   { minutes: 5, text: 'Agree the pilot scope and next date' },
 ];
 
@@ -21,8 +21,8 @@ export default function BookDemo() {
           {/* Left: what happens in the 30 minutes, and who you meet */}
           <div className="book-demo__intro">
             <h1 className="book-demo__title">
-              {/* Same words as BRIEFING_ACTION; '30-min' is kept on one line */}
-              Book a <span className="book-demo__nowrap">30-min</span> briefing
+              {/* Same words as BRIEFING_ACTION */}
+              Book a 30-min demo
             </h1>
             <p className="book-demo__sub">
               In 30 minutes you&apos;ll see a fixture like yours lit in a real space, and agree the scope of your pilot.

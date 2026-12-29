@@ -55,7 +55,7 @@ router.post("/api/book-demo", async (req: Request, res: Response) => {
   if (isBlockedBookingDate(date)) {
     return res.status(400).send({
       code: "BLOCKED_DATE",
-      message: "That day is not available for a briefing. Please pick another weekday.",
+      message: "That day is not available for a demo session. Please pick another weekday.",
     });
   }
 
