@@ -267,25 +267,21 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
   },
   '/pricing': {
     path: '/pricing',
-    title: 'Pricing | Priced to Your Catalog. Proven Before You Scale | Spaces365 | VisCommerce',
+    title: 'Pricing | Four Stages, From a Free Proof to Your Full Catalog | Spaces365 | VisCommerce',
     description:
-      'Spaces365 turns your lighting catalog into approved, specifiable lit spaces. See how investment is built, four stages from Founding Pilot to Global Enterprise, and 100% Founding Pilot credit.',
+      'See your own fixtures lit in a sample room at no charge, then choose a pilot with a fixed price, a fixed scope and a fee that counts toward roll-out. Four stages for lighting manufacturers in the United States and Canada.',
     keywords:
-      'Spaces365 pricing, lighting catalog digitization pricing, Founding Pilot credit, Proof Twin, SKU band pricing, enterprise lighting SaaS, VisCommerce',
+      'Spaces365 pricing, lighting catalog digitization pricing, lighting pilot, Proof, digital twin lighting fixtures, lighting manufacturers, VisCommerce',
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Service',
-          name: 'Spaces365 Enterprise Catalog Digitization & Pricing',
+          name: 'Spaces365 for lighting manufacturers',
           description:
-            'Priced to your catalog across four clear stages from Founding Pilot ($9,500, 25 SKUs, 1 project, 30 days, 100% credited to roll-out) to Global Enterprise (1,000+ SKUs).',
+            'Four stages, from a no-charge Proof of 1–3 fixtures in a sample room to a full-catalog engagement, with a pilot fee that counts toward roll-out when you sign within 90 days of the readout.',
           url: 'https://viscommerce.com/pricing',
-          provider: {
-            '@type': 'Organization',
-            name: 'VisCommerce',
-            url: 'https://viscommerce.com',
-          },
+          provider: { '@type': 'Organization', name: 'VisCommerce', url: 'https://viscommerce.com' },
         },
         {
           '@type': 'FAQPage',
@@ -293,54 +289,36 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
           mainEntity: [
             {
               '@type': 'Question',
-              name: 'Will this win us more specifications and bids?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'The pilot is designed to answer this with your own data. We agree outcome KPIs with your sponsor before kickoff, then report against them at the readout.'
-              }
+              name: "Will this win us more specifications?",
+              acceptedAnswer: { '@type': 'Answer', text: "The pilot answers that with your own quotes. We agree targets before kickoff and report against them." },
             },
             {
               '@type': 'Question',
-              name: 'What will it cost, when, and are there surprises?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'The Founding Pilot is $9,500: 25 SKUs, 1 project, 30 days. After that, investment is a one-time catalog build, an annual platform fee and optional render packs. Project cost and subscription are shown separately, the pilot fee is credited in full to roll-out when you sign within 90 days of the readout, and founding customers receive a written price lock.'
-              }
+              name: "What are we committing to?",
+              acceptedAnswer: { '@type': 'Answer', text: "$15,000 over three months, for 25 SKUs and three live projects. The scope and end date are in writing before we start." },
             },
             {
               '@type': 'Question',
-              name: 'Will reps and agents actually use it?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Approvers and viewers are priced low or free, so agents and reps can join without a licence debate. Shared rooms let a designer and a specifier review the same lit space together.'
-              }
+              name: "Will reps and agents use it?",
+              acceptedAnswer: { '@type': 'Answer', text: "It opens in a browser with nothing to install, and we train your reps and designers during the pilot." },
             },
             {
               '@type': 'Question',
-              name: 'Does it fit our site, brand and assets?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Spaces365 embeds in your existing web experience and you own 100% of your twins. Your catalog, your brand, your data.'
-              }
+              name: "Will our products look right?",
+              acceptedAnswer: { '@type': 'Answer', text: "We match shape, size and material. Nothing goes live until your team signs it off." },
             },
             {
               '@type': 'Question',
-              name: 'Is a young vendor safe, and what about lock-in?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Single sign-on, data privacy controls and IFC export are standard, and exit terms are written into the agreement. Your twins stay portable.'
-              }
+              name: "What about security and lock-in?",
+              acceptedAnswer: { '@type': 'Answer', text: "Single sign-on and access by role. You own your twins and can export them in open formats, including IFC." },
             },
             {
               '@type': 'Question',
-              name: 'What about contract, timeline and support?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'A mutual NDA comes first. The pilot runs on a fixed timeline with a defined conversion window, and support is scoped into each stage.'
-              }
-            }
-          ]
-        }
+              name: "What do you need from us?",
+              acceptedAnswer: { '@type': 'Answer', text: "One sponsor, 25 SKUs with their files, three open projects and today’s baseline figures." },
+            },
+          ],
+        },
       ],
     },
   },

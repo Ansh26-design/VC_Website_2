@@ -8,9 +8,11 @@ import { navData } from './navData';
 import './nav.css';
 import type { RootState } from '../../Redux/Store';
 import { logAnalyticsEvent } from '../../GoogeAnalytics';
+import { useOverHero } from './useOverHero';
 
 const MobileNav = () => {
   const dark = useSelector((state: RootState) => state.themeSlice.dark);
+  const overHero = useOverHero();
   const { isTablet } = useSelector((state: RootState) => state.tabletSlice);
   const [menuOpen, setMenuOpen] = useState<'block' | 'none'>('none');
   const navigate = useNavigate();
@@ -43,7 +45,7 @@ const MobileNav = () => {
 
   return (
     <div
-      className={`topnav ${dark ? 'mobilenavDark' : 'mobilenavLight'}`}
+      className={`topnav ${dark ? 'mobilenavDark' : 'mobilenavLight'}${overHero && menuOpen === 'none' ? ' nav--over-hero' : ''}`}
       id="top-navbar"
     >
       <div
@@ -66,7 +68,7 @@ const MobileNav = () => {
           style={{ display: 'block', height: '100%' }}
         >
           <img
-            src={dark ? Logolight : Logodark}
+            src={dark || (overHero && menuOpen === 'none') ? Logolight : Logodark}
             alt="VisCommerce"
             width={243}
             height={60}

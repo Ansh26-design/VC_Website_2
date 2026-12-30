@@ -9,11 +9,10 @@ import { logAnalyticsEvent } from '../../GoogeAnalytics';
 import type { RootState } from '../../Redux/Store';
 import { useDocumentMetadata } from '../../utils/useDocumentMetadata';
 import { ROUTES_METADATA } from '../../Common/routesMetadata';
-import GaussianSplatViewer from '../../Components/GaussianSplatViewer/GaussianSplatViewer';
 import Spaces365Outcomes from './Spaces365Outcomes';
-import CommercialRetrofit from '../../Components/CommercialRetrofit/CommercialRetrofit';
+import GaussianSplatViewer from '../../Components/GaussianSplatViewer/GaussianSplatViewer';
+import Spaces365Hero from '../../Components/spaces365Hero/Spaces365Hero.jsx';
 import Spaces365WhyFilm from './Spaces365WhyFilm';
-import Spaces365Pilot from './Spaces365Pilot';
 import Spaces365Closing from './Spaces365Closing';
 import { HiTrophy, HiBolt, HiBanknotes, HiShieldCheck } from 'react-icons/hi2';
 import './Home.css';
@@ -138,12 +137,6 @@ const whySlides: WhySlide[] = [
   },
 ];
 
-const heroBullets = [
-  { prefix: '', text: 'Win more specs' },
-  { prefix: '', text: 'Faster approvals' },
-  { prefix: '', text: 'Cut sample & mockup costs' },
-];
-
 const complianceItems = [
   { id: 'ala', name: 'American Lighting Association', logo: ASSETS_URL.COMPLIANCE_ALA },
   { id: 'cie', name: 'International Commission on Illumination', logo: ASSETS_URL.COMPLIANCE_CIE, subtitle: 'Compliance' },
@@ -184,12 +177,17 @@ const trackHomepageButtonClick = (
 
 const useImagePreload = (sources: string[]) => {
   useEffect(() => {
-    const imgs = sources.map((src) => {
-      const img = new Image();
-      img.src = src;
-      return img;
-    });
+    // wait a few seconds, so the hero's own images and 3D code load first
+    let imgs: HTMLImageElement[] = [];
+    const timer = window.setTimeout(() => {
+      imgs = sources.map((src) => {
+        const img = new Image();
+        img.src = src;
+        return img;
+      });
+    }, 4000);
     return () => {
+      window.clearTimeout(timer);
       imgs.forEach((img) => {
         img.src = '';
       });
@@ -250,103 +248,25 @@ const useSwipe = (onSwipeLeft: () => void, onSwipeRight: () => void) => {
 };
 
 /* ----------------------------------------------------------------------------
- * Hero
+ * Second screen: the empty room becomes the 3D walkthrough (residential)
  * ------------------------------------------------------------------------- */
 
-const Hero = ({
-  onPlayVideo,
-}: {
-  onPlayVideo: (url: string, title?: string) => void;
-}) => {
-  const navigate = useNavigate();
-  const [heroTab, setHeroTab] = useState<'residential' | 'commercial'>('residential');
-
-  return (
-    <Container>
-      <section className="home-hero">
-        <div className="home-hero__media">
-          <div className="home-hero__tabs" role="tablist" aria-label="Project type">
-            {(['residential', 'commercial'] as const).map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                role="tab"
-                aria-selected={heroTab === tab}
-                className={`home-hero__tab${heroTab === tab ? ' is-active' : ''}`}
-                onClick={() => setHeroTab(tab)}
-              >
-                {tab === 'residential' ? 'Residential' : 'Commercial'}
-              </button>
-            ))}
-          </div>
-          <div className="home-hero__view" hidden={heroTab !== 'residential'}>
-            <GaussianSplatViewer variant="hero" />
-          </div>
-          <div className="home-hero__view" hidden={heroTab !== 'commercial'}>
-            <CommercialRetrofit active={heroTab === 'commercial'} />
-          </div>
-        </div>
-        <div className="home-hero__text">
-          <h1 className="home-hero__title">
-            Your luminaires, <span className="home-hero__title-accent">lit</span> in your{" "}
-            <br />
-            customer&apos;s space.
-          </h1>
-          <ul className="home-hero__bullets">
-            {heroBullets.map((bullet, idx) => (
-              <li key={idx} className="home-bullet">
-                <svg className="home-hero__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="8 12.5 11 15.5 16 9.5" />
-                </svg>
-                <span>
-                  {bullet.prefix && (
-                    <strong className="home-bullet__prefix">{bullet.prefix} &ndash; </strong>
-                  )}
-                  {bullet.text}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <div className="home-hero__actions">
-            <button
-              type="button"
-              className="home-btn home-btn--primary"
-              onClick={() => {
-                trackHomepageButtonClick('Book a 30-min demo', 'hero', { destination: '/book-demo' });
-                navigate('/book-demo');
-              }}
-            >
-              Book a 30-min demo
-            </button>
-            <button
-              type="button"
-              className="home-hero__video"
-              onClick={() => {
-                trackHomepageButtonClick('Watch a 2-min overview', 'hero');
-                onPlayVideo(HERO_OVERVIEW_VIDEO_URL, 'Watch a 2-min overview');
-              }}
-            >
-              <span className="home-hero__video-play" aria-hidden="true">▶</span>
-              <span>Watch a 2-min overview</span>
-            </button>
-            {/* <button
-              type="button"
-              className="home-hero__video"
-              onClick={() => {
-                trackHomepageButtonClick('Watch explainer video', 'hero');
-                onPlayVideo(HERO_EXPLAINER_VIDEO_URL, 'Residential New Construction Explainer Video');
-              }}
-            >
-              <span className="home-hero__video-play">▶</span>
-              <span>Watch explainer video</span>
-            </button> */}
-          </div>
-        </div>
-      </section>
-    </Container>
-  );
-};
+const RoomToTwinSection = () => (
+  <section className="home-room" aria-labelledby="home-room-title">
+    <div className="home-room__in">
+      <div className="home-room__panel">
+      <p className="home-room__eyebrow">Residential</p>
+      <h2 id="home-room-title">
+        From empty room to <span className="home-room__accent">approved spec</span>, in one view.
+      </h2>
+      <p className="home-room__sub">
+        Your fixtures, lit in a real room, so every decision-maker sees the result before anything is built.
+      </p>
+      <GaussianSplatViewer variant="hero" />
+      </div>
+    </div>
+  </section>
+);
 
 /* ----------------------------------------------------------------------------
  * Outcomes Section (Tabbed Market Segments)
@@ -2576,6 +2496,7 @@ const Home = () => {
   useDocumentMetadata(ROUTES_METADATA['/']);
 
   const dark = useSelector((state: RootState) => state.themeSlice.dark);
+  const navigate = useNavigate();
   const [activeVideo, setActiveVideo] = useState<{ url: string; title: string } | null>(null);
 
   useImagePreload([
@@ -2621,11 +2542,17 @@ const Home = () => {
 
   return (
     <main className={`home ${dark ? 'home--dark' : 'home--light'}`}>
-      <Hero
-        onPlayVideo={(url, title) =>
-          setActiveVideo({ url, title: title || 'Spaces365 video' })
-        }
+      <Spaces365Hero
+        onBook={() => {
+          trackHomepageButtonClick('Book a 30-min demo', 'hero', { destination: '/book-demo' });
+          navigate('/book-demo');
+        }}
+        onOverview={() => {
+          trackHomepageButtonClick('Watch a 2-min overview', 'hero');
+          setActiveVideo({ url: HERO_OVERVIEW_VIDEO_URL, title: 'Watch a 2-min overview' });
+        }}
       />
+      <RoomToTwinSection />
       <Spaces365Outcomes />
       <Spaces365WhyFilm />
       <OutcomesSection
@@ -2633,7 +2560,6 @@ const Home = () => {
           setActiveVideo({ url, title: title || 'Spaces365 video' })
         }
       />
-      <Spaces365Pilot />
       {/* <ProblemSection /> */}
       {/* <IndustryUseCases /> */}
       <HomeFaqSection />

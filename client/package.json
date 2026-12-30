@@ -30,7 +30,8 @@
     "react-router-dom": "^7.16.0",
     "react-select": "^5.10.2",
     "react-timezone-select": "^3.3.3",
-    "react-toastify": "^11.1.0"
+    "react-toastify": "^11.1.0",
+    "three": "^0.180.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",

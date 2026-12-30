@@ -7,12 +7,14 @@ import { navData } from './navData';
 import './nav.css';
 import type { RootState } from '../../Redux/Store';
 import { logAnalyticsEvent } from '../../GoogeAnalytics';
+import { useOverHero } from './useOverHero';
 
 export const Nav = () => {
   const dark = useSelector((state: RootState) => state.themeSlice.dark);
+  const overHero = useOverHero();
 
   return (
-    <Container id="top-navbar">
+    <Container id="top-navbar" className={overHero ? 'nav--over-hero' : undefined}>
       <nav
         className="desktop-nav"
         style={{ display: 'flex', alignItems: 'center', maxWidth: '1448px', margin: '0 auto' }}
@@ -30,7 +32,7 @@ export const Nav = () => {
           }}
         >
           <img
-            src={dark ? Logolight : Logodark}
+            src={dark || overHero ? Logolight : Logodark}
             alt="VisCommerce"
             className="VC_logo"
             width={243}

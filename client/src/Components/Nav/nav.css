@@ -337,3 +337,27 @@ nav {
   padding: 10px;
   padding-left: 20px;
 }
+
+/* ---------- Home page only: header over the interactive hero (transparent, light text) ----------
+   The header keeps its place in the page; the hero is pulled up underneath it, so nothing jumps
+   when the header turns solid again after the hero. */
+main.home > .vc-hero { margin-top: calc(-1 * var(--nav-h, 80px)); margin-bottom: var(--home-gap, clamp(72px, 8vw, 112px)); }
+#top-navbar.nav--over-hero { background: transparent; position: relative; z-index: 60; }
+#top-navbar.nav--over-hero .nav-li,
+#top-navbar.nav--over-hero .nav-li a,
+#top-navbar.nav--over-hero .nav-li-dropdown__label { color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, .45); }
+/* phone / tablet header */
+.topnav.nav--over-hero { background: transparent !important; color: #fff !important; }
+.topnav.nav--over-hero .Logo-container,
+.topnav.nav--over-hero p.icon { background: transparent !important; border-bottom: 0; }
+.topnav.nav--over-hero p.icon svg path { fill: #fff; }
+
+/* Small laptops and tablets in landscape: keep the whole menu on one line */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .desktop-nav { gap: 22px; }
+  .nav-list { flex-wrap: nowrap; column-gap: 12px; font-size: 14px !important; }
+  .nav-li { white-space: nowrap; }
+  .desktop-nav .VC_logo { width: 150px; height: auto; }
+  .nav-content { gap: 12px; }
+  #contact { padding: 8px 16px; white-space: nowrap; }
+}

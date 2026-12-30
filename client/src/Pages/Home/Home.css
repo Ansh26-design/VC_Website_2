@@ -5090,3 +5090,60 @@ main.home .closing {
   /* the "Generate With Spaces365" pill hangs below the cards: leave room for it above the tagline */
   .home-hero__media { height: 50dvh; margin-bottom: 34px; }
 }
+
+/* Second screen: empty room -> 3D walkthrough */
+.home-room { margin-bottom: var(--home-gap, clamp(72px, 8vw, 112px)); }
+.home-room__in { width: min(1240px, 100% - 48px); margin-inline: auto; }
+.home-room h2 {
+  margin: 0 auto;
+  max-width: 22ch;
+  text-align: center;
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--c-navy);
+  text-wrap: balance;
+}
+.home-room__accent { color: var(--c-red); }
+.home-room__sub {
+  margin: 16px auto clamp(32px, 4vw, 52px);
+  max-width: 46ch;
+  text-align: center;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--home-muted, #5b6475);
+}
+
+/* Second screen, polished: one soft champagne panel with a golden glow, same family as the cards below */
+.home-room__panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(36px, 5vw, 72px) clamp(20px, 4vw, 64px) clamp(44px, 5.5vw, 80px);
+  border-radius: clamp(24px, 3vw, 40px);
+  background: linear-gradient(160deg, #f6ebd9, #fbf6ec);
+  box-shadow: inset 0 0 0 1px rgba(20, 33, 61, 0.06), 0 40px 80px -48px rgba(120, 80, 20, 0.35);
+}
+.home-room__panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: min(760px, 90%);
+  height: 520px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(70% 75% at 100% 0, rgba(242, 181, 68, 0.38) 0%, rgba(246, 200, 140, 0.2) 35%, rgba(255, 255, 255, 0) 75%);
+}
+.home-room__eyebrow {
+  margin: 0 0 14px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-red);
+}
+.home-room__panel .gaussian-splat-viewer--split { padding-bottom: 28px; }
+.home-room__panel .splat-compare__join-line { border-color: rgba(20, 33, 61, 0.12); }
+.home-room__panel .gaussian-splat-viewer:not(.gaussian-splat-viewer--split) { border: 0; border-radius: 20px; }
