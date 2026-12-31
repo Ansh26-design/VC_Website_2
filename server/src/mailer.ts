@@ -1,4 +1,5 @@
 import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
+import { buildDemoEmailInput, renderDemoEmail } from "./emails/demoConfirmation";
 
 // ---------------------------------------------------------------------------
 // Amazon SES configuration
@@ -30,13 +31,15 @@ type MailOptions = {
   subject: string;
   html: string;
   text?: string;
+  replyTo?: string[];
 };
 
-const sendMail = async ({ from = MAIL_FROM, to, subject, html, text }: MailOptions) => {
+const sendMail = async ({ from = MAIL_FROM, to, subject, html, text, replyTo }: MailOptions) => {
   return sesClient.send(
     new SendEmailCommand({
       FromEmailAddress: from,
       Destination: { ToAddresses: to },
+      ...(replyTo?.length ? { ReplyToAddresses: replyTo } : {}),
       Content: {
         Simple: {
           Subject: { Data: subject, Charset: "UTF-8" },
@@ -237,8 +240,8 @@ export const sendBookADemoMail_Template = async (data: any): Promise<{ success: 
       `, // html body
       }
     );
-    // sending mail to the users
-    const sendUserMail = sendMail(
+    // sending mail to the users: the previous template, kept so we can switch back (USE_NEW_DEMO_EMAIL=false)
+    const sendLegacyUserMail = () => sendMail(
       {
         from: MAIL_FROM, // sender address
         to: [data.email], // list of receivers
@@ -402,6 +405,9 @@ export const sendBookADemoMail_Template = async (data: any): Promise<{ success: 
     `, // html body
       }
     );
+    // New confirmation email (src/emails/demoConfirmation.ts). Set USE_NEW_DEMO_EMAIL=false to send the previous one.
+    const useNew = String(process.env.USE_NEW_DEMO_EMAIL ?? "true").toLowerCase() !== "false";
+    const sendUserMail = useNew ? sendNewDemoConfirmation(data) : sendLegacyUserMail();
     await Promise.all([sendOfficialMail, sendUserMail]);
     console.log("Emails sent successfully.");
     return { success: true };
@@ -410,6 +416,16 @@ export const sendBookADemoMail_Template = async (data: any): Promise<{ success: 
     console.error("Error sending emails:", error);
     return { success: false };
   }
+};
+
+/** The new confirmation. Refuses to send a broken email: a missing date, time or link throws before anything is sent. */
+export const sendNewDemoConfirmation = async (data: any, to?: string) => {
+  const input = buildDemoEmailInput(data);
+  const email = renderDemoEmail(input);
+  if (/{{|}}/.test(email.html) || /{{|}}/.test(email.text)) throw new Error("Demo email still has an unfilled placeholder");
+  const address = to || String(data?.email || "").trim();
+  if (!address) throw new Error("Demo booking has no email address");
+  return sendMail({ to: [address], subject: email.subject, html: email.html, text: email.text, replyTo: ["info@viscommerce.com"] });
 };
 
 function formatTimeAMPM(timeStr: string): string {

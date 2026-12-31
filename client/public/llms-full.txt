@@ -95,11 +95,12 @@ Spaces365 fundamentally transforms this process:
 
 ## 5. Pricing and Catalog Onboarding Framework
 
-VisCommerce calibrates commercial investment around catalog SKU sizing, modular variant multipliers, and CAD/photometric complexity rather than arbitrary fixed monthly seat tiers:
+VisCommerce prices Spaces365 in four stages, each with its own price and limits. All prices are in US dollars:
 
-- **Tailored Catalog Scoping:** Pricing is calibrated directly to your exact SKU footprint, modular variant structure, and photometric data availability to maximize Return on Experience (ROX).
-- **Strategic Pilot Program (25 to 100 SKUs):** We recommend to start with a targeted pilot on their newest or highest-margin fixture families, validating conversion lift and sales velocity before full catalog rollout.
-- **Modular Component & Finish Multipliers:** Fixtures sharing a common chassis or core geometry (e.g., powder-coat finishes, CCT variants, interchangeable optical lenses) are discounted via variant multipliers rather than priced as full independent 3D models.
+- **Proof (no charge):** 1–3 SKUs in 5–7 business days with CAD files, shown in 1 sample room, for qualified manufacturers.
+- **Pilot ($15,000, or $5,000 a month):** 25 SKUs, 3 live projects, 3 months. The full $15,000 counts toward roll-out if you sign within 90 days of the readout.
+- **Growth ($45,000, or $7,500 a month):** 100 SKUs, 10 live projects, 6 months.
+- **Full catalog (custom):** Selected catalog SKUs, 12 or more live projects, 1 year or more, priced by catalog scope.
 - **Turnkey Data Ingestion:** Accepts standard 3D CAD (STEP, IGES, SolidWorks, Rhino, DWG), Autodesk Revit BIM families, 2D dimensional specification cut sheets, and standard IES / LDT photometric test files. Where CAD is unavailable, AI reconstructs 3D geometries directly from photography.
 - **100% Intellectual Property (IP) Ownership:** Manufacturers retain exclusive ownership of all 3D assets, textures, optical materials, and photometric configurations, protected under strict mutual Non-Disclosure Agreements (NDAs).
 - **Flexible Embed & Integration:** High-performance, web-native embed options including standard responsive WebGL iframes, React/Vue components, and mobile SDKs—integrating into Shopify, Magento, Salesforce Commerce Cloud, WooCommerce, or enterprise portals with zero end-user plugin requirements.

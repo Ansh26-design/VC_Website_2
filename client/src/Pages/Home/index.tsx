@@ -11,6 +11,7 @@ import { useDocumentMetadata } from '../../utils/useDocumentMetadata';
 import { ROUTES_METADATA } from '../../Common/routesMetadata';
 import Spaces365Outcomes from './Spaces365Outcomes';
 import GaussianSplatViewer from '../../Components/GaussianSplatViewer/GaussianSplatViewer';
+import Spaces365Plan from './Spaces365Plan';
 import Spaces365Hero from '../../Components/spaces365Hero/Spaces365Hero.jsx';
 import Spaces365WhyFilm from './Spaces365WhyFilm';
 import Spaces365Closing from './Spaces365Closing';
@@ -647,7 +648,7 @@ export const OutcomesSection = ({
  * ------------------------------------------------------------------------- */
 
 /* ----------------------------------------------------------------------------
- * Business case (CEO & CFO) + 30-day pilot banner
+ * Business case (CEO & CFO) + pilot banner
  * ------------------------------------------------------------------------- */
 
 const BUSINESS_CASE_BENEFITS = [
@@ -706,15 +707,15 @@ export const BusinessCaseSection = () => {
 
         <div className="home-pilot-banner">
           <div className="home-pilot-banner__badge" aria-hidden="true">
-            <span className="home-pilot-banner__badge-number">30</span>
-            <span className="home-pilot-banner__badge-label">DAY PILOT</span>
+            <span className="home-pilot-banner__badge-number">3</span>
+            <span className="home-pilot-banner__badge-label">MONTH PILOT</span>
           </div>
           <div className="home-pilot-banner__copy">
             <p className="home-pilot-banner__headline">
-              Start with a 30-day Founding Pilot on your own catalog.
+              Start with a no-charge Proof, then a 3-month Pilot on your own fixtures.
             </p>
             <p className="home-pilot-banner__subtext">
-              The pilot fee is 100% credited to roll-out when you sign within 90 days of the read-out.
+              The full $15,000 counts toward roll-out if you sign within 90 days of the readout.
             </p>
           </div>
           <button
@@ -1408,11 +1409,11 @@ const faqGroups: FaqGroup[] = [
     items: [
       {
         id: 'faq-pilot-cost',
-        question: 'What does a pilot cost and what do we get in 30 days?',
+        question: 'What does a pilot cost and what do we get in 3 months?',
         answer: (
           <>
             Your own products become photometrically accurate 3D models in a real project space.
-            The Founding Pilot is $9,500 for 25 SKUs, 1 project and 30 days. The fee is credited in full to roll-out when you sign within 90 days of the read-out. See the{' '}
+            The Pilot is $15,000 for 25 SKUs, 3 live projects and 3 months, and the full fee counts toward roll-out if you sign within 90 days of the readout. See the{' '}
             <Link
               to="/pricing"
               className="home-faq__card-link"
@@ -1455,7 +1456,7 @@ const faqGroups: FaqGroup[] = [
         question: 'How much does it cost?',
         answer: (
           <>
-            The Founding Pilot is $9,500 for 25 SKUs, 1 project and 30 days. It is credited in full to roll-out when you sign within 90 days of the read-out. Roll-out is priced by SKUs and spaces. See the{' '}
+            Proof is free: your first 1–3 fixtures, lit in a sample room. The Pilot is $15,000 for 25 SKUs, 3 live projects and 3 months, and the full fee counts toward roll-out if you sign within 90 days of the readout. Growth is $45,000 for 100 SKUs and 10 live projects over 6 months. Full catalog is priced by catalog scope. See the{' '}
             <Link
               to="/pricing"
               className="home-faq__card-link"
@@ -2560,6 +2561,7 @@ const Home = () => {
           setActiveVideo({ url, title: title || 'Spaces365 video' })
         }
       />
+      <Spaces365Plan />
       {/* <ProblemSection /> */}
       {/* <IndustryUseCases /> */}
       <HomeFaqSection />

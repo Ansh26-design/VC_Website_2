@@ -653,22 +653,22 @@ const WhitepaperPage: React.FC = () => {
         <div className="xb-in">
           <div className="xb-kicker">The plan</div>
           <h2>
-            Prove it on <span className="xb-red">one project first.</span>
+            Prove it on <span className="xb-red">your own fixtures first.</span>
           </h2>
-          <p className="xb-intro">Start with one or two model homes and the SKUs you want builders to see.</p>
+          <p className="xb-intro">Start with a no-charge Proof of 1–3 fixtures, then a Pilot on live projects.</p>
           <div className="xb-grid xb-grid--3">
-            <Card k="Step 1 · 30 min" title="Demo session" pill="Is there a fit?">
-              <p>A sample lit space and your questions.</p>
+            <Card k="Step 1 · No charge" title="Proof" pill="Is there a fit?">
+              <p>1–3 SKUs in 5–7 business days with CAD files, for qualified manufacturers.</p>
             </Card>
-            <Card k="Step 2 · 30 days" title="Founding Pilot" pill="Are the agreed KPIs met?">
-              <p>25 SKUs · 1 project. You receive your Proof Twin. $9,500.</p>
+            <Card k="Step 2 · $15,000" title="Pilot" pill="Are the agreed KPIs met?">
+              <p>25 SKUs, 3 live projects, 3 months.</p>
             </Card>
             <Card k="Step 3" title="Roll-out" pill="Fee credited">
-              <p>Pilot fee credited in full when you sign within 90 days of the pilot readout.</p>
+              <p>The full $15,000 counts toward roll-out if you sign within 90 days of the readout.</p>
             </Card>
           </div>
           <div className="xb-chips">
-            {['Founding price lock', 'NDA before any file', 'You own your twins', 'IFC export', 'Runs in a browser', 'Founder is your contact'].map((c) => (
+            {['NDA before any file', 'You own your twins', 'Runs in a browser'].map((c) => (
               <span key={c}>{c}</span>
             ))}
           </div>

@@ -84,3 +84,67 @@ section.vc-hero,.vc-hero{position:relative;width:100%;max-width:none;min-height:
 }
 @media(min-width:600px) and (max-aspect-ratio:6/5){.vc-hero #vc-hero.vc-low{--sh:58vw}.vc-hero #vc-panel{left:auto;right:16px;bottom:16px;width:340px}}
 @media(max-height:760px) and (min-width:761px){.vc-hero #vc-copy p{display:none}.vc-hero #vc-moods{top:78px}}
+
+/* ---------- View in 3D ---------- */
+.vc-hero .vc-v3btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 20px;border-radius:12px;background:#fff;color:#14110d;font-weight:600;font-size:15px;white-space:nowrap;border:0;transition:background .2s,transform .2s}
+.vc-hero .vc-v3btn:hover{background:#f1ede7}
+.vc-hero .vc-v3btn[hidden]{display:none}
+.vc-hero .vc-v3btn svg{width:20px;height:20px;flex:none}
+.vc-hero #vc-v3b{position:absolute;left:0;top:0;z-index:3}
+.vc-hero #vc-v3b.vc-v3btn:not([hidden]){animation:vc-v3in .5s both}
+@keyframes vc-v3in{from{opacity:0}to{opacity:1}}
+.vc-hero .vc-booting #vc-v3b,.vc-hero .vc-zoomed #vc-v3b{opacity:0;pointer-events:none}
+.vc-hero .vc-v3p{width:100%;margin:0 0 12px}
+@media(max-width:760px),(max-aspect-ratio:6/5){
+ .vc-hero #vc-v3l{position:relative;height:var(--sh);margin-top:calc(-1*var(--sh));pointer-events:none}
+ .vc-hero #vc-v3b{left:50%;top:auto;bottom:18px;transform:translateX(-50%)!important;pointer-events:auto}
+}
+/* the 3D view */
+.vc-hero #vc-v3{position:absolute;inset:0;z-index:20;visibility:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.vc-hero #vc-v3:active{cursor:grabbing}
+.vc-hero .vc-v3 #vc-v3{visibility:visible}
+.vc-hero .vc-v3 #vc-copy,.vc-hero .vc-v3 #vc-tabs,.vc-hero .vc-v3 #vc-moods,.vc-hero .vc-v3 #vc-spots,.vc-hero .vc-v3 #vc-v3l,.vc-hero .vc-v3 #vc-panel,.vc-hero .vc-v3 #vc-hint,.vc-hero .vc-v3 .vc-shade{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.vc-hero .vc-v3top{position:absolute;left:0;right:0;top:0;padding:96px clamp(16px,3.4vw,56px) 56px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;background:linear-gradient(180deg,rgba(6,5,4,.86),rgba(6,5,4,.55) 55%,rgba(6,5,4,0));opacity:0;transition:opacity .5s}
+.vc-hero .vc-v3t{max-width:30em}
+.vc-hero .vc-v3t h2{margin:0;font-size:clamp(22px,2.2vw,30px);line-height:1.15;letter-spacing:-.02em;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.vc-hero .vc-v3t p{margin:6px 0 0;color:var(--soft);font-size:15px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.vc-hero .vc-v3back{flex:none;min-height:44px;padding:0 18px;border-radius:12px;background:rgba(18,14,12,.72);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(10px);font-weight:600;font-size:14px;color:#fff}
+.vc-hero .vc-v3back:hover{border-color:#fff}
+.vc-hero #vc-v3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;pointer-events:none;background:linear-gradient(0deg,rgba(6,5,4,.8),rgba(6,5,4,0));opacity:0;transition:opacity .5s}
+.vc-hero .vc-v3in #vc-v3::after{opacity:1}
+.vc-hero .vc-v3in .vc-v3top{opacity:1}
+.vc-hero .vc-v3bar{position:absolute;z-index:1;left:0;right:0;margin-inline:auto;bottom:clamp(14px,3vh,32px);transform:translateY(10px);width:max-content;max-width:calc(100% - 24px);display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:10px 14px;padding:10px 14px;border-radius:20px;background:rgba(15,11,9,.78);border:1px solid var(--line);backdrop-filter:blur(16px);opacity:0;transition:opacity .5s,transform .5s}
+.vc-hero .vc-v3in .vc-v3bar{opacity:1;transform:none}
+.vc-hero .vc-v3pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);font-size:14px;font-weight:600}
+.vc-hero .vc-v3pill svg{width:18px;height:18px}
+.vc-hero .vc-v3pill[aria-pressed=true]{background:#fff;color:#14110d;border-color:#fff}
+.vc-hero .vc-v3zoom{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px}
+.vc-hero .vc-v3zoom button{width:44px;height:44px;font-size:22px;line-height:1;font-weight:500}
+.vc-hero .vc-v3zoom button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.vc-hero .vc-v3zoom output{min-width:46px;text-align:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.vc-hero .vc-v3deg{display:flex;align-items:center;gap:12px;flex:1 1 220px;min-width:200px;max-width:300px}
+.vc-hero .vc-v3deg output{width:46px;text-align:right;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.vc-hero #vc-ang{margin:0;flex:1}
+.vc-hero #vc-ang::-webkit-slider-runnable-track{height:20px;border-radius:5px;background:linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/calc(100%/36) 100%,rgba(255,255,255,.1)}
+.vc-hero #vc-ang::-moz-range-track{height:20px;border-radius:5px;background:linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/calc(100%/36) 100%,rgba(255,255,255,.1)}
+.vc-hero #vc-ang::-webkit-slider-thumb{width:8px;height:26px;margin-top:-3px;border-radius:3px;background:#fff}
+.vc-hero #vc-ang::-moz-range-thumb{width:8px;height:26px;border-radius:3px;background:#fff}
+.vc-hero #vc-v3f{display:flex;gap:6px}
+.vc-hero #vc-v3f button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;padding:0}
+.vc-hero #vc-v3f i{width:26px;height:26px;border-radius:50%;background:var(--c);border:1px solid rgba(255,255,255,.4);box-shadow:0 0 0 3px transparent;transition:box-shadow .2s}
+.vc-hero #vc-v3f button[aria-pressed=true] i{box-shadow:0 0 0 3px rgba(15,11,9,1),0 0 0 4.5px #fff}
+.vc-hero #vc-hero.vc-narrow .vc-v3bar{bottom:auto;top:calc(var(--sh) + 8px)}
+.vc-hero #vc-hero.vc-narrow .vc-v3top{padding-bottom:36px}
+@media(max-width:760px),(max-aspect-ratio:6/5){
+ .vc-hero .vc-v3top{padding-top:92px}
+ .vc-hero .vc-v3bar{flex-wrap:wrap;gap:8px;padding:10px;width:calc(100% - 20px);bottom:10px}
+ .vc-hero .vc-v3deg{flex:1 1 100%;max-width:none;order:5}
+ .vc-hero .vc-v3pill{padding:0 12px}
+}
+section.vc-hero.vc-v3open,.vc-hero.vc-v3open{z-index:50}
+.vc-hero .vc-v3pill{white-space:nowrap}
+
+/* the rest of the hero fades out and back, it does not blink */
+.vc-hero #vc-tabs,.vc-hero #vc-moods,.vc-hero #vc-v3l,.vc-hero #vc-spots button,.vc-hero #vc-hint{transition:opacity .45s ease,visibility 0s}
+.vc-hero .vc-v3 #vc-tabs,.vc-hero .vc-v3 #vc-moods,.vc-hero .vc-v3 #vc-v3l,.vc-hero .vc-v3 #vc-spots button,.vc-hero .vc-v3 #vc-hint{transition:opacity .45s ease,visibility 0s linear .45s}
+.vc-hero #vc-v3{will-change:contents}

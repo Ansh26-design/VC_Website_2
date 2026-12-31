@@ -45,7 +45,7 @@ export const CSUITE_ROLES: CsuiteRole[] = [
     bullets: [
       'Your fixtures appear in the owner’s real room, not on a cut sheet.',
       'Compete on how the space looks and performs, not on price.',
-      'Start with a 30-day Founding Pilot on 25 of your SKUs.',
+      'Start with a no-charge Proof, then a 3-month Pilot on 25 of your SKUs.',
     ],
     image: '/images/c-suite/ceo.webp',
     imageAlt: 'New-build kitchen and great room at dusk, lit by glass pendants and downlights',
@@ -55,10 +55,10 @@ export const CSUITE_ROLES: CsuiteRole[] = [
     id: 'cfo',
     label: 'CFO',
     bookingRole: 'CFO',
-    line: 'A 30-day Founding Pilot, its fee fully credited to roll-out.',
+    line: 'A $15,000 Pilot, its fee fully credited to roll-out.',
     bullets: [
       'KPIs and an executive sponsor agreed before kickoff.',
-      'A fixed pilot fee, credited in full to roll-out when you sign within 90 days.',
+      'A fixed pilot fee, credited in full to roll-out when you sign within 90 days of the readout.',
       'Fewer physical samples and mock-ups to make and ship.',
     ],
     image: '/images/c-suite/cfo.webp',

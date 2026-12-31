@@ -22,7 +22,7 @@ type Segment = {
 };
 
 /**
- * Pilot plan per market segment. Week ranges follow the Founding Pilot stage
+ * Pilot plan per market segment. Week ranges follow the Pilot stage (3 months)
  * on the pricing page. No result numbers: targets are agreed with
  * each client before kickoff.
  */
@@ -40,17 +40,17 @@ const SEGMENTS: Segment[] = [
     ],
     steps: [
       {
-        weeks: 'Week 1',
+        weeks: 'Weeks 1–2',
         title: 'Kickoff',
-        text: 'We agree the targets with you and pick one or two model homes and the SKUs to show.',
+        text: 'We agree the targets with you and pick the model homes and the SKUs to show.',
       },
       {
-        weeks: 'Weeks 2–3',
+        weeks: 'Weeks 2–4',
         title: 'Build',
         text: 'We build the lit model homes from your IES data and product files.',
       },
       {
-        weeks: 'Week 4',
+        weeks: 'Weeks 4–12',
         title: 'Run and read out',
         text: 'Your team uses them with live buyers, and we report against the targets.',
       },
@@ -69,17 +69,17 @@ const SEGMENTS: Segment[] = [
     ],
     steps: [
       {
-        weeks: 'Week 1',
+        weeks: 'Weeks 1–2',
         title: 'Kickoff',
         text: 'We agree the targets with you and pick two or three live retrofit bids.',
       },
       {
-        weeks: 'Weeks 2–3',
+        weeks: 'Weeks 2–4',
         title: 'Build',
         text: 'We twin the existing spaces and light them with your fixtures.',
       },
       {
-        weeks: 'Week 4',
+        weeks: 'Weeks 4–12',
         title: 'Run and read out',
         text: 'Your reps present them to owners, and we report against the targets.',
       },
@@ -98,17 +98,17 @@ const SEGMENTS: Segment[] = [
     ],
     steps: [
       {
-        weeks: 'Week 1',
+        weeks: 'Weeks 1–2',
         title: 'Kickoff',
-        text: 'We agree the targets with you and pick one or two live street or site projects.',
+        text: 'We agree the targets with you and pick the live street or site projects.',
       },
       {
-        weeks: 'Weeks 2–3',
+        weeks: 'Weeks 2–4',
         title: 'Build',
         text: 'We build the night scenes from your IES data, poles and spacing.',
       },
       {
-        weeks: 'Week 4',
+        weeks: 'Weeks 4–12',
         title: 'Run and read out',
         text: 'Your team reviews them with the city or site owner, and we report against the targets.',
       },
@@ -241,7 +241,7 @@ const PilotSegments = ({ className }: PilotSegmentsProps) => {
         ))}
 
         <p className="pilot-seg__footnote">
-          Week ranges are typical for a Founding Pilot of 25 SKUs and start after kickoff. We agree every target
+          Week ranges are typical for a Pilot of 25 SKUs and 3 live projects over 3 months, and start after kickoff. We agree every target
           with you before kickoff and report only what your pilot measures.
         </p>
       </div>

@@ -10,6 +10,7 @@ root.innerHTML=`<div id="vc-hero">
   <div id="vc-stage"></div>
   <div class="vc-shade" id="vc-shade"></div>
 <div id="vc-spots"></div>
+  <div id="vc-v3l"><button class="vc-v3btn" id="vc-v3b" type="button" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16.5 6v8L10 17.5 3.5 14V6L10 2.5Zm0 0v7.5m0 0 6.5-4M10 10 3.5 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><span>View in 3D</span></button></div>
   <section id="vc-copy">
     <h1>Your luminaires, lit in your customer’s space.</h1>
     <div>
@@ -25,11 +26,25 @@ root.innerHTML=`<div id="vc-hero">
     <header><h2 id="vc-pn"></h2><button class="vc-sw" id="vc-sw" role="switch" aria-checked="true" aria-label="On or off"></button></header>
     <p id="vc-pd"></p>
     <div id="vc-fin" role="group" aria-label="Finish"></div>
+    <button class="vc-v3btn vc-v3p" id="vc-p3d" type="button" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16.5 6v8L10 17.5 3.5 14V6L10 2.5Zm0 0v7.5m0 0 6.5-4M10 10 3.5 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><span>View in 3D</span></button>
     <label for="vc-dim">Brightness<output id="vc-dimo"></output></label><input id="vc-dim" type="range" min="1" max="100">
     <label for="vc-cct">Color temperature<output id="vc-ccto"></output></label><input id="vc-cct" type="range" min="2700" max="5000" step="100">
     <div class="vc-row"><button id="vc-next">Next light</button><button id="vc-back">Full view</button></div>
   </aside>
   <div id="vc-hint" role="status"></div>
+  <div id="vc-v3" role="dialog" aria-label="3D view" aria-hidden="true">
+    <div class="vc-v3top">
+      <div class="vc-v3t"><h2 id="vc-v3n"></h2><p id="vc-v3d"></p></div>
+      <button class="vc-v3back" id="vc-v3x" type="button">Back to scene</button>
+    </div>
+    <div class="vc-v3bar">
+      <button class="vc-v3pill" id="vc-spin" type="button" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-2-4.7M16.5 3.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>360° spin</button>
+      <div class="vc-v3zoom" role="group" aria-label="Zoom"><button type="button" id="vc-zm" aria-label="Zoom out">−</button><output id="vc-zv">1.0×</output><button type="button" id="vc-zp" aria-label="Zoom in">+</button></div>
+      <div class="vc-v3deg"><output id="vc-degv">0°</output><input id="vc-ang" type="range" min="0" max="359" step="1" value="0" aria-label="Rotation angle in degrees"></div>
+      <div id="vc-v3f" role="group" aria-label="Finish"></div>
+      <button class="vc-sw" id="vc-v3s" type="button" role="switch" aria-checked="true" aria-label="Light on or off"></button>
+    </div>
+  </div>
   <div id="vc-tabs" role="tablist" aria-label="Market"></div>
 </div>`;
 root.addEventListener('click',e=>{const a=e.target.closest('[data-a]'),f=a&&(a.dataset.a==='book'?onBook:onOverview);if(f&&!e.metaKey&&!e.ctrlKey){e.preventDefault();f(e)}},{signal:off.signal});
@@ -87,6 +102,11 @@ backyard:{low:1,size:[1600,850],vp:[1189,444],f:1100,home:[790,985],m:1,tex:['ya
  {id:'pool',n:'Pool and waterfall',d:'Underwater floods and a lit sheer descent.',at:[1000,600],v:[1090,590,720],hit:[1200,640,330,110],t:.4},
  {id:'gar',n:'Garden spots',d:'Small spikes hidden in the ornamental grasses.',at:[205,560],v:[270,560,620],hit:[180,570,150,80],t:1.45}],
  moods:[['Evening',[1,1,1,1,1,1,1,1],2700],['Dinner',[.5,.85,1,.7,.7,.45,.45,.35],2700],['Night swim',[.45,.4,0,.25,.2,.6,1,.2],2700],['All off',[0,0,0,0,0,0,0,0],0]]}};
+SCENES.residential.d3=['Three-ring chandelier','Three opal rings of soft ambient light.'];
+SCENES.commercial.d3=['Opal dome lamp','Soft light at desk height, in three finishes.'];
+SCENES.street.d3=['LED street light','Light placed where the road needs it.'];
+SCENES.backyard.d3=['Path bollard','Low, glare-free light along the walkway.'];
+SCENES.commercial.lfin=[['Brass','#c99b4a',.3],['Black','#1c1c1e',.45],['Nickel','#bdbab4',.25]];
 const FIN0=[['Gold','#e2b85c',.27],['Black','#1b1a1a',.42],['Nickel','#b9b6b0',.2]];
 const NAMES=['Residential','Commercial','Street','Backyard'];
 let FIN,SC,LIGHTS,MOODS,st,W,H,VX,VY,F,key_='residential';
@@ -109,10 +129,11 @@ let focus=-1,hintT;
 const hint=(t,ms=2600)=>{$('hint').textContent=t;$('hint').classList.add('vc-on');clearTimeout(hintT);hintT=setTimeout(()=>$('hint').classList.remove('vc-on'),ms)};
 function paint(){
   LIGHTS.forEach((l,i)=>$('spots').children[i].dataset.on=st[l.id].on?1:0);
+  if(v3.on)syncV3();
   if(focus<0)return;const l=LIGHTS[focus],s=st[l.id];
   $('pn').textContent=l.n;$('pd').textContent=l.d;$('sw').setAttribute('aria-checked',s.on);
   $('dim').value=Math.round(s.dim*100);$('dimo').textContent=s.on?Math.round(s.dim*100)+'%':'Off';
-  $('cct').value=s.k;$('ccto').textContent=s.k+' K';$('fin').style.display=l.id==='ch'?'':'none';
+  $('cct').value=s.k;$('ccto').textContent=s.k+' K';const fl=finFor(l);$('fin').style.display=fl?'':'none';if(fl)finBtns($('fin'),l,false);$('p3d').hidden=l.id!==D3[key_];
 }
 const unmood=()=>[...$('moods').children].forEach(b=>b.setAttribute('aria-pressed',false));
 function go(i){focus=i;hero.classList.toggle('vc-zoomed',i>=0);cv?.classList.toggle('vc-drag',i===0);spinT=0;paint();aim();if(i===0)hint(SC.drag||'Drag to rotate the chandelier')}
@@ -125,9 +146,10 @@ $('sw').onclick=()=>{const s=st[LIGHTS[focus].id];s.on=!s.on;unmood();paint();ki
 $('dim').oninput=e=>{const s=st[LIGHTS[focus].id];s.dim=e.target.value/100;s.on=true;unmood();paint();kick()};
 $('cct').oninput=e=>{st[LIGHTS[focus].id].k=+e.target.value;unmood();paint();kick()};
 $('next').onclick=()=>go((focus+1)%LIGHTS.length);$('back').onclick=()=>go(-1);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&focus>=0)go(-1)},{signal:off.signal});
-$('fin').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('fin').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
-  const f=FIN[b.dataset.f];metal.color.set(f[1]);metal.roughness=f[2];kick()};
+addEventListener('keydown',e=>{
+  if(v3.on){if(e.key==='Escape'){e.preventDefault();close3d()}else if(e.key==='+'||e.key==='=')zoomTo(v3.zoom*1.2);else if(e.key==='-'||e.key==='_')zoomTo(v3.zoom/1.2);else if(e.key==='0')zoomTo(1);return}
+  if(e.key==='Escape'&&focus>=0)go(-1)},{signal:off.signal});
+$('fin').onclick=e=>{const b=e.target.closest('button');if(b&&focus>=0)setFin(LIGHTS[focus],+b.dataset.f)};
 
 /* ---------- renderer ---------- */
 let R,cv;try{R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});cv=R.domElement;stage.append(cv)}catch(e){stage.innerHTML=`<img src="${assetBase}room-lo.webp" alt="Living room at dusk">`;stage.classList.add('vc-on');hero.classList.remove('vc-booting');return()=>{off.abort();root.replaceChildren()}}
@@ -242,9 +264,43 @@ const NEAR=new T.Group();
   for(let i=0;i<3;i++)add(new T.BoxGeometry(.176,.005,.176),metal,.8+i*.037);
   const o=add(new T.CylinderGeometry(.016,.016,.006,24),wire,.69);o.rotation.x=Math.PI/2;o.position.z=.101;g.scale.set(.74,1,.74);
 }
+/* ---------- opal dome lamp: six on the commercial desks ---------- */
+const lampMetal=new T.MeshStandardMaterial({color:'#c99b4a',metalness:1,roughness:.3,side:T.DoubleSide});
+const uD={lv:{value:0},c:{value:new T.Vector3(1,1,1)},room:{value:.25}};
+const dome=new T.ShaderMaterial({uniforms:uD,side:T.DoubleSide,vertexShader:lens.vertexShader,
+ fragmentShader:`varying vec3 n,v;uniform float lv,room;uniform vec3 c;void main(){float f=abs(dot(normalize(n),normalize(v)));float up=normalize(n).y*.5+.5;
+ vec3 off=mix(vec3(.60,.58,.55),vec3(.92,.90,.86),f)*(.34+.5*room)+vec3(.02,.03,.05)*up*.4;
+ vec3 on=mix(vec3(1.,.64,.28),vec3(1.,.965,.89),smoothstep(.04,.7,f))*c;
+ float m=smoothstep(0.,.5,lv);vec3 o=mix(off,min(on,1.)*(.5+.5*lv),m);gl_FragColor=vec4(pow(o,vec3(1./2.2)),1.);}`});
+const domeW=white.clone();
+const LG=(()=>{ // metres: total 0.42, dome r 0.18 h 0.17 from y 0.25, egg body 0.23 high, widest 0.0775 a little above the middle
+  const bp=[V(0,0),V(.034,0),V(.04,.004)];
+  for(let i=0;i<=26;i++){const y=.006+.223*i/26,t=y-.13,b=t<0?.13:.1;bp.push(V(.0775*Math.sqrt(Math.max(0,1-(t/b)**2)),y))}
+  bp.push(V(.0125,.232),V(.0125,.262));
+  const dp=[];for(let i=0;i<=30;i++){const a=i/30*Math.PI/2;dp.push(V(.18*Math.cos(a),.25+.17*Math.sin(a)))}
+  const rim=new T.TorusGeometry(.1795,.0042,10,80);rim.rotateX(Math.PI/2);rim.translate(0,.25,0);
+  return{body:new T.LatheGeometry(bp,72),dome:new T.LatheGeometry(dp,80),rim};
+})();
+const makeLamp=()=>{const g=new T.Group();g.add(new T.Mesh(LG.body,lampMetal),new T.Mesh(LG.dome,dome),new T.Mesh(LG.rim,dome));return g};
+const LAMPS=new T.Group();
+{
+  const CS=SCENES.commercial,[CX,CY]=CS.vp,P3=(x,y,d)=>new T.Vector3((x-CX)*d/CS.f,(CY-y)*d/CS.f,-d);
+  const shadow=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying vec2 u;void main(){float r=length((u-.5)*vec2(1.,1.5))*2.;gl_FragColor=vec4(0.,0.,0.,smoothstep(1.,.1,r)*.4);}'});
+  const occ=new T.MeshBasicMaterial({colorWrite:false});
+  // scene pixels and pixels per metre of the six bases, the same numbers as the photo
+  [[1466,690,248],[1856,692,248],[1279.5,600,120],[1545,599,122],[1754,598,122],[1210,574,88]].forEach(([x,y,s])=>{
+    const g=makeLamp();g.position.copy(P3(x,y,CS.f/s));
+    const sh=new T.Mesh(new T.PlaneGeometry(.3,.2),shadow);sh.rotation.x=-Math.PI/2;sh.position.y=.0015;sh.renderOrder=1;g.add(sh);LAMPS.add(g)});
+  // invisible depth-only shapes: the chair hides the base of lamp 2, the desk partition hides lamps 4 and 5
+  const hide=(pts,s)=>{const d=CS.f/s-.2,m=new T.Mesh(new T.ShapeGeometry(new T.Shape(pts.map(([x,y])=>new T.Vector2((x-CX)*d/CS.f,(CY-y)*d/CS.f)))),occ);m.position.z=-d;m.renderOrder=-1;LAMPS.add(m)};
+  hide([[1822,676],[1858,675],[1884,677.5],[1896,684],[1906,700],[1906,730],[1822,730]],248);
+  hide([[1492,590.6],[1600,590.6],[1600,640],[1492,640]],122);
+  hide([[1702,590.4],[1810,590.4],[1810,640],[1702,640]],122);
+}
 const sun=new T.DirectionalLight('#9db8ff',0);sun.position.set(-4,6,8);S3.add(sun);
 const fog=new T.Fog('#2c3040',30,170);
-for(const k in FIX)S3.add(FIX[k]);
+for(const k in FIX)S3.add(FIX[k]);S3.add(LAMPS);
 const key=new T.PointLight('#ffd9a0',0,0,1.4);key.position.set(.12,1.4,-5.2);S3.add(key);
 
 /* ---------- view ---------- */
@@ -257,11 +313,12 @@ function aim(){if(!view){view=fit(homeView());return}
   from=[...view];to=fit(v);vt=calm?1:0;if(calm)view=to;kick()}
 function size(){cw=stage.clientWidth||1;chh=stage.clientHeight||1;R.setPixelRatio(dpr);R.setSize(cw,chh,false);
   const q=Math.max(.5,Math.min(1,900/(cw*dpr))),w=Math.max(8,cw*dpr*q|0),h=Math.max(8,chh*dpr*q|0);g0.setSize(w,h);g1.setSize(w>>1,h>>1);g2.setSize(w>>1,h>>1);g3.setSize(w>>2,h>>2);
-  view=null;vt=1;aim();if(focus>=0){aim();view=to;vt=1}kick()}
+  view=null;vt=1;aim();if(focus>=0){aim();view=to;vt=1}
+  isN=narrow();hero.classList.toggle('vc-narrow',isN);const w2=Math.max(8,cw*dpr*.5|0),h2=Math.max(8,chh*dpr*.5|0);gS.setSize(w2,h2);gF.setSize(w2,h2);gA.setSize(w2>>1,h2>>1);gB.setSize(w2>>1,h2>>1);if(v3.on){draw();capture()}kick()}
 const kick=()=>{if(!raf&&ready&&!dead)raf=requestAnimationFrame(tick)};
 
 function tick(now){
-  raf=0;const dt=Math.min(.05,(now-last)/1000||.016);let busy=false;
+  raf=0;const dt=Math.min(.05,(now-last)/1000||.016),rdt=Math.min(.25,(now-last)/1000||.016);let busy=false;
   if(now-last<120&&last){slow=slow*.92+(now-last)*.08;if(slow>30&&dpr>.8){dpr=Math.max(.8,dpr*.8);slow=14;size()}}last=now;
   if(vt<1&&to){vt=Math.min(1,vt+dt/1.15);const e=vt<.5?4*vt**3:1-((-2*vt+2)**3)/2;const lw=Math.exp(Math.log(from[2])+(Math.log(to[2])-Math.log(from[2]))*e);
     const k=Math.abs(to[2]-from[2])>1?(lw-from[2])/(to[2]-from[2]):e;view=[from[0]+(to[0]-from[0])*k,from[1]+(to[1]-from[1])*k,lw];busy=true}
@@ -270,32 +327,171 @@ function tick(now){
   spin+=(spinT-spin)*(1-Math.exp(-dt*(focus===0?9:2.2)));if(near(spin,spinT,.001))busy=true;
   LIGHTS.forEach((l,i)=>{const s=st[l.id],g=(s.on?s.dim:0)*(now-born>s.boot?1:0);s.cur+=(g-s.cur)*(1-Math.exp(-dt*(now-born<5200?3.2:7)));s.ck+=(s.k-s.ck)*(1-Math.exp(-dt*9));
     if(near(s.cur,g,.002)||near(s.ck,s.k,4)||now-born<s.boot)busy=true;const p=s.cur**1.6;uR.lv.value[i].copy(tint(s.ck)).multiplyScalar(p)});
+  if(v3.on){stepV3(rdt);if(v3.on){setU();drawV3();kick()}return}
   draw();if(busy)kick();
 }
-function draw(){
+function setU(){
+  const c=st.ch,lv=c.cur**1.3,tc=tint(c.ck,.27),rm=st.cove?st.cove.cur*.5+c.cur*.35+(st.acc||st.down).cur*.15:.25+.45*c.cur;
+  uL.lv.value=c.cur;uL.c.value.copy(tc);uL.room.value=rm;fix.visible=true;S3.environmentIntensity=.12+1.5*rm;key.intensity=3.2*lv;key.color.setRGB(tc.x,.82*tc.y,.55*tc.z);
+  const far=!!SC.fog;S3.fog=far?fog:null;sun.intensity=far?.9:key_==='backyard'?2.4:0;if(far){key.intensity=0;S3.environmentIntensity=.7+1.6*c.cur;const p=st.pat;uC.lv.value=lv;uC.c.value.set(1,.78,.48).multiply(tc);
+    lens2.uniforms.lv.value=p.cur;lens2.uniforms.c.value.copy(tint(p.ck,.27));white2.uniforms.c.value.set(1,.78,.48).multiply(tint(p.ck,.27)).multiplyScalar(p.cur**1.3*.8)}
+  white.uniforms.c.value.set(1,.78,.48).multiply(tc).multiplyScalar(lv);
+  const tk=st.task;if(tk){const tt=tint(tk.ck,.27);uD.lv.value=tk.cur;uD.c.value.copy(tt);uD.room.value=rm;domeW.uniforms.c.value.set(1,.78,.48).multiply(tt).multiplyScalar(tk.cur**1.3*.9)}
+}
+function draw(tgt){
   const a=cw/chh,w=view[2],h=w/a,x0=view[0]-w/2,y0=view[1]-h/2,amp=(focus>=0?.035:.055)*(SC.sway||1),pin=SC.pin||6,cx=px*amp,cy=py*amp*.45;
   uR.rect.value.set(x0,y0,x0+w,y0+h);uR.cam.value.set(cx,-cy);
   const n=.1,k=n/F;cam.projectionMatrix.makePerspective((x0-VX)*k,(x0+w-VX)*k,(VY-y0)*k,(VY-y0-h)*k,n,200);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
   // eye moves, view stays pinned on the chandelier plane, exactly as the photo warp does
   const e=cam.projectionMatrix.elements;cam.matrixWorld.makeTranslation(cx,cy,0);cam.matrixWorldInverse.copy(cam.matrixWorld).invert();e[8]-=e[0]*cx/pin;e[9]-=e[5]*cy/pin;
   if(key_==='street')NEAR.rotation.y=spin;else fix.rotation.y=spin+px*.05;
-  const c=st.ch,lv=c.cur**1.3,tc=tint(c.ck,.27),rm=st.cove?st.cove.cur*.5+c.cur*.35+(st.acc||st.down).cur*.15:.25+.45*c.cur;
-  uL.lv.value=c.cur;uL.c.value.copy(tc);uL.room.value=rm;fix.visible=true;S3.environmentIntensity=.12+1.5*rm;key.intensity=3.2*lv;key.color.setRGB(tc.x,.82*tc.y,.55*tc.z);
-  const far=!!SC.fog;S3.fog=far?fog:null;sun.intensity=far?.9:key_==='backyard'?2.4:0;if(far){key.intensity=0;S3.environmentIntensity=.7+1.6*c.cur;const p=st.pat;uC.lv.value=lv;uC.c.value.set(1,.78,.48).multiply(tc);
-    lens2.uniforms.lv.value=p.cur;lens2.uniforms.c.value.copy(tint(p.ck,.27));white2.uniforms.c.value.set(1,.78,.48).multiply(tint(p.ck,.27)).multiplyScalar(p.cur**1.3*.8)}
-  white.uniforms.c.value.set(1,.78,.48).multiply(tc).multiplyScalar(lv);
-  const glows=[];fix.traverse(m=>{if(!m.isMesh)return;const a=m.material===lens,b=m.material===lens2;if(a||b){glows.push(m);m.userData.m=m.material;m.material=a?white:white2}else m.visible=false});
+  setU();
+  const grp=key_==='commercial'?[fix,LAMPS]:[fix],glows=[];grp.forEach(G=>G.traverse(m=>{if(!m.isMesh)return;const w=m.material===lens?white:m.material===lens2?white2:m.material===dome?domeW:null;if(w){glows.push(m);m.userData.m=m.material;m.material=w}else m.visible=false}));
   R.setRenderTarget(g0);R.setClearColor(0,1);R.clear();R.render(S3,cam);
-  fix.traverse(m=>{if(m.isMesh)m.visible=true});glows.forEach(m=>m.material=m.userData.m);
+  grp.forEach(G=>G.traverse(m=>{if(m.isMesh)m.visible=true}));glows.forEach(m=>m.material=m.userData.m);
   const pass=(src,dst,dx,dy)=>{uB.t.value=src.texture;uB.d.value.set(dx,dy);R.setRenderTarget(dst);R.render(blur,flat)};
   const z=1/w; // blur radius follows the zoom
   pass(g0,g2,z*1.5,0);pass(g2,g1,0,z*1.5*a);
   pass(g1,g2,z*9,0);pass(g2,g3,0,z*9*a);
-  R.setRenderTarget(null);uG.c.value.setScalar(.85);
-  R.clear();R.render(room,flat);R.render(S3,cam);R.render(glow,flat);
-  LIGHTS.forEach((l,i)=>{const X=(l.at[0]-x0)/w*cw,Y=(l.at[1]-y0)/h*chh,b=$('spots').children[i],v=X>16&&X<cw-16&&Y>70&&Y<chh-20;b.style.transform=`translate(${X}px,${Y}px)`;b.style.visibility=v?'':'hidden'});
+  R.setRenderTarget(tgt||null);uG.c.value.setScalar(.85);
+  R.clear();R.render(room,flat);
+  if(tgt){const lo=hideLift?liftObj():null;if(lo)lo.visible=false;R.setRenderTarget(gF);R.setClearColor(0,0);R.clear();R.render(S3,cam);R.setClearColor(0,1);if(lo)lo.visible=true;R.setRenderTarget(tgt);R.render(enc,flat)}else R.render(S3,cam);
+  R.render(glow,flat);
+  if(tgt)return;
+  const PS=[];LIGHTS.forEach((l,i)=>{const X=(l.at[0]-x0)/w*cw,Y=(l.at[1]-y0)/h*chh,b=$('spots').children[i],v=X>16&&X<cw-16&&Y>70&&Y<chh-20;b.style.transform=`translate(${X}px,${Y}px)`;b.style.visibility=v?'':'hidden';PS[i]={X,Y,v}});place3d(PS);
 }
 
+/* ---------- 3D view: one light lifted onto a turntable ---------- */
+const D3={residential:'ch',commercial:'task',street:'ch',backyard:'ch'};
+const d3i=()=>LIGHTS.findIndex(l=>l.id===D3[key_]);
+const finIdx={m:0,l:0},finMat=l=>key_==='commercial'&&l.id==='task'?lampMetal:metal,finFor=l=>l.id==='ch'?FIN:key_==='commercial'&&l.id==='task'?SC.lfin:null,finSel=l=>finMat(l)===lampMetal?finIdx.l:finIdx.m;
+function setFin(l,i){const f=finFor(l)[i],m=finMat(l);if(m===lampMetal)finIdx.l=i;else finIdx.m=i;m.color.set(f[1]);m.roughness=f[2];paint();kick()}
+const finBtns=(el,l,swatch)=>{const fl=finFor(l),sel=finSel(l),sig=key_+l.id+sel+(swatch?'s':'p');if(el.dataset.sig===sig)return;el.dataset.sig=sig;
+  el.innerHTML=fl.map((f,i)=>`<button type="button" data-f="${i}" aria-pressed="${i===sel}" ${swatch?`aria-label="${f[0]}" title="${f[0]}"`:''} style="--c:${f[1]}"><i></i>${swatch?'':f[0]}</button>`).join('')};
+const v3={on:false,dir:0,tp:0,ang:0,vel:0,autoV:0,auto:!calm,tilt:.2,zoom:1,zs:1,drag:false,scrub:false,idx:-1,obj:null,start:new T.Vector3(),ss:.24,opener:null};
+const S4=new T.Scene(),cam4=new T.PerspectiveCamera(30,1,.1,80),liftG=new T.Group(),spinG=new T.Group(),TT=new T.Group(),o3={};
+S4.add(liftG);liftG.add(spinG);spinG.add(TT);
+const ttMat=new T.MeshStandardMaterial({color:'#100f0e',metalness:.6,roughness:.34,transparent:true}),rimMat=new T.MeshBasicMaterial({color:'#f0b46a',transparent:true}),tickMat=new T.MeshBasicMaterial({color:'#b89466',transparent:true});
+{const t=new T.Mesh(new T.CylinderGeometry(1.2,1.26,.16,96),ttMat);t.position.y=-.08;TT.add(t);
+ const r=new T.Mesh(new T.TorusGeometry(1.19,.006,8,220),rimMat);r.rotation.x=Math.PI/2;r.position.y=.001;TT.add(r);
+ const gs={big:new T.BoxGeometry(.012,.003,.1),mid:new T.BoxGeometry(.007,.003,.06),sm:new T.BoxGeometry(.006,.003,.035)};
+ for(let i=0;i<72;i++){const k=i%6===0?'big':i%2===0?'mid':'sm',len=gs[k].parameters.depth,a=i*Math.PI/36,rr=1.145-len/2,m=new T.Mesh(gs[k],tickMat);m.position.set(Math.sin(a)*rr,.002,Math.cos(a)*rr);m.rotation.y=a;TT.add(m)}}
+const key4=new T.PointLight('#ffdcae',0,0,1.6),fill4=new T.DirectionalLight('#ffffff',.55);fill4.position.set(-3,5,4);S4.add(key4,fill4);
+let studio=null;
+const studioEnv=()=>{if(studio)return studio;const sc=new T.Scene();sc.background=new T.Color('#0b0a09');
+  const panel=(w,h,x,y,z,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(i,i,i*.95),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);sc.add(m)};
+  panel(9,3.2,0,7,1,5);panel(2,6,-7,2,3,3.4);panel(2,6,7,2,-2,3);panel(6,2,0,3,-8,2.6);panel(9,1.4,0,-3,5,.7);
+  const p=new T.PMREMGenerator(R);studio=p.fromScene(sc,.03).texture;p.dispose();return studio};
+const gS=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4}),gF=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4}),gA=RT(),gB=RT();
+const uEnc={t:{value:gF.texture}};
+const enc=full('precision highp float;varying vec2 q;uniform sampler2D t;void main(){vec4 c=texture2D(t,q);gl_FragColor=vec4(pow(max(c.rgb/max(c.a,1e-4),0.),vec3(1./2.2)),c.a);}',uEnc,{transparent:true});
+let hideLift=false;
+const liftObj=()=>key_==='street'?NEAR:key_==='commercial'?LAMPS.children[0]:fix;
+const uBG={a:{value:gS.texture},b:{value:gB.texture},p:{value:0}};
+const bgq=full('precision highp float;varying vec2 q;uniform sampler2D a,b;uniform float p;void main(){vec3 s=texture2D(a,q).rgb,l=texture2D(b,q).rgb;gl_FragColor=vec4(mix(s,l*.3,p),1.);}',uBG);
+const ease=t=>t<.5?4*t**3:1-((-2*t+2)**3)/2;
+function capture(){ // the scene (without the lifted light), then blurred: the backdrop while a light is lifted out
+  hideLift=true;draw(gS);hideLift=false;const k=1.7/Math.max(8,gA.width),a=cw/chh,pass=(s,d,x,y)=>{uB.t.value=s.texture;uB.d.value.set(x,y);R.setRenderTarget(d);R.render(blur,flat)};
+  pass(gS,gA,k,0);pass(gA,gB,0,k*a);pass(gB,gA,k,0);pass(gA,gB,0,k*a);R.setRenderTarget(null)}
+/** Where the real fixture is on screen (centre and height in canvas pixels), so the lifted copy starts there at the same size. */
+function liftTarget(){
+  const g=liftObj();if(!g)return null;g.updateMatrixWorld(true);const b=new T.Box3();
+  g.traverse(m=>{if(m.isMesh&&m.geometry&&!m.userData.haze){if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();b.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld))}});
+  if(b.isEmpty())return null;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const v=new T.Vector3();
+  for(let i=0;i<8;i++){v.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).project(cam);const X=(v.x+1)/2*cw,Y=(1-v.y)/2*chh;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
+  return{cx:(x0+x1)/2,cy:(y0+y1)/2,h:y1-y0}}
+function mk3d(){
+  const k=key_;if(o3[k])return o3[k];let g,H=1.6,hover=0,srcF=.5;
+  const fresh=o=>{o.position.set(0,0,0);o.rotation.set(0,0,0);return o};
+  if(k==='commercial'){g=makeLamp();H=1.5;srcF=.74}
+  else if(k==='street'){g=fresh(NEAR.clone(true));H=1.9;srcF=.94;const top=new T.Group();
+    [...g.children].forEach(m=>{const t=m.geometry&&m.geometry.type;if(m.userData.haze){g.remove(m)}else if(t==='CylinderGeometry'){m.scale.y=3/7.95;m.position.y=3.97*3/7.95}else if(t!=='LatheGeometry'){g.remove(m);top.add(m)}});
+    top.position.y=-(7.95-3);g.add(top)}
+  else if(k==='backyard'){g=fresh(FIX.backyard.clone(true));H=1.35;srcF=.86}
+  else{g=fresh(FIX.residential.clone(true));H=1.5;hover=.3;srcF=.48}
+  const w=new T.Group();w.add(g);g.updateMatrixWorld(true);const b=new T.Box3().setFromObject(g),s=H/(b.max.y-b.min.y);
+  w.scale.setScalar(s);w.updateMatrixWorld(true);const b2=new T.Box3().setFromObject(w);w.position.y=-b2.min.y+hover;w.updateMatrixWorld(true);
+  const b3=new T.Box3().setFromObject(w);return o3[k]={g:w,h:b3.max.y-b3.min.y,mid:(b3.min.y+b3.max.y)/2,src:b3.min.y+srcF*(b3.max.y-b3.min.y)}}
+function camSet(zoom){
+  const a=cw/chh,o=v3.obj;cam4.aspect=a;cam4.fov=a<.8?40:30;cam4.setViewOffset(cw,chh,0,Math.round(chh*(isN?0:.025)),cw,chh);cam4.updateProjectionMatrix();
+  const D=Math.min(9.5,Math.max(6,2.6/(Math.tan(cam4.fov*Math.PI/360)*2*a))),dist=D/zoom,kk=Math.min(1,Math.max(0,(zoom-1)/1.3)),ty=o.mid+(o.src-o.mid)*kk;
+  cam4.position.set(0,ty+Math.sin(v3.tilt)*dist,Math.cos(v3.tilt)*dist);cam4.lookAt(0,ty,0);cam4.updateMatrixWorld(true);return D}
+const narrow=()=>matchMedia('(max-width:760px),(max-aspect-ratio:6/5)').matches;
+const lockPage=on=>{document.documentElement.style.overflow=on?'hidden':''};
+function open3d(){
+  if(!ready||v3.on)return;const i=d3i();if(i<0)return;const l=LIGHTS[i];
+  v3.opener=document.activeElement;v3.idx=i;hero.classList.add('vc-v3');root.classList.add('vc-v3open');
+  capture();v3.dirty=false;
+  S4.environment=studioEnv();S4.environmentIntensity=1.1;
+  const o3d=mk3d();if(v3.obj!==o3d){if(v3.obj)spinG.remove(v3.obj.g);v3.obj=o3d;spinG.add(o3d.g)}
+  v3.zoom=v3.zs=1;v3.tilt=.2;v3.vel=0;v3.autoV=0;v3.auto=!calm;
+  // where the light sits on screen: the lifted copy starts there, small
+  const D=camSet(1),t=liftTarget(),X=t?t.cx:cw/2,Y=t?t.cy:chh/2;
+  v3.ss=t?Math.min(.7,Math.max(.08,t.h/chh*2*D*Math.tan(cam4.fov*Math.PI/360)/v3.obj.h)):.24;
+  const dir=new T.Vector3(X/cw*2-1,1-Y/chh*2,.5).unproject(cam4).sub(cam4.position).normalize();
+  v3.start.copy(cam4.position).addScaledVector(dir,D).sub(new T.Vector3(0,v3.obj.mid*v3.ss,0));
+  $('v3n').textContent=SC.d3[0];$('v3d').textContent=SC.d3[1];$('v3').setAttribute('aria-hidden','false');
+  v3.on=true;v3.dir=1;v3.tp=0;syncV3();kick();$('v3x').focus({preventScroll:true});
+}
+function close3d(now){
+  if(!v3.on)return;hero.classList.remove('vc-v3in');if(now){end3d();return}
+  if(v3.dirty){capture();v3.dirty=false} // a light was switched in the 3D view: the backdrop shows it
+  v3.dir=-1;if(calm)v3.tp=0;kick()}
+function end3d(){
+  v3.on=false;v3.dir=0;v3.tp=0;hero.classList.remove('vc-v3');root.classList.remove('vc-v3open');$('v3').setAttribute('aria-hidden','true');lockPage(false);
+  kick();const o=v3.opener;v3.opener=null;if(o&&root.contains(o)&&!o.hidden)o.focus({preventScroll:true})}
+function syncV3(){
+  if(!v3.on)return;const l=LIGHTS[v3.idx],s=st[l.id];
+  $('v3s').setAttribute('aria-checked',s.on);$('spin').setAttribute('aria-pressed',v3.auto);$('zv').textContent=v3.zoom.toFixed(1)+'×';
+  finBtns($('v3f'),l,true)}
+function stepV3(dt){
+  const T3=calm?.05:1.2;
+  const td=Math.min(dt,.034);
+  if(v3.dir>0){v3.tp=Math.min(1,v3.tp+td/T3);if(v3.tp>.72&&!hero.classList.contains('vc-v3in'))hero.classList.add('vc-v3in')}
+  else if(v3.dir<0){v3.tp=Math.max(0,v3.tp-td/T3);if(v3.tp<=0){end3d();return}}
+  v3.zs+=(v3.zoom-v3.zs)*(1-Math.exp(-dt*10));
+  const going=v3.auto&&!v3.drag&&!v3.scrub&&v3.tp>.9&&!calm;v3.autoV+=((going?30:0)-v3.autoV)*(1-Math.exp(-dt*2.2));
+  if(!v3.drag&&!v3.scrub){v3.vel*=Math.exp(-dt*2.8);v3.ang+=(v3.vel+v3.autoV)*dt}
+  v3.ang=((v3.ang%360)+360)%360;const r=Math.round(v3.ang)%360;
+  if(+$('ang').value!==r&&!v3.scrub)$('ang').value=r;$('degv').textContent=r+'°'}
+function drawV3(){
+  const e=ease(v3.tp);camSet(v3.zs);const o=v3.obj,f=Math.max(0,(e-.35)/.65);
+  liftG.position.lerpVectors(v3.start,new T.Vector3(),e);liftG.scale.setScalar(v3.ss+(1-v3.ss)*e);spinG.rotation.y=v3.ang*Math.PI/180;
+  ttMat.opacity=rimMat.opacity=tickMat.opacity=f;TT.visible=f>0;
+  const c=st[LIGHTS[v3.idx].id],tc=tint(c.ck,.27);key4.color.setRGB(tc.x,.84*tc.y,.62*tc.z);key4.intensity=3.2*c.cur;key4.position.set(.2,o.src+.25,1.1);
+  uBG.p.value=e;R.setRenderTarget(null);R.clear();R.render(bgq,flat);R.clearDepth();R.render(S4,cam4)}
+/* controls */
+const ov=$('v3'),ptr=new Map();let pin0=0,z0=1,lx=0,ly=0,lt=0;
+const zoomTo=z=>{v3.zoom=Math.min(2.5,Math.max(.7,z));syncV3();kick()};
+ov.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,output,.vc-v3bar,.vc-v3top'))return;ov.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===1){v3.drag=true;v3.vel=0;lx=e.clientX;ly=e.clientY;lt=e.timeStamp}else if(ptr.size===2){v3.drag=false;const[a,b]=[...ptr.values()];pin0=Math.hypot(a[0]-b[0],a[1]-b[1])||1;z0=v3.zoom}});
+ov.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===2){const[a,b]=[...ptr.values()];zoomTo(z0*Math.hypot(a[0]-b[0],a[1]-b[1])/pin0)}
+  else if(v3.drag){const dx=e.clientX-lx,dy=e.clientY-ly,dtm=Math.max(8,e.timeStamp-lt)/1000;v3.ang+=dx*.45;v3.vel=v3.vel*.5+(dx*.45/dtm)*.5;v3.tilt=Math.min(.5,Math.max(.04,v3.tilt+dy*.004));lx=e.clientX;ly=e.clientY;lt=e.timeStamp;kick()}});
+const up=e=>{ptr.delete(e.pointerId);if(ptr.size<2&&z0)z0=v3.zoom;if(!ptr.size){v3.drag=false;kick()}};
+ov.addEventListener('pointerup',up);ov.addEventListener('pointercancel',up);
+ov.addEventListener('wheel',e=>{if(!v3.on)return;e.preventDefault();zoomTo(v3.zoom*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)))},{passive:false});
+$('zp').onclick=()=>zoomTo(v3.zoom*1.2);$('zm').onclick=()=>zoomTo(v3.zoom/1.2);
+$('spin').onclick=()=>{v3.auto=!v3.auto;syncV3();kick()};
+$('ang').addEventListener('input',e=>{v3.scrub=true;v3.vel=0;v3.ang=+e.target.value;kick()});
+const unscrub=()=>{v3.scrub=false;kick()};$('ang').addEventListener('change',unscrub);$('ang').addEventListener('pointerup',unscrub);$('ang').addEventListener('blur',unscrub);
+$('v3x').onclick=()=>close3d();
+$('v3s').onclick=()=>{const s=st[LIGHTS[v3.idx].id];s.on=!s.on;v3.dirty=true;unmood();paint();kick()};
+$('v3f').onclick=e=>{const b=e.target.closest('button');if(b)setFin(LIGHTS[v3.idx],+b.dataset.f)};
+$('v3b').onclick=open3d;$('p3d').onclick=open3d;
+let isN=false;
+function warm3d(){ // build the studio light, the 3D model and compile their shaders while nothing else is going on
+  if(v3.on||!ready)return;try{S4.environment=studioEnv();S4.environmentIntensity=1.1;const o=mk3d();if(v3.obj!==o){if(v3.obj)spinG.remove(v3.obj.g);v3.obj=o;spinG.add(o.g)}camSet(1);
+    if(R.compileAsync){R.compileAsync(S4,cam4);R.compileAsync(bgq,flat);R.compileAsync(enc,flat)}else R.compile(S4,cam4);
+    // the backdrop draws the scene into a buffer: that needs its own versions of the shaders
+    R.setRenderTarget(gF);try{if(R.compileAsync)R.compileAsync(S3,cam);else R.compile(S3,cam)}finally{R.setRenderTarget(null)}}catch(e){console.warn('Spaces365 hero: 3D warm-up skipped',e)}}
+function place3d(PS){ // the "View in 3D" button sits beside the light it opens, clear of the other lights; on a phone it is centred under the scene
+  const b=$('v3b'),i=d3i(),show=ready&&i>=0&&focus<0&&!v3.on&&!hero.classList.contains('vc-booting')&&(isN||(PS[i]&&PS[i].v));
+  if(b.hidden===show)b.hidden=!show;if(!show||isN){b.style.transform='';return}
+  const{X,Y}=PS[i],bw=b.offsetWidth||150,bh=48;let pick=[30,-bh/2];
+  for(const c of [[30,-bh/2],[-30-bw,-bh/2],[-bw/2,30],[-bw/2,-30-bh]]){const x=X+c[0],y=Y+c[1];
+    if(x>8&&x+bw<cw-8&&y>84&&y+bh<chh-24&&PS.every((p,k)=>k===i||!p.v||p.X<x-24||p.X>x+bw+24||p.Y<y-24||p.Y>y+bh+24)){pick=c;break}}
+  b.style.transform='translate('+(X+pick[0])+'px,'+(Y+pick[1])+'px)'}
 /* ---------- pointer ---------- */
 let drag=null;
 hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!calm){const r=stage.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5)*2;my=((e.clientY-r.top)/r.height-.5)*2;kick()}});
@@ -316,14 +512,15 @@ async function enter(k){
   const t=await fetchScene(k);if(dead||k!==key_)return;
   [uR.base.value,uR.l1.value,uR.l2.value,uR.l3.value,uR.depth.value]=t;S3.environment=t.env;
   uR.size.value.set(W,H);uR.vp.value.set(VX,VY);uR.par.value.set(...SC.par,F);uR.pool.value.set(...SC.pool);uR.glass.value.set(...SC.glass,SC.m);uR.lv.value[7].set(0,0,0);
-  for(const n in FIX)FIX[n].visible=n===k;fix=FIX[k];metal.color.set(FIN[0][1]);metal.roughness=FIN[0][2];uR.pin.value=1/(SC.pin||6);fix.position.set(...SC.fix);
+  for(const n in FIX)FIX[n].visible=n===k;LAMPS.visible=k==='commercial';fix=FIX[k];metal.color.set(FIN[0][1]);metal.roughness=FIN[0][2];finIdx.m=finIdx.l=0;if(SC.lfin){lampMetal.color.set(SC.lfin[0][1]);lampMetal.roughness=SC.lfin[0][2]}uR.pin.value=1/(SC.pin||6);fix.position.set(...SC.fix);
   if(calm)for(const n in st){st[n].cur=1;st[n].boot=0}
   spin=calm?0:SC.fog?-.7:-1.5;spinT=0;ready=true;view=null;size();born=last=performance.now();stage.classList.add('vc-on');paint();kick();
   clearTimeout(bootT);bootT=setTimeout(()=>{hero.classList.remove('vc-booting');if(cw/chh<1.2&&focus<0)hint('Swipe the scene to look around',3200)},calm?0:3700);
   sharpen(k);setTimeout(()=>dead||Object.keys(SCENES).forEach(fetchScene),2500);
+  setTimeout(()=>{if(!dead&&k===key_)warm3d()},calm?600:2200);
 }
 async function change(k){ // lights go down in one room and come up in the next
-  if(focus>=0)go(-1);hero.classList.add('vc-booting');for(const n in st)st[n].on=false;paint();kick();
+  if(v3.on)close3d(true);if(focus>=0)go(-1);hero.classList.add('vc-booting');for(const n in st)st[n].on=false;paint();kick();
   fetchScene(k);stage.classList.remove('vc-on');if(stage.getBoundingClientRect().top<-40)hero.scrollIntoView({behavior:calm?'auto':'smooth'});if(syncHash)history.replaceState(history.state,'','#'+k);onScene?.(k);
   await new Promise(r=>setTimeout(r,calm?0:750));if(dead)return;use(k);dress();await enter(k);
 }
@@ -331,5 +528,5 @@ addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(SCENES[k]&&
 const ro=new ResizeObserver(()=>{if(ready&&!dead)size()});
 enter(key_).then(()=>dead||ro.observe(stage)).catch(e=>console.error('Spaces365 hero: assets did not load from',assetBase,e));
 document.addEventListener('visibilitychange',()=>{last=0;kick()},{signal:off.signal});
-return()=>{dead=true;off.abort();ro.disconnect();cancelAnimationFrame(raf);clearTimeout(bootT);clearTimeout(hintT);R.dispose();R.forceContextLoss();root.replaceChildren()};
+return()=>{dead=true;off.abort();ro.disconnect();cancelAnimationFrame(raf);clearTimeout(bootT);clearTimeout(hintT);lockPage(false);R.dispose();R.forceContextLoss();root.replaceChildren()};
 }

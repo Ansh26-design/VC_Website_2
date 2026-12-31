@@ -11,7 +11,7 @@ const Tick = () => (
 const Spaces365Pilot = () => (
   <section className="pilot" id="pilot" aria-labelledby="pilot-title">
     <div className="pilot-in">
-      <h2 id="pilot-title">One project. 30 days. Real numbers.</h2>
+      <h2 id="pilot-title">Three projects. 3 months. Real numbers.</h2>
       <p className="pilot-lead">We track specs held, days to sign-off and samples shipped, against targets your team agrees first.</p>
 
       <ol className="pilot-steps">
@@ -22,29 +22,29 @@ const Spaces365Pilot = () => (
           <p className="pilot-note">You decide: is there a fit?</p>
         </li>
         <li className="pilot-main">
-          <span className="pilot-step">Then, the Founding Pilot</span>
-          <strong className="pilot-big">$9,500</strong>
-          <p>One live project with your own products. You keep the digital twins, and get a read-out against the agreed targets.</p>
+          <span className="pilot-step">Then, the Pilot</span>
+          <strong className="pilot-big">$15,000</strong>
+          <p>Three live projects with your own products. You keep the digital twins, and get a read-out against the agreed targets.</p>
           <div className="pilot-facts">
             <div>
               <b>25</b>
               <span>SKUs</span>
             </div>
             <div>
-              <b>1</b>
-              <span>project</span>
+              <b>3</b>
+              <span>live projects</span>
             </div>
             <div>
-              <b>30</b>
-              <span>days</span>
+              <b>3</b>
+              <span>months</span>
             </div>
           </div>
         </li>
         <li>
           <span className="pilot-step">If it works, roll out</span>
           <strong className="pilot-big">100% credited</strong>
-          <p>The full pilot fee comes off your roll-out when you sign within 90 days of the read-out.</p>
-          <p className="pilot-note">Founding customers get a price lock and a voice in the roadmap</p>
+          <p>The full $15,000 comes off your roll-out when you sign within 90 days of the readout.</p>
+          <p className="pilot-note">We hold your price for a period agreed with you</p>
         </li>
       </ol>
 

@@ -129,7 +129,7 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
               name: 'How much does it cost?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'The Founding Pilot is $9,500 for 25 SKUs, 1 project and 30 days. It is credited in full to roll-out when you sign within 90 days of the read-out. Roll-out is priced by SKUs and spaces. See the Pricing page.'
+                text: 'Proof is free: your first 1–3 fixtures, lit in a sample room. The Pilot is $15,000 for 25 SKUs, 3 live projects and 3 months, and the full fee counts toward roll-out if you sign within 90 days of the readout. Growth is $45,000 for 100 SKUs and 10 live projects over 6 months. Full catalog is priced by catalog scope. See the Pricing page.'
               }
             },
             {
@@ -385,7 +385,7 @@ export const ROUTES_METADATA: Record<string, RouteMeta> = {
     description:
       'Book a 30-min demo: see a fixture like yours lit in a real space, and leave with a written pilot scope. Pick a weekday time in your own time zone.',
     keywords:
-      'book a 30-min demo, Spaces365 demo, luminaire digital twin demo, Founding Pilot, VisCommerce',
+      'book a 30-min demo, Spaces365 demo, luminaire digital twin demo, Pilot, VisCommerce',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
